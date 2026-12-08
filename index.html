@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Josué</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Josué">
+<meta name="claude:search" content="Libro personal de lectura pensado para el celular, con estética de cuaderno: papel crema, tinta azul y separadores de color en el borde. Reúne tres capítulos sobre dinero, salud y aspecto personal, con calculadoras de reparto de ingresos, plan de retiro con la regla del 4%, calorías y macros, y una checklist nocturna. Funciona como guía de vida, bitácora o manual personal.">
+<meta name="theme-color" content="#F3EDE2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
+<style>
+/* Bitácora: papel crema, tinta azul, un color por pilar. Modo noche: tinta clara sobre papel oscuro. */
+:root{--papel:#F3EDE2;--papel2:#FAF6EE;--tinta:#1E2A44;--tinta2:#5B6478;--sepia:#8A6F4E;--linea:#D9CCB4;--d:#2F5D50;--s:#B5502F;--a:#34466E;--h:#8A6F4E;--c-vida:#1E2A44;--c-inv:#2F5D50;--c-fondo:#C9A45C;--c-disf:#B5502F;--tab:40px;color-scheme:light}
+html.noche{--papel:#15130F;--papel2:#1E1B16;--tinta:#EDE6D6;--tinta2:#A8A08F;--sepia:#C9A45C;--linea:#3A342A;--d:#4E8C78;--s:#D0714E;--a:#6F86BF;--h:#B9975F;--c-vida:#D8D0BF;--c-inv:#4E8C78;--c-fondo:#C9A45C;--c-disf:#D0714E;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--papel);color:var(--tinta)}
+body{font-family:'Fraunces',Georgia,serif;font-size:17px;line-height:1.6;font-variation-settings:"opsz" 14;min-height:100vh;transition:background .3s,color .3s}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--papel);padding:calc(env(safe-area-inset-top) + 8px) calc(var(--tab) + 10px) 8px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid transparent;transition:border-color .2s}
+.top.sc{border-bottom-color:var(--linea)}
+.top.sc .miga,.top.home .miga{opacity:1}
+.ib{min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px;font-size:20px;color:var(--tinta)}
+.ib:active{background:var(--papel2)}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.miga{opacity:0;transition:opacity .2s;flex:1;min-width:0;font-size:12px;letter-spacing:.08em;color:var(--sepia);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.sello{width:34px;height:34px;border:1.5px solid var(--tinta);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:italic;font-size:18px}
+</style>
+<header class="top" id="top">
+<button class="ib" id="bBack" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="miga" id="miga">Josué</div>
+<button class="ib" id="bNoche" aria-label="Modo noche"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+<button class="ib" id="bHome" aria-label="Portada"><span class="sello">J</span></button>
+</header>
+
+<style>
+.tabs{position:fixed;right:0;top:calc(env(safe-area-inset-top) + 92px);z-index:30;display:flex;flex-direction:column;gap:6px}
+.tab{text-decoration:none;width:calc(var(--tab) - 6px);height:clamp(84px,15vh,118px);margin-left:6px;border-radius:10px 0 0 10px;color:#F6F0E4;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font-size:15px;letter-spacing:.04em;transition:width .2s,margin .2s,filter .2s;box-shadow:-1px 1px 0 rgba(0,0,0,.06)}
+.tab.on{width:var(--tab);margin-left:0;font-style:italic}
+.tab:not(.on){filter:saturate(.75)}
+.tab[data-p=d]{background:var(--d)}.tab[data-p=s]{background:var(--s)}.tab[data-p=a]{background:var(--a)}.tab[data-p=h]{background:var(--h);height:56px;font-size:18px;writing-mode:horizontal-tb}
+html.noche .tab{color:#15130F}
+</style>
+<nav class="tabs" aria-label="Capítulos">
+<a class="tab" data-p="d" href="#dinero">Dinero</a>
+<a class="tab" data-p="s" href="#salud">Salud</a>
+<a class="tab" data-p="a" href="#aspecto">Aspecto</a>
+
+</nav>
+
+<style>
+main{padding:6px calc(var(--tab) + 16px) calc(env(safe-area-inset-bottom) + 64px) 20px;max-width:720px;margin:0 auto}
+.vista{animation:entra .28s ease}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--pc,var(--sepia));margin:10px 0 2px}
+h1{font-size:34px;line-height:1.08;font-style:italic;font-weight:400;margin:0 0 10px;font-variation-settings:"opsz" 96;letter-spacing:-.01em}
+.lead{color:var(--tinta2);font-style:italic;font-size:17px;margin:0 0 14px}
+.regla{height:2px;background:var(--tinta);margin:14px 0 18px;border-radius:0}
+h2{font-size:23px;font-weight:500;line-height:1.2;margin:30px 0 8px;font-variation-settings:"opsz" 48}
+h3{font-size:19px;font-weight:500;line-height:1.25;margin:22px 0 6px;color:var(--pc,var(--tinta))}
+h4{font-size:17px;font-weight:600;margin:18px 0 4px}
+p{margin:0 0 12px}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin:0 0 6px}
+li::marker{color:var(--pc,var(--sepia))}
+b{font-weight:600}
+.cuerpo>p:first-of-type::first-letter{float:left;font-size:58px;line-height:.9;padding:4px 8px 0 0;color:var(--pc);font-style:italic;font-variation-settings:"opsz" 144}
+.nota{font-style:italic;color:var(--sepia);border-left:2px solid var(--pc,var(--s));padding-left:12px;border-radius:0}
+.caja{background:var(--papel2);border:1px solid var(--linea);padding:12px 14px;border-radius:4px;margin:0 0 14px;font-size:16px}
+.formula{border:1.5px solid var(--tinta);padding:12px;text-align:center;font-style:italic;margin:6px 0 14px;font-size:17px}
+blockquote{margin:16px 0;padding:0 0 0 14px;border-left:3px solid var(--pc);font-style:italic;color:var(--tinta2);border-radius:0}
+.pendiente{font-style:italic;color:var(--sepia);border:1px dashed var(--linea);padding:10px 12px;border-radius:4px}
+.hueco{display:flex;flex-direction:column;border:1px dashed var(--linea);padding:12px 14px;margin:0 0 10px;border-radius:4px}
+.hueco span{font-size:15px;color:var(--tinta2);font-style:italic}
+a[data-go]{color:var(--pc,var(--tinta));text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 14px}
+td,th{border-bottom:1px solid var(--linea);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--sepia)}
+.tscroll{overflow-x:auto;margin:0 -4px 14px}.tscroll table{min-width:340px;margin:0}
+.vol td:not(:first-child),.vol th:not(:first-child){text-align:center;white-space:nowrap}
+details{border-top:1px solid var(--linea);padding:2px 0}
+details:last-of-type{border-bottom:1px solid var(--linea);margin-bottom:14px}
+summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--pc)}
+details[open] summary::after{content:"−"}
+.tool-link{display:flex;align-items:center;min-height:52px;padding:0 16px;margin:18px 0;border:1.5px solid var(--pc,var(--tinta));border-radius:4px;text-decoration:none!important;font-style:italic}
+</style>
+
+<style>
+.lista{list-style:none;padding:0;margin:8px 0 0}
+.lista>li{margin:0;border-top:1px solid var(--linea)}
+.lista>li:last-child{border-bottom:1px solid var(--linea)}
+.fila{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;text-decoration:none;cursor:pointer}
+.fila .n{font-style:italic;color:var(--pc);min-width:24px;font-size:18px}
+.fila .tt{flex:1;font-size:19px;line-height:1.25}
+.fila .tt small{display:block;font-size:14px;color:var(--tinta2);font-style:italic}
+.fila .ar{color:var(--pc);font-size:18px}
+.sub{list-style:none;padding:0 0 8px 36px;margin:-4px 0 0}
+.sub li{margin:0}
+.sub a{display:flex;min-height:40px;align-items:center;font-size:16px;color:var(--tinta2);text-decoration:none;cursor:pointer}
+.sub a::before{content:"·";margin-right:8px;color:var(--pc)}
+.pasos{display:flex;gap:10px;margin:28px 0 0;border-top:1px solid var(--linea);padding-top:14px}
+.pasos a{flex:1;min-height:56px;display:flex;flex-direction:column;justify-content:center;text-decoration:none;cursor:pointer}
+.pasos a span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sepia)}
+.pasos a b{font-weight:400;font-style:italic;font-size:16px;line-height:1.25}
+.pasos .sig{text-align:right}
+</style>
+
+<style>
+.portada{padding-top:18px}
+.portada .sup{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;color:var(--sepia)}
+.portada h1{font-size:46px;margin:22px 0 12px}
+.portada .sel{width:72px;height:72px;border:2px solid var(--tinta);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-style:italic;margin:6px 0 18px;font-variation-settings:"opsz" 144}
+.firma{margin-top:32px;padding-top:12px;border-top:1px dashed var(--linea);font-style:italic;color:var(--sepia);font-size:15px}
+</style>
+
+<style>
+.reparto{margin:6px 0 16px}
+.rbar{display:flex;height:14px;border-radius:2px;overflow:hidden;margin-bottom:8px}
+.rbar i{display:block;height:100%}
+.ir{display:flex;align-items:baseline;gap:10px;margin:22px 0 6px;padding:2px 0;text-decoration:none!important;color:var(--pc)!important;cursor:pointer;font-size:19px;font-weight:500;line-height:1.25}
+.ir>span:first-child{flex:1}
+.ir small{display:block;font-size:14px;font-weight:400;color:var(--tinta2);font-style:italic;margin-top:3px}
+.ir .ar{font-size:17px;transition:transform .15s}
+.ir:active .ar,.ir:hover .ar{transform:translateX(3px)}
+.ir:active>span:first-child{text-decoration:underline;text-underline-offset:4px}
+.tool{margin-top:36px;padding-top:18px;border-top:2px solid var(--pc);scroll-margin-top:70px}
+.tool>h2{margin-top:4px}
+.vfila{border:1px solid var(--linea);border-radius:4px;padding:10px 12px;margin:0 0 10px}
+.vtop{display:flex;gap:8px;align-items:center}
+.vfila input,#vp{font:inherit;font-size:18px;color:var(--tinta);background:transparent;border:0;border-bottom:1.5px solid var(--linea);border-radius:0;padding:6px 2px;min-height:44px;width:100%;outline:none;margin-bottom:8px}
+.vfila input:focus{border-bottom-color:var(--pc)}
+.vtop input{flex:1}
+.vx{min-width:44px;min-height:44px;border:0;background:none;font-size:24px;color:var(--sepia);cursor:pointer;margin-bottom:8px}
+.aviso{border-left:3px solid var(--s);padding:8px 12px;margin:14px 0;font-size:16px;background:color-mix(in srgb,var(--s) 8%,transparent)}
+.pasosc{display:flex;gap:6px;margin:6px 0 18px;position:sticky;top:60px;z-index:2;background:var(--papel);padding:6px 0}
+.pasosc button,.rnav button{flex:1;min-height:44px;font:inherit;font-size:15px;color:var(--tinta);background:transparent;border:1px solid var(--linea);border-radius:4px;cursor:pointer}
+.pasosc button.on{background:var(--pc);border-color:var(--pc);color:var(--papel)}
+.rnav{display:flex;gap:10px;margin:20px 0 6px}
+.rnav button:last-child:not(:disabled){background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.rnav button:disabled{opacity:.35}
+.caja{border:1px solid var(--linea);border-radius:4px;padding:12px 14px;margin:14px 0;background:color-mix(in srgb,var(--pc) 5%,transparent)}
+.caja.fuerte{border-color:var(--pc)}
+.caja small,.ayuda{font-size:13px;color:var(--tinta2);font-style:italic;line-height:1.4}
+.ayuda{display:block;margin-top:4px}
+.medio{font-size:22px;font-variant-numeric:tabular-nums}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=range]{width:100%;accent-color:var(--pc);min-height:36px;border:0!important;padding:0!important}
+.rrow{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--linea);text-decoration:none!important;color:var(--tinta)!important;cursor:pointer}
+.rrow b{min-width:44px;font-weight:600}
+.rrow .ar{margin-left:auto;color:var(--sepia)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.herr{border:1px solid var(--linea);background:var(--papel2);border-radius:6px;padding:16px;margin:8px 0 16px}
+.campo{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
+.campo label{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--sepia)}
+.campo input,.campo select{font:inherit;font-size:20px;color:var(--tinta);background:transparent;border:0;border-bottom:1.5px solid var(--tinta);border-radius:0;padding:8px 2px;min-height:48px;width:100%;outline:none}
+.campo input:focus,.campo select:focus{border-bottom-color:var(--pc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--linea);border-radius:22px;font-size:16px;background:var(--papel)}
+.chip.on{background:var(--pc);border-color:var(--pc);color:var(--papel)}
+.res{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:50px;border-bottom:1px solid var(--linea);padding:6px 0}
+.res span{font-size:16px}
+.res output{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grande{font-size:34px;font-style:italic;color:var(--pc);margin:4px 0 2px;font-variant-numeric:tabular-nums;line-height:1.1}
+.sellito{display:inline-block;margin:18px 0 4px;border:1.5px solid var(--s);color:var(--s);padding:6px 12px;transform:rotate(-2deg);letter-spacing:.06em;font-size:14px;text-transform:uppercase}
+.check{display:flex;align-items:center;gap:14px;min-height:60px;border-bottom:1px solid var(--linea);font-size:18px;cursor:pointer;width:100%;text-align:left}
+.check .box{width:28px;height:28px;border:1.5px solid var(--tinta);border-radius:4px;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--papel)}
+.check.on .box{background:var(--pc);border-color:var(--pc)}
+.check.on .tx{text-decoration:line-through;text-decoration-color:var(--pc);color:var(--tinta2)}
+.err{color:var(--s);font-size:14px;font-style:italic;min-height:0}
+</style>
+
+<main id="app">
+<section class="vista portada">
+<div class="sup"><span>JOSUÉ</span><span>v1 · dic 2026</span></div>
+<h1>El libro<br>de Josué</h1>
+</section>
+</main>
+
+<script>
+const P={};
+// ===== I · DINERO =====
+P['dinero']={p:'d',t:'Dinero',k:'Capítulo I',lead:'Cómo ganarlo, cómo administrarlo y cómo llegar al retiro.',kids:['ganarlo','administrar','retiro']};
+
+P['ganarlo']={p:'d',t:'Cómo ganarlo',k:'I · Dinero',lead:'Los tres caminos para generar ingresos.',kids:['entrada','carrera','negocios'],tool:'vehiculos',toolT:'Mis vehículos',h:`
+<p>Existen diferentes caminos para generar ingresos y construir nuestra independencia económica. Cada uno presenta distintas oportunidades, requisitos y posibilidades de crecimiento, dependiendo de nuestros conocimientos, experiencia, recursos y objetivos personales.</p>
+<p>Podemos comenzar trabajando, desarrollar una carrera profesional o construir nuestras propias fuentes de ingresos mediante negocios y actividades independientes. <b>Estos caminos no son excluyentes y pueden complementarse entre sí</b>, permitiéndonos aprovechar la experiencia, los conocimientos y el capital adquirido para desarrollar nuevas oportunidades.</p>
+<a class="ir" data-go="entrada"><span>Camino 1 — Trabajos de entrada directa</span><span class="ar">→</span></a>
+<p>Los <b>trabajos de entrada directa</b> representan una de las formas más accesibles de comenzar a generar ingresos, mediante oportunidades laborales que no requieren necesariamente una formación profesional extensa o un título universitario.</p>
+<p>Este camino nos permite <b>incorporarnos al mercado laboral, adquirir experiencia y desarrollar habilidades prácticas</b>, además de generar capital que posteriormente podemos destinar a nuestra formación, inversiones o futuros proyectos.</p>
+<a class="ir" data-go="carrera"><span>Camino 2 — Carrera profesional</span><span class="ar">→</span></a>
+<p>La <b>carrera profesional</b> consiste en desarrollar conocimientos y habilidades especializadas mediante diferentes alternativas de formación, con el objetivo de adquirir competencias que tengan valor y demanda en el mercado.</p>
+<p>Una vez adquiridos estos conocimientos, podemos elegir entre <b>trabajar para una empresa a cambio de un salario o aprovechar nuestras habilidades para ofrecer servicios y desarrollar una actividad independiente</b>, conectando directamente con el tercer camino.</p>
+<a class="ir" data-go="negocios"><span>Camino 3 — Negocios</span><span class="ar">→</span></a>
+<p>Los <b>negocios</b> representan una alternativa para generar ingresos fuera del empleo tradicional, mediante el desarrollo de actividades económicas propias, la comercialización de productos o servicios y otras oportunidades independientes.</p>
+<p>Este camino nos permite <b>construir nuestras propias fuentes de ingresos, desarrollar actividades con potencial de crecimiento y alcanzar una mayor autonomía económica</b>, aunque también implica asumir responsabilidades y riesgos.</p>
+`};
+
+P['entrada']={p:'d',t:'Trabajos de entrada directa',k:'I · Dinero · Camino 1',h:`
+<p>Los <b>trabajos de entrada directa</b> representan una de las formas más accesibles de comenzar a generar ingresos e incorporarnos al mercado laboral. Se caracterizan por ofrecer oportunidades que no requieren necesariamente un título universitario o una formación profesional extensa, sino que suelen valorar principalmente las habilidades prácticas, la experiencia, la disponibilidad y la capacidad de aprender.</p>
+<p>Este camino nos permite <b>comenzar a generar nuestros propios ingresos, adquirir experiencia laboral y desarrollar habilidades útiles para nuestro crecimiento personal y profesional</b>. Además, puede convertirse en un punto de partida para construir ahorros, financiar una formación especializada o reunir capital para futuros emprendimientos.</p>
+<h2>Principales formas de generar ingresos</h2>
+<p>Existen diferentes sectores laborales que nos permiten comenzar a generar ingresos sin necesidad de contar con una formación profesional extensa. Cada uno presenta distintas oportunidades, requisitos y condiciones de trabajo, por lo que podemos elegir según nuestras habilidades, experiencia, disponibilidad e intereses.</p>
+<h3>1. Ventas y atención al cliente</h3>
+<p>Son trabajos enfocados en la comercialización de productos o servicios y en la interacción directa con los clientes. Suelen valorar habilidades como la comunicación, la persuasión, la resolución de problemas y el trato interpersonal.</p>
+<ul><li>Vendedores en locales comerciales.</li><li>Asesores comerciales y vendedores de campo.</li><li>Telemarketing y call centers.</li><li>Atención al cliente presencial o virtual.</li><li>Cajeros y personal de supermercados.</li><li>Promotores de productos y servicios.</li></ul>
+<h3>2. Gastronomía y hotelería</h3>
+<p>Este sector reúne trabajos relacionados con la preparación de alimentos, la atención al público y el funcionamiento de establecimientos gastronómicos y hoteleros.</p>
+<ul><li>Mozos y camareros.</li><li>Ayudantes de cocina.</li><li>Baristas.</li><li>Personal de restaurantes y comida rápida.</li><li>Personal de recepción y asistencia hotelera.</li><li>Personal de catering y eventos.</li></ul>
+<h3>3. Transporte y reparto</h3>
+<p>Son actividades que permiten generar ingresos mediante el traslado de personas, productos o mercaderías. Algunas ofrecen horarios flexibles, aunque pueden requerir vehículo propio, licencia de conducir o habilitaciones específicas.</p>
+<ul><li>Conductores de Uber, DiDi y aplicaciones similares.</li><li>Repartidores de PedidosYa y otras plataformas.</li><li>Cadetes y mensajeros.</li><li>Choferes de reparto y distribución.</li><li>Personal de entregas de comercios.</li></ul>
+<h3>4. Logística, depósitos e industria</h3>
+<p>Este sector comprende trabajos operativos relacionados con el almacenamiento, la preparación de pedidos, la producción y la distribución de mercaderías.</p>
+<ul><li>Operarios de depósito.</li><li>Repositores.</li><li>Preparadores de pedidos.</li><li>Personal de carga y descarga.</li><li>Operarios de producción.</li><li>Auxiliares de logística.</li></ul>
+<h3>5. Servicios generales y mantenimiento</h3>
+<p>Son actividades orientadas a realizar tareas prácticas, de asistencia y mantenimiento en hogares, comercios, edificios y establecimientos.</p>
+<ul><li>Personal de limpieza.</li><li>Personal de mantenimiento general.</li><li>Ayudantes de construcción.</li><li>Personal de jardinería.</li><li>Personal de lavado y cuidado de vehículos.</li><li>Auxiliares de establecimientos.</li></ul>
+<h3>6. Administración y tareas de oficina</h3>
+<p>Este sector comprende puestos de apoyo administrativo y organización de actividades dentro de empresas o comercios. Algunos requieren conocimientos básicos de informática y herramientas digitales, pero no necesariamente una carrera universitaria.</p>
+<ul><li>Auxiliares administrativos.</li><li>Recepcionistas.</li><li>Personal de carga de datos.</li><li>Asistentes de oficina.</li><li>Personal de gestión de turnos.</li><li>Operadores de atención y soporte administrativo.</li></ul>
+<h2>¿Cómo conseguir estos trabajos?</h2>
+<p>Los trabajos de entrada directa se pueden buscar por distintas vías: mediante plataformas y páginas de empresas, asistiendo a ferias de empleo, entregando el currículum personalmente en comercios y establecimientos, o recurriendo a contactos que puedan compartir oportunidades o recomendarte. Combinar estas opciones permite ampliar la búsqueda y conocer vacantes que quizá no se publiquen en internet.</p>
+<h3>Plataformas y páginas de empleo</h3>
+<p>En estas plataformas, las empresas publican vacantes y permiten postularse directamente. Se puede filtrar la búsqueda por ubicación, tipo de trabajo y requisitos.</p>
+<ul><li><b>CompuTrabajo:</b> ofertas en ventas, atención al cliente, logística, comercio y otros sectores.</li><li><b>Bumeran:</b> oportunidades laborales en empresas de distintos sectores.</li><li><b>ZonaJobs:</b> búsquedas en áreas comerciales, administrativas y operativas.</li><li><b>Indeed:</b> reúne ofertas publicadas por diferentes empresas.</li><li><b>LinkedIn Empleos:</b> permite encontrar vacantes y conectar con empresas y reclutadores.</li><li><b>Portal Empleo:</b> plataforma pública de Argentina con oportunidades de empleo y capacitación.</li></ul>
+<p>También conviene revisar las páginas oficiales de las empresas y las agencias de empleo, porque algunas búsquedas se publican allí.</p>
+<h3>Ferias y exposiciones de empleo</h3>
+<p>Organismos públicos, municipios y empresas realizan ferias o exposiciones para conectar a personas que buscan trabajo con empleadores. Estos encuentros permiten conocer vacantes, conversar con representantes y entregar el currículum.</p>
+<h3>Entrega presencial del currículum</h3>
+<p>Otra opción es recorrer comercios y establecimientos para consultar si reciben currículums y dejar uno en persona. Es recomendable elegir un horario tranquilo, llevar el currículum actualizado y presentarse brevemente con la persona encargada.</p>
+<h3>Contactos y recomendaciones</h3>
+<p>También se pueden encontrar oportunidades a través de personas conocidas, como familiares, amigos, excompañeros, docentes o vecinos. Conviene contarles qué tipo de trabajo estás buscando y compartirles el currículum, por si saben de alguna vacante o pueden recomendarte. La recomendación no garantiza conseguir el puesto, pero puede ayudarte a enterarte de búsquedas que todavía no se publicaron.</p>
+`};
+
+P['carrera']={p:'d',t:'Carrera profesional',k:'I · Dinero · Camino 2',kids:['estudiar'],h:`
+<p>La <b>carrera profesional</b> es una de las principales formas de construir una fuente de ingresos a partir del desarrollo de conocimientos y habilidades especializadas. A diferencia de los trabajos de entrada directa, este camino requiere una etapa de formación y preparación que nos permita adquirir competencias con valor y demanda en el mercado laboral.</p>
+<p>Existen diferentes alternativas para desarrollar estos conocimientos, dependiendo del área en la que queramos especializarnos, el tiempo disponible y nuestros objetivos profesionales.</p>
+<h2>Principales formas de formación</h2>
+<ul><li><b>Licenciaturas:</b> carreras universitarias que brindan una formación académica amplia y especializada en un área de conocimiento.</li><li><b>Ingenierías:</b> carreras universitarias orientadas al desarrollo de conocimientos científicos, tecnológicos y técnicos para resolver problemas complejos.</li><li><b>Tecnicaturas:</b> formaciones de nivel superior, generalmente más cortas que una carrera de grado, enfocadas en competencias técnicas y profesionales específicas.</li><li><b>Diplomaturas:</b> programas de formación orientados a profundizar o complementar conocimientos en una disciplina determinada.</li><li><b>Cursos y certificaciones:</b> formaciones de duración variable que permiten adquirir habilidades concretas o especializarse en determinadas herramientas y actividades.</li><li><b>Formación autodidacta:</b> aprendizaje independiente mediante libros, recursos digitales, documentación y práctica, sin depender necesariamente de una institución educativa.</li></ul>
+<p>El objetivo de cualquiera de estas alternativas es <b>desarrollar conocimientos y habilidades que podamos transformar en oportunidades económicas</b>. La formación por sí sola no garantiza ingresos, pero nos proporciona herramientas para acceder a diferentes posibilidades profesionales.</p>
+<a class="ir" data-go="estudiar"><span>¿Qué estudiar?<small>Las áreas que estoy evaluando.</small></span><span class="ar">→</span></a>
+<h2>Formas de monetizar nuestros conocimientos</h2>
+<p>Una vez que desarrollamos conocimientos y habilidades especializadas, podemos utilizarlos para generar ingresos mediante <b>dos caminos principales: trabajar para una empresa o desarrollar una actividad independiente</b>.</p>
+<h3>1. Empleo profesional — Trabajar para una empresa</h3>
+<p>Consiste en <b>aplicar nuestros conocimientos dentro de una empresa u organización a cambio de un salario</b>, desempeñando funciones relacionadas con nuestra especialidad. A medida que adquirimos experiencia, podemos acceder a mejores oportunidades laborales mediante:</p>
+<ul><li><b>Especialización:</b> desarrollar conocimientos más avanzados en nuestra profesión.</li><li><b>Ascenso profesional:</b> acceder a puestos de mayor responsabilidad y remuneración.</li><li><b>Cambio de empresa:</b> buscar mejores condiciones y oportunidades de crecimiento.</li><li><b>Trabajo internacional:</b> acceder a oportunidades laborales en empresas de otros países.</li></ul>
+<h4>¿Cómo acceder a un empleo profesional?</h4>
+<p>Para encontrar un empleo relacionado con nuestra formación, podemos combinar distintas vías de búsqueda. Lo importante es priorizar puestos vinculados con nuestra especialidad y mostrar cómo nuestra preparación se relaciona con lo que busca cada empresa.</p>
+<ol><li><b>Portales de empleo:</b> usar las plataformas ya mencionadas en <a data-go="entrada">Trabajos de entrada directa</a>, filtrando por profesión, puesto y nivel de experiencia.</li><li><b>Empresas del sector:</b> revisar sus páginas de empleo y postularse por los canales que indiquen.</li><li><b>Contactos profesionales:</b> consultar con docentes, compañeros, colegas y otras personas del área, que pueden compartir vacantes o recomendarnos.</li><li><b>Ferias de empleo:</b> asistir a encuentros relacionados con nuestra profesión para conocer empresas y oportunidades del sector.</li></ol>
+<h3>2. Emprendimiento profesional — Monetizar nuestros conocimientos</h3>
+<p>Consiste en <b>transformar nuestras habilidades y experiencia en servicios o soluciones que podamos ofrecer directamente a personas o empresas</b>, desarrollando una actividad independiente.</p>
+<ul><li><b>Servicios profesionales:</b> aplicar nuestras habilidades para resolver necesidades de clientes.</li><li><b>Consultorías:</b> ofrecer asesoramiento especializado.</li><li><b>Implementaciones:</b> desarrollar y ejecutar soluciones para clientes.</li><li><b>Mentorías:</b> acompañar a otras personas utilizando nuestra experiencia.</li><li><b>Formaciones:</b> enseñar nuestros conocimientos mediante cursos o capacitaciones.</li></ul>
+<p>Esta alternativa conecta directamente con el <a data-go="negocios">Camino 3 — Negocios</a>, donde están los distintos modelos de negocio, entre ellos los negocios de servicios.</p>
+`};
+
+P['negocios']={p:'d',t:'Negocios',k:'I · Dinero · Camino 3',h:`
+<p>Los <b>negocios e ingresos independientes</b> representan una alternativa para generar dinero fuera del empleo tradicional, mediante la creación de negocios, la comercialización de productos o servicios y otras actividades económicas que nos permitan generar ingresos por cuenta propia.</p>
+<p>A diferencia de trabajar para una empresa a cambio de un salario, este camino nos permite <b>desarrollar nuestras propias fuentes de ingresos, tomar decisiones sobre nuestra actividad y construir modelos que tengan potencial de crecimiento</b>. Sin embargo, también implica asumir mayores responsabilidades, gestionar riesgos y desarrollar habilidades comerciales, financieras y de administración.</p>
+<p>Existen diferentes alternativas que podemos explorar según nuestros conocimientos, experiencia, capital disponible e intereses. Cada una presenta sus propias características, oportunidades, riesgos y posibilidades de crecimiento.</p>
+<h3>Negocios de servicios</h3>
+<p>Este modelo parte de una habilidad, profesión o experiencia que puede resolver un problema concreto de otra persona o empresa. La solución puede venderse como un servicio, una implementación, una consultoría, una mentoría o una formación, según el grado de trabajo y acompañamiento que se ofrezca.</p>
+<p>La marca personal ayuda a mostrar el criterio y la experiencia de quien está detrás, generar confianza y atraer potenciales clientes.</p>
+<h3>E-commerce</h3>
+<p>El e-commerce consiste en vender productos a través de internet. Podemos comenzar en un marketplace, que ya reúne compradores, o crear una tienda propia para tener más control sobre la marca y la experiencia de compra.</p>
+<p>En ambos casos hay que elegir un producto con demanda, conseguir proveedores, presentar bien la oferta y atraer tráfico con contenido o publicidad.</p>
+<h3>Trading</h3>
+<p>El trading consiste en operar activos financieros intentando aprovechar movimientos de precio. Para hacerlo con un método hay que entender el mercado, definir una estrategia, probarla, llevar registros y controlar cuánto se arriesga en cada operación.</p>
+<p>Es un camino de aprendizaje y práctica en el que pueden existir pérdidas; ninguna estrategia garantiza ingresos.</p>
+<h3>Negocios físicos</h3>
+<p>Un negocio físico vende productos o atiende a sus clientes desde un local o espacio concreto. Puede ser una heladería, restaurante, panadería, ferretería, supermercado o gimnasio; cada rubro tiene una inversión, una operación y una demanda diferentes.</p>
+<p>Antes de empezar hay que evaluar la zona, los costos, la competencia y la capacidad para ofrecer una buena experiencia.</p>
+<h3>Startups y SaaS</h3>
+<p>Una startup intenta resolver un problema mediante un producto y encontrar una forma de venderlo que pueda repetirse y crecer. En el caso de SaaS, ese producto es un software al que los clientes acceden por internet y por el que suelen pagar una suscripción.</p>
+<p>El trabajo comienza por entender a los usuarios y validar que necesitan la solución, continúa con una primera versión y mejora a partir de su uso.</p>
+`};
+
+P['administrar']={p:'d',t:'Cómo administrarlo',k:'I · Dinero',lead:'Mi distribución, basada en Págate primero.',kids:['vida','inversiones','fondo','disfrute'],tool:'reparto',toolT:'Reparto del mes',h:`
+<h2>La importancia de administrar nuestros ingresos</h2>
+<p>Administrar correctamente el dinero no consiste únicamente en controlar cuánto gastamos, sino en <b>decidir conscientemente qué función va a cumplir cada parte de nuestros ingresos</b>. El objetivo es encontrar un equilibrio entre cubrir nuestras necesidades actuales, construir patrimonio, mantener seguridad financiera y disfrutar del dinero que generamos.</p>
+<p>Una de las metodologías más conocidas es <b>Pay Yourself First (Págate primero)</b>. Su principio consiste en destinar una parte de nuestros ingresos al ahorro y las inversiones antes de comenzar a gastar, en lugar de ahorrar únicamente lo que sobra al finalizar el mes.</p>
+<p>Podemos complementar este principio dividiendo nuestros ingresos en cuatro categorías fundamentales:</p>
+<ol><li><b>Gastos de vida:</b> dinero destinado a cubrir nuestras necesidades y mantener nuestro nivel de vida.</li><li><b>Inversiones:</b> capital destinado a construir patrimonio y alcanzar objetivos financieros de largo plazo.</li><li><b>Fondo de seguridad y objetivos de mediano plazo:</b> dinero reservado para afrontar imprevistos y financiar metas futuras sin depender de nuestras inversiones.</li><li><b>Disfrute:</b> dinero destinado al entretenimiento, las experiencias y los deseos personales, sin comprometer nuestra estabilidad financiera.</li></ol>
+<h2>Mi distribución actual</h2>
+<p>Partiendo de estos principios, establezco una distribución que busca equilibrar mis necesidades presentes, la construcción de patrimonio, la seguridad financiera y el disfrute personal.</p>
+<div class="reparto">
+<div class="rbar"><i style="width:50%;background:var(--c-vida)"></i><i style="width:25%;background:var(--c-inv)"></i><i style="width:15%;background:var(--c-fondo)"></i><i style="width:10%;background:var(--c-disf)"></i></div>
+<a class="rrow" data-go="vida"><span class="dot" style="background:var(--c-vida)"></span><b>50%</b> Gastos de vida<span class="ar">→</span></a>
+<a class="rrow" data-go="inversiones"><span class="dot" style="background:var(--c-inv)"></span><b>25%</b> Inversiones<span class="ar">→</span></a>
+<a class="rrow" data-go="fondo"><span class="dot" style="background:var(--c-fondo)"></span><b>15%</b> Fondo de seguridad y objetivos<span class="ar">→</span></a>
+<a class="rrow" data-go="disfrute"><span class="dot" style="background:var(--c-disf)"></span><b>10%</b> Disfrute<span class="ar">→</span></a>
+</div>
+<p>Así, el <b>40% de lo que cobro se destina primero a construir mi futuro</b> (inversiones y fondo), antes de gastar en cualquier otra cosa.</p>
+<p class="nota">Esta estructura representa mi situación y mis prioridades actuales. Podrá revisarse y ajustarse cuando sea necesario, manteniendo siempre el propósito de cada categoría.</p>
+`};
+
+P['vida']={p:'d',t:'Gastos de vida',k:'I · Dinero · 50%',h:`
+<p>Esta categoría cubre los costos operativos e indispensables para mantener tu estándar de vida, confort, salud y movilidad. Representa la base sobre la cual funciona tu día a día.</p>
+<h3>Vivienda y hogar</h3>
+<ul><li><b>Alquiler:</b> canon mensual de la propiedad en la zona elegida.</li><li><b>Expensas:</b> expensas ordinarias y mantenimiento de la torre o edificio (amenities, seguridad, etc.).</li></ul>
+<h3>Movilidad y vehículo</h3>
+<ul><li><b>Seguro del vehículo:</b> póliza de cobertura contra todo riesgo.</li><li><b>Patente / impuesto automotor:</b> cuotas del vehículo.</li><li><b>Combustible / carga:</b> presupuesto estimado mensual para uso diario y viajes.</li><li><b>Mantenimiento preventivo y lavados:</b> services oficiales por kilometraje, cambio de fluidos, alineación, balanceo y lavados periódicos.</li></ul>
+<h3>Alimentación y nutrición</h3>
+<ul><li><b>Supermercado y artículos de hogar:</b> compras semanales o mensuales de insumos de cocina, alimentos frescos y artículos de limpieza e higiene personal.</li><li><b>Alimentación especializada:</b> compras en dietéticas, suplementación deportiva o productos específicos de nutrición.</li><li><b>Mercado diario:</b> frutería, carnicería, panadería o compras menores de cercanía.</li></ul>
+<h3>Salud y bienestar</h3>
+<ul><li><b>Medicina prepaga / obra social:</b> cuota mensual del plan de salud de alta cobertura.</li><li><b>Farmacia y medicamentos:</b> gastos recurrentes en medicamentos, cuidado de la piel y botiquín personal.</li><li><b>Gimnasio y deporte:</b> membresía de club o gimnasio y pases de entrenamiento.</li></ul>
+<h3>Servicios e infraestructura</h3>
+<ul><li><b>Servicios básicos:</b> energía eléctrica, gas natural y agua corriente.</li><li><b>Conectividad:</b> internet de alta velocidad o fibra óptica para el hogar.</li><li><b>Telefonía móvil:</b> plan de datos y llamadas del celular.</li><li><b>Servicios digitales básicos:</b> plataformas de trabajo, almacenamiento en la nube o herramientas indispensables de uso diario.</li></ul>
+`};
+
+P['inversiones']={p:'d',t:'Inversiones',k:'I · Dinero · 25%',h:`
+<p>Esta sección explica primero por qué el tiempo es un factor decisivo (el interés compuesto) y luego presenta tres métodos de inversión: la bolsa, las criptomonedas y los bienes raíces.</p>
+<h2>Interés compuesto</h2>
+<h4>¿Qué es?</h4>
+<p>El interés compuesto es el mecanismo por el cual los rendimientos de una inversión se reinvierten y pasan a formar parte del capital. A partir de ese momento, los rendimientos siguientes se calculan sobre el capital inicial y también sobre las ganancias acumuladas: los rendimientos generan, a su vez, nuevos rendimientos.</p>
+<h4>¿Por qué es importante?</h4>
+<p>Su efecto es pequeño al principio y crece cada vez más con el paso del tiempo. Por eso el tiempo y la constancia pesan tanto: cuanto antes se invierte y más tiempo permanecen invertidos los rendimientos, mayor es el efecto.</p>
+<div class="caja"><b>Ejemplo hipotético:</b> USD 1.000 invertidos durante 30 años al 5% anual llegan a USD 2.500 si la ganancia se calcula siempre sobre el capital inicial (interés simple) y a USD 4.321,94 si los rendimientos se reinvierten (interés compuesto).</div>
+<p class="nota">Es solo una ilustración: no representa una rentabilidad esperada, no incluye comisiones, impuestos ni inflación, y los rendimientos reales no están garantizados.</p>
+<h2>Métodos de inversión</h2>
+<p>Cada método tiene costos, plazos y riesgos distintos, y ninguno garantiza resultados.</p>
+<h3>Bolsa</h3>
+<p>La bolsa permite invertir en empresas, índices y carteras administradas, y su valor puede subir o bajar, por lo que antes de elegir un instrumento conviene entender qué contiene y qué riesgos tiene.</p>
+<ul><li><b>Acción:</b> una parte de la propiedad de una empresa. Su precio puede subir si la empresa crece y algunas reparten dividendos, pero al depender de una sola compañía tiene más riesgo que una cartera diversificada.</li><li><b>ETF:</b> un fondo que cotiza en bolsa y reúne varios activos en un solo instrumento, como los que siguen el S&amp;P 500. Si se concentra en un sector o en pocas compañías mantiene riesgos específicos.</li><li><b>Fondo común de inversión:</b> reúne el dinero de varias personas y lo administra con una estrategia definida, lo que da gestión profesional, pero conviene revisar antes su estrategia, sus costos y sus riesgos.</li></ul>
+<h3>Criptomonedas</h3>
+<p>Las criptomonedas son activos digitales con riesgos propios, entre ellos variaciones de precio muy grandes y los riesgos del intermediario o de la forma de custodia. Una suba pasada no asegura una ganancia futura.</p>
+<p>Antes de comprar conviene poder responder: qué activo se compra exactamente, cómo se guarda, qué riesgo tiene el intermediario o la custodia y qué pérdida podría soportarse.</p>
+<h3>Bienes raíces</h3>
+<p>Un inmueble puede generar ingresos por alquiler o cambiar de valor con el tiempo, pero antes de invertir conviene analizar el capital inicial y la financiación, los costos de mantenimiento y los impuestos, los períodos sin inquilino y la posibilidad de vender. Hay tres formas de participar:</p>
+<ul><li><b>Comprar para alquilar:</b> financiar una propiedad y alquilarla. Con un inmueble de USD 300.000, una cuota de USD 800 y un alquiler de USD 1.500, la diferencia bruta es de USD 700 al mes, pero no es ganancia neta porque faltan impuestos, mantenimiento, seguros, vacancia y gastos de compra.</li><li><b>Comprar en pozo:</b> adquirir una vivienda durante su construcción para venderla terminada a un valor mayor. El resultado depende del precio de compra, el avance de la obra, el plazo, el contrato y el mercado al vender.</li><li><b>Comprar, remodelar y vender:</b> mejorar una propiedad que necesita arreglos y venderla con un margen. Para evaluarla puede ayudar un arquitecto o ingeniero y un asesor inmobiliario; el costo de la obra, los tiempos y el precio final pueden cambiar el resultado.</li></ul>
+`};
+
+P['fondo']={p:'d',t:'Fondo de seguridad y objetivos',k:'I · Dinero · 15%',h:`
+<p>Esta categoría tiene como finalidad proporcionar estabilidad financiera en el presente y facilitar el cumplimiento de objetivos importantes en el futuro. Para lograrlo, se divide en dos etapas: una etapa de protección y una etapa de construcción de objetivos.</p>
+<p>La prioridad inicial de este fondo es garantizar la seguridad financiera. Antes de destinar recursos a objetivos personales o materiales, es importante contar con una reserva capaz de cubrir situaciones inesperadas sin afectar las inversiones de largo plazo ni generar endeudamiento innecesario.</p>
+<h2>Etapa 1: Fondo de seguridad</h2>
+<p>El primer objetivo consiste en acumular una reserva equivalente a, <b>al menos, seis meses de gastos de vida.</b> Este dinero debe mantenerse en instrumentos de alta liquidez y bajo riesgo, permitiendo acceder a él rápidamente en caso de emergencias.</p>
+<p>Este fondo puede utilizarse para afrontar situaciones como:</p>
+<ul><li>Pérdida temporal de ingresos.</li><li>Emergencias médicas.</li><li>Reparaciones importantes.</li><li>Gastos inesperados.</li><li>Cualquier circunstancia que requiera disponer de dinero de forma inmediata.</li></ul>
+<p>El propósito de esta etapa no es obtener una alta rentabilidad, sino proporcionar tranquilidad y estabilidad financiera ante eventos imprevistos.</p>
+<h2>Etapa 2: Fondo de objetivos</h2>
+<p>Una vez alcanzado el fondo de seguridad, los nuevos aportes pueden destinarse a la construcción de objetivos de mediano plazo. En esta etapa, el dinero deja de tener una función exclusivamente defensiva y comienza a orientarse hacia metas concretas.</p>
+<ul><li>Compra de un vehículo.</li><li>Entrada para una vivienda.</li><li>Mudanza a una nueva propiedad.</li><li>Estudios y formación profesional.</li><li>Viajes importantes.</li><li>Creación o financiación de un emprendimiento.</li><li>Otros proyectos personales.</li></ul>
+<p>Dado que estos objetivos suelen requerir varios años de ahorro y aportes constantes, los fondos pueden colocarse en instrumentos que permitan obtener cierta rentabilidad, siempre considerando el plazo y el nivel de riesgo adecuado para cada meta.</p>
+<h2>Propósito del fondo</h2>
+<p>El objetivo de esta categoría es equilibrar seguridad y progreso. Primero se construye una base financiera sólida capaz de afrontar imprevistos y, una vez alcanzada esa protección, los recursos comienzan a trabajar en la consecución de metas personales de mediano plazo.</p>
+<p>De esta manera, el sistema permite proteger el presente, prepararse para situaciones inesperadas y avanzar de forma organizada hacia objetivos importantes sin comprometer las inversiones destinadas a la creación de patrimonio y la jubilación.</p>
+`};
+
+P['disfrute']={p:'d',t:'Vacaciones y disfrute',k:'I · Dinero · 10%',h:`
+<p>Esta categoría cubre los gastos destinados al ocio, experiencias, entretenimiento y consumos personales. Representa la inversión en tu calidad de vida, recreación y bienestar en el presente.</p>
+<h3>Viajes</h3>
+<ul><li><b>Viajes internacionales:</b> aéreos, hospedaje, transporte y gastos generales para viajes al exterior.</li><li><b>Viajes locales y escapadas:</b> destinos nacionales, escapadas de fin de semana, alquiler de vehículos y hotelería.</li></ul>
+<h3>Salidas a comer</h3>
+<ul><li><b>Salidas especiales:</b> cenas y almuerzos en restaurantes sofisticados, experiencias gourmet, rooftops y reservas especiales.</li></ul>
+<h3>Cines y meriendas</h3>
+<ul><li><b>Entretenimiento y salidas cortas:</b> entradas de cine, consumo en salas, salidas a cafés de especialidad, meriendas y actividades recreativas de uso frecuente.</li></ul>
+<h3>Compras personales</h3>
+<ul><li><b>Ropa e indumentaria:</b> renovación de vestuario, prendas de marca y calzado.</li><li><b>Perfumes y cuidado personal:</b> fragancias importadas, perfumería y artículos de estética personal.</li></ul>
+`};
+
+P['retiro']={p:'d',t:'Plan de retiro',k:'I · Dinero',lead:'Construir el patrimonio para dejar de depender del trabajo.',tool:'retiro',toolT:'Calculadora de retiro',h:`
+<h2>¿Por qué es importante tener un plan de retiro?</h2>
+<p>Un <b>plan de retiro</b> tiene como objetivo construir el patrimonio necesario para que, llegado el momento, podamos <b>dejar de depender de nuestros ingresos laborales y disponer de mayor libertad sobre nuestro tiempo</b>. No se trata simplemente de ahorrar dinero para el futuro, sino de prepararnos económicamente para disfrutar de una nueva etapa de nuestra vida sin la obligación de seguir trabajando.</p>
+<p>Para conseguirlo, es fundamental comenzar a planificar con anticipación, aprovechando <b>el ahorro constante, las inversiones y el poder del interés compuesto</b> para acumular capital a lo largo de nuestra vida laboral.</p>
+<p>El propósito no es acumular la mayor cantidad de dinero posible, sino <b>alcanzar un patrimonio suficiente para financiar el estilo de vida que deseamos durante nuestra jubilación</b>, manteniendo nuestra independencia económica y la posibilidad de dedicar nuestro tiempo a lo que realmente disfrutamos.</p>
+<h2>Nuestro horizonte de inversión y jubilación</h2>
+<p>Nuestro plan de retiro toma como referencia <b>comenzar a realizar aportes sistemáticos a los 25 años y jubilarnos aproximadamente a los 60</b>, estableciendo un <b>período de acumulación de 35 años.</b></p>
+<p>Elegimos este horizonte porque representa una etapa laboral razonable que nos permite <b>aprovechar el tiempo y el interés compuesto para construir nuestro patrimonio</b>, sin necesidad de prolongar nuestra vida laboral más de lo deseado.</p>
+<ul><li><b>55 años — Jubilación anticipada:</b> una posibilidad si conseguimos acumular suficiente patrimonio antes de lo previsto.</li><li><b>60 años — Objetivo principal:</b> buscamos alcanzar la independencia económica y disponer de mayor libertad para disfrutar de nuestro tiempo.</li></ul>
+<p>Nuestro objetivo principal es <b>financiar aproximadamente 30 años de jubilación, desde los 60 hasta los 90 años</b>, contemplando también la posibilidad de vivir más tiempo. Estas edades son referencias de planificación, no fechas obligatorias. Podemos adaptar nuestro horizonte según nuestros ingresos, capacidad de ahorro, patrimonio acumulado y circunstancias personales.</p>
+<h2>La regla del 4% y el patrimonio objetivo</h2>
+<p>La <b>regla del 4%</b> es una referencia que nos permite estimar cuánto patrimonio necesitamos acumular para financiar nuestro estilo de vida durante la jubilación. Consiste en planificar un retiro inicial equivalente al 4% del patrimonio alcanzado.</p>
+<div class="formula">patrimonio objetivo = gastos anuales ÷ 0,04</div>
+<p>Por ejemplo, si queremos disponer de <b>USD 3.000 mensuales con el poder adquisitivo de hoy</b>, necesitaríamos USD 36.000 anuales, lo que equivale a un patrimonio objetivo de <b>USD 900.000 expresados en dólares actuales</b>.</p>
+<p>Como todavía faltan años para nuestra jubilación, debemos <b>ajustar ese patrimonio objetivo por la inflación estimada</b> hasta la fecha de retiro, para conservar el poder adquisitivo que deseamos. Una vez determinado el monto futuro, podemos calcular cuánto necesitamos invertir periódicamente utilizando nuestro horizonte de acumulación y una rentabilidad anual nominal estimada.</p>
+<h3>¿Cómo funciona el retiro del 4%?</h3>
+<p>Al jubilarnos, nuestro patrimonio permanece invertido con el objetivo de seguir generando rendimientos mientras financiamos nuestros gastos.</p>
+<ul><li><b>Primer año:</b> retiramos el 4% del patrimonio acumulado al comenzar la jubilación.</li><li><b>Años siguientes:</b> ajustamos por inflación el importe retirado el año anterior, en lugar de retirar automáticamente el 4% del saldo actualizado.</li><li><b>Rendimientos y capital:</b> los retiros pueden financiarse tanto con las ganancias de nuestras inversiones como con una parte del capital acumulado.</li></ul>
+<p><b>El objetivo no es conservar intacto nuestro patrimonio, sino utilizarlo para financiar nuestra jubilación durante aproximadamente 30 años.</b></p>
+<p class="nota">La regla del 4% no garantiza que el dinero alcance durante todo ese período. Por eso, es importante revisar periódicamente nuestra situación financiera y adaptar los retiros cuando las condiciones del mercado lo requieran. Finalmente, el patrimonio objetivo es una referencia, no un límite.</p>
+<h2>La ventaja de acumular capital anticipadamente</h2>
+<p>Aunque nuestro plan de retiro toma como referencia <b>comenzar a realizar aportes sistemáticos a los 25 años</b>, acumular capital antes de esa edad puede representar una ventaja importante. Si durante nuestros primeros años de generación de ingresos tenemos gastos reducidos, podemos aprovechar esa oportunidad para <b>construir una base de capital que continúe creciendo mediante el interés compuesto</b> durante los siguientes 35 años.</p>
+<p>Contar con ese capital inicial nos permitiría <b>reducir los aportes mensuales futuros, mantenerlos para acumular un patrimonio mayor o incluso adelantar nuestra jubilación</b>, dependiendo de los resultados de nuestras inversiones.</p>
+<h4>Capital inicial de USD 25.000</h4>
+<p>Comenzar con <b>USD 25.000 acumulados</b> representaría una ventaja considerable frente a partir desde cero. Este capital tendría 35 años para generar rendimientos compuestos, contribuyendo al crecimiento de nuestro patrimonio y reduciendo la dependencia de las aportaciones posteriores.</p>
+<h4>Capital inicial de USD 50.000</h4>
+<p>Alcanzar <b>USD 50.000 acumulados</b> supondría una ventaja todavía mayor. Al partir de una base más importante, el interés compuesto tendría un impacto potencial superior, permitiéndonos reducir más significativamente los aportes futuros o mantenerlos para acelerar la acumulación.</p>
+<p class="nota">Estos montos son referencias orientativas, no objetivos obligatorios. Lo importante es aprovechar nuestra juventud para adelantar parte del esfuerzo de acumulación, teniendo presente que los rendimientos no están garantizados.</p>
+`};
+
+P['estudiar']={p:'d',t:'¿Qué estudiar?',k:'I · Dinero · Carrera profesional',h:`
+<p>Esta guía tiene como objetivo explorar diferentes <b>profesiones, carreras y oficios que puedo aprender y desarrollar a largo plazo</b>, mientras continúo construyendo mis propias fuentes de ingresos mediante el e-commerce u otros proyectos.</p>
+<p>No se trata solamente de elegir qué estudiar, sino de conocer qué hace cada profesional, cómo puede formarse, dónde puede trabajar y qué posibilidades tiene de crecer o desarrollar una actividad independiente. La intención es tomar una decisión informada, considerando mis intereses, el tiempo de formación, las oportunidades laborales y el potencial económico de cada camino.</p>
+<div class="caja"><b>Una consideración al elegir: la inteligencia artificial.</b> La inteligencia artificial está transformando muchas profesiones, pero su impacto no es igual en todas las tareas ni permite anticipar con certeza el futuro de cada carrera. Al evaluar una alternativa, conviene investigar cómo se utilizan estas herramientas en ese sector, qué actividades pueden automatizarse y qué conocimientos humanos siguen siendo importantes. El objetivo no es descartar profesiones por su relación con la IA, sino considerarla como un factor más.</div>
+<h2>Áreas de formación profesional</h2>
+<p>Las opciones están organizadas por sus principales campos de conocimiento y tipos de trabajo. Algunas profesiones pueden combinar varias áreas o recorrerse a través de diferentes títulos, tecnicaturas, cursos y experiencias prácticas.</p>
+<h3>Tecnología y habilidades digitales</h3>
+<p>Profesiones relacionadas con la programación, los sistemas informáticos, el análisis de datos, la ciberseguridad y el desarrollo de soluciones digitales. Permiten trabajar en organizaciones o crear proyectos y servicios propios.</p>
+<h3>Habilidades técnicas y oficios</h3>
+<p>Profesiones relacionadas con la instalación, el diseño, el funcionamiento y el mantenimiento de máquinas, sistemas e infraestructura. Combinan conocimientos técnicos con aplicación práctica, tanto en empresas como en servicios independientes.</p>
+<h3>Ciencias económicas, jurídicas y empresariales</h3>
+<p>Disciplinas que estudian las leyes, el funcionamiento de las empresas, la administración de recursos y las decisiones económicas. Permiten perfiles en organizaciones, instituciones, consultorías y servicios independientes.</p>
+<h3>Salud y ciencias de la vida</h3>
+<p>Profesiones dedicadas al bienestar, la prevención, el diagnóstico, el tratamiento y el estudio de los seres vivos. Muchas requieren formación específica, prácticas profesionales y habilitaciones.</p>
+<h3>Educación, ciencias sociales y comunicación</h3>
+<p>Disciplinas relacionadas con el aprendizaje, el comportamiento humano, la vida en sociedad y la producción de mensajes y contenidos.</p>
+<p><b>El propósito final es encontrar una formación que combine mis intereses, posibilidades de inserción laboral, estabilidad económica, crecimiento y oportunidades de independencia</b>, sin dejar de desarrollar mis propios negocios.</p>
+`};
+
+
+// ===== II · SALUD =====
+P['salud']={p:'s',t:'Salud',k:'Capítulo II',lead:'Ejercicio, alimentación y sueño.',kids:['ejercicio','alimentacion','sueno']};
+
+P['ejercicio']={p:'s',t:'Ejercicio físico',k:'II · Salud',lead:'Fuerza y capacidad cardiorrespiratoria.',kids:['gimnasio','calistenia','running','natacion','ciclismo'],h:`
+<p>El ejercicio es uno de los pilares de la salud. El cuerpo se adapta a los estímulos que recibe y, con entrenamiento, se vuelve más fuerte, resistente y capaz, tanto en el día a día como en el deporte.</p>
+<p>Me enfoco en dos capacidades: la <b>fuerza e hipertrofia</b>, para construir un cuerpo más fuerte y con más músculo, y la <b>capacidad cardiorrespiratoria</b>, para sostener esfuerzos largos. Juntas dan un físico equilibrado y funcional, preparado para el gimnasio y para deportes como el fútbol, el boxeo o las artes marciales.</p>
+
+<h2>Fuerza</h2>
+<p>Entrenar fuerza es aplicar una resistencia para que el cuerpo se adapte y se vuelva más fuerte. No es solo para ganar músculo: es de las formas de ejercicio con más impacto en la salud, y debería estar en cualquier plan.</p>
+<details><summary>Beneficios</summary>
+<ul>
+<li><b>Más músculo y más fuerza:</b> mover más carga con menos esfuerzo, en el deporte y en la vida diaria.</li>
+<li><b>Huesos y articulaciones:</b> más densidad ósea y tendones y ligamentos más fuertes.</li>
+<li><b>Composición corporal:</b> el músculo eleva un poco el gasto diario y facilita perder grasa.</li>
+<li><b>Menos lesiones:</b> un cuerpo fuerte soporta mejor las cargas.</li>
+<li><b>Salud y longevidad:</b> mejor control de la glucosa y salud cardiovascular, y más autonomía al envejecer.</li>
+<li><b>Cabeza:</b> menos estrés, más autoestima, disciplina y constancia.</li>
+</ul></details>
+<div class="k" style="margin:22px 0 -10px">Cómo la entreno</div>
+<a class="ir" data-go="gimnasio"><span>Gimnasio<small>Cargas progresivas y controladas, con máquinas y pesos libres.</small></span><span class="ar">→</span></a>
+<a class="ir" data-go="calistenia"><span>Calistenia<small>El peso corporal como resistencia: flexiones, dominadas, fondos.</small></span><span class="ar">→</span></a>
+
+<h2>Capacidad cardiorrespiratoria</h2>
+<p>Es la capacidad del cuerpo para captar oxígeno, transportarlo y usarlo durante el esfuerzo. Cuanto mayor es, menos cuesta una misma tarea y más tiempo se sostiene sin fatiga.</p>
+<details><summary>Beneficios</summary>
+<ul>
+<li><b>Corazón:</b> bombea más sangre por latido y baja el riesgo cardiovascular.</li>
+<li><b>Resistencia:</b> aguantar más antes de cansarse, en el deporte y en el día.</li>
+<li><b>Metabolismo:</b> mejor sensibilidad a la insulina y perfil lipídico.</li>
+<li><b>Peso:</b> sube el gasto energético y complementa al entrenamiento de fuerza.</li>
+<li><b>Cabeza y descanso:</b> menos estrés y ansiedad, mejor sueño.</li>
+</ul></details>
+<div class="k" style="margin:22px 0 -10px">Cómo la entreno</div>
+<a class="ir" data-go="running"><span>Running<small>Accesible, sin equipamiento ni horarios fijos.</small></span><span class="ar">→</span></a>
+<a class="ir" data-go="natacion"><span>Natación<small>Ritmo, distancia y respiración coordinada.</small></span><span class="ar">→</span></a>
+<a class="ir" data-go="ciclismo"><span>Ciclismo<small>Continuo o por intervalos, con poco impacto.</small></span><span class="ar">→</span></a>
+`};
+
+
+P['gimnasio']={p:'s',t:'Gimnasio',k:'II · Salud · Ejercicio',h:`
+<div class="caja">Registro mis rutinas en <b>Hevy</b>, una aplicación para poner en práctica todo lo que está acá.</div>
+<p>Un buen entrenamiento no consiste en hacer muchos ejercicios o pasar más horas en el gimnasio. Lo realmente importante es seguir una planificación que permita progresar con el paso del tiempo.</p>
+<p>El principio fundamental para ganar masa muscular y fuerza es la <b>sobrecarga progresiva</b>. Con el paso de las semanas o los meses, el músculo debe recibir un estímulo ligeramente mayor al que ya está acostumbrado. Esa progresión puede lograrse aumentando el peso, realizando más repeticiones con la misma carga, mejorando la técnica de ejecución o incrementando el volumen de entrenamiento.</p>
+<p>Todos los conceptos que siguen tienen un mismo objetivo: aplicar la sobrecarga progresiva de la forma más eficiente posible. Primero elegimos cómo distribuir los entrenamientos durante la semana, luego seleccionamos los ejercicios, determinamos el volumen, aprendemos a controlar la intensidad y, por último, vemos herramientas para optimizar la progresión.</p>
+<p>Registrar cada entrenamiento también es fundamental: ejercicios, peso, repeticiones y esfuerzo permiten comprobar si realmente estamos progresando.</p>
+
+<h2>Paso 1 · Elegir un split</h2>
+<p>El <b>split de entrenamiento</b> es la forma en la que distribuimos los grupos musculares a lo largo de la semana. No existe un split perfecto; la mejor opción depende de cuántos días puedas entrenar y de tu capacidad de recuperación. Lo importante es que cada grupo muscular reciba suficiente volumen y pueda recuperarse antes de volver a entrenarlo.</p>
+<h3>Arnold Split</h3>
+<p>Agrupa los músculos según su función y permite entrenar cada grupo dos veces por semana. Excelente para quienes entrenan <b>6 días por semana</b> y buscan priorizar la hipertrofia.</p>
+<table><tr><td>Lunes</td><td>Pecho y espalda</td></tr><tr><td>Martes</td><td>Hombros, bíceps y tríceps</td></tr><tr><td>Miércoles</td><td>Piernas</td></tr><tr><td>Jueves</td><td>Pecho y espalda</td></tr><tr><td>Viernes</td><td>Hombros, bíceps y tríceps</td></tr><tr><td>Sábado</td><td>Piernas</td></tr><tr><td>Domingo</td><td>Descanso</td></tr></table>
+<h3>Push Pull Legs (PPL)</h3>
+<p>Organiza los entrenamientos según el tipo de movimiento.</p>
+<ul><li><b>Push (empuje):</b> pecho, hombros, tríceps.</li><li><b>Pull (tirón):</b> espalda, bíceps, antebrazos.</li><li><b>Legs (piernas):</b> cuádriceps, femorales, glúteos, gemelos.</li></ul>
+<p>También suele utilizarse <b>6 días por semana</b>, aunque puede adaptarse a menos días.</p>
+<h3>¿Cuál elegir?</h3>
+<p>Ambos funcionan muy bien. Lo importante es elegir uno que puedas mantener de forma constante y que te permita recuperarte. Si recién empezás o no podés entrenar seis días, existen opciones como <b>Upper/Lower</b> o <b>Full Body</b>.</p>
+<p class="nota">El split por sí solo no determina los resultados. La progresión, la técnica, el volumen y la constancia son mucho más importantes que la distribución elegida.</p>
+
+<h2>Paso 2 · Seleccionar los ejercicios</h2>
+<p>Cada grupo muscular tiene distintas porciones o funciones, por lo que conviene combinar movimientos que lo trabajen desde diferentes ángulos. Lo recomendable es elegir entre <b>dos y cuatro ejercicios por grupo muscular</b>, priorizando una buena técnica y la posibilidad de progresar.</p>
+<details><summary>Pecho</summary>
+<p>Se divide en porción superior (clavicular) y media e inferior (esternal). Conviene incluir ambas zonas y movimientos en posición de estiramiento.</p>
+<p><b>Pecho superior</b> — los presses inclinados dan una apariencia más llena: press inclinado con barra, en máquina Smith o con mancuernas.</p>
+<p><b>Pecho medio e inferior</b> — los presses planos son la base del volumen: press de banca con barra o con mancuernas.</p>
+<p><b>Estiramiento</b> — aperturas con mancuernas, en polea, unilaterales en polea, Peck Deck.</p></details>
+<details><summary>Espalda</summary>
+<p><b>Amplitud</b> (codos cerca del cuerpo): jalón al pecho, remo con agarre supino, remo unilateral en polea, pullover en polea.</p>
+<p><b>Densidad</b>: remo con barra, remo con mancuernas en banco inclinado, remo en máquina con agarre abierto, remo T en máquina.</p>
+<p><b>Zona lumbar</b> — los erectores espinales extienden y estabilizan la columna. Uno o dos ejercicios por semana alcanzan: peso muerto convencional, peso muerto rumano, hiperextensiones, buenos días, extensiones lumbares en banco romano.</p></details>
+<details><summary>Bíceps</summary>
+<p>Dos cabezas (larga y corta) más el braquial, que da grosor al brazo.</p>
+<p><b>Cabeza larga</b> (brazo detrás del cuerpo): curl inclinado con mancuernas, curl inclinado alternado.</p>
+<p><b>Cabeza corta</b> (brazo delante del cuerpo): curl predicador con barra Z o con mancuernas.</p>
+<p><b>Braquial</b> (agarre neutro): curl martillo con mancuernas o en polea.</p></details>
+<details><summary>Tríceps</summary>
+<p>Tres cabezas: larga, lateral y medial. Todos los ejercicios activan las tres; cambia cuál recibe más estímulo según la posición del brazo.</p>
+<p><b>Brazo por encima de la cabeza</b> (más cabeza larga): extensión en polea por encima de la cabeza, extensión con mancuerna, extensión francesa.</p>
+<p><b>Brazos junto al cuerpo</b> (más lateral y medial): jalón con barra, con cuerda, con agarre invertido.</p>
+<p><b>Compuestos</b>: fondos en paralelas, fondos en máquina, press de banca agarre cerrado.</p>
+<p class="nota">Idea clave: combinar un ejercicio con los brazos por encima de la cabeza y otro con los brazos pegados al cuerpo.</p></details>
+<details><summary>Hombros</summary>
+<p><b>Deltoides anterior</b>: press militar con barra, con mancuernas o en máquina.</p>
+<p><b>Deltoides lateral</b> (el que da amplitud): elevaciones laterales con mancuernas, en polea o en máquina.</p>
+<p><b>Deltoides posterior</b>: face pull, Peck Deck invertido, cruce unilateral en polea.</p></details>
+<details><summary>Abdominales</summary>
+<p>Forman parte del core: estabilizan la columna, transmiten fuerza y protegen la zona lumbar. Que se marquen depende principalmente del porcentaje de grasa corporal. Entrenarlos 2 a 3 veces por semana suele alcanzar.</p>
+<p><b>Flexión de columna</b>: crunch en máquina, en polea, en banco declinado, elevación parcial del tronco.</p>
+<p><b>Elevación de piernas</b>: elevaciones de piernas o rodillas colgado, en banco, reverse crunch.</p>
+<p><b>Estabilidad</b>: plancha frontal, plancha lateral, dead bug, Pallof press.</p></details>
+<details><summary>Piernas</summary>
+<p><b>Cuádriceps</b>: sentadilla libre, en Smith, prensa, sentadilla búlgara, hack squat, extensión de cuádriceps.</p>
+<p><b>Isquiotibiales</b>: peso muerto rumano, piernas rígidas, curl femoral sentado o acostado.</p>
+<p><b>Glúteos</b>: hip thrust, sentadilla profunda, peso muerto rumano, zancadas, patada de glúteo en polea.</p>
+<p><b>Gemelos</b> (rodilla extendida y flexionada): elevación de pie, sentado, en prensa.</p>
+<p><b>Aductores</b>: máquina de aductores, sentadilla sumo, zancadas laterales.</p></details>
+
+<h2>Paso 3 · Determinar el volumen</h2>
+<p>El volumen es la cantidad total de trabajo que realiza un grupo muscular durante la semana, medido en <b>series efectivas</b>. Muy pocas series no generan estímulo suficiente; demasiadas dificultan la recuperación.</p>
+<ul><li><b>MV:</b> volumen mínimo para mantener la masa muscular.</li><li><b>MEV:</b> volumen mínimo que comienza a producir hipertrofia.</li><li><b>MAV:</b> rango donde normalmente se obtiene el mayor crecimiento.</li><li><b>MRV:</b> máximo volumen del que el cuerpo puede recuperarse.</li></ul>
+<div class="tscroll"><table class="vol"><tr><th>Músculo</th><th>MV</th><th>MEV</th><th>MAV</th><th>MRV</th></tr>
+<tr><td>Pecho</td><td>4-6</td><td>8-10</td><td>10-20</td><td>20-22</td></tr>
+<tr><td>Espalda</td><td>6-8</td><td>10-12</td><td>12-20</td><td>22-25</td></tr>
+<tr><td>Hombros</td><td>6-8</td><td>8-10</td><td>10-20</td><td>20-24</td></tr>
+<tr><td>Bíceps</td><td>4-6</td><td>6-8</td><td>8-16</td><td>18-20</td></tr>
+<tr><td>Tríceps</td><td>4-6</td><td>6-8</td><td>8-16</td><td>18-20</td></tr>
+<tr><td>Cuádriceps</td><td>6-8</td><td>8-10</td><td>10-18</td><td>20-22</td></tr>
+<tr><td>Isquios</td><td>4-6</td><td>6-8</td><td>8-16</td><td>16-18</td></tr>
+<tr><td>Glúteos</td><td>4-6</td><td>6-8</td><td>8-16</td><td>18-20</td></tr>
+<tr><td>Gemelos</td><td>6-8</td><td>10-12</td><td>12-20</td><td>22-25</td></tr>
+<tr><td>Abdominales</td><td>4-6</td><td>6-8</td><td>8-15</td><td>18-20</td></tr></table></div>
+<p class="nota">Series semanales. Son un punto de partida: empezá cerca del MEV o en la parte baja del MAV y subí solo si seguís progresando y recuperando bien.</p>
+<h4>Señales de que necesitás más volumen</h4>
+<ul><li>No progresás desde hace varias semanas.</li><li>Te recuperás completamente entre sesiones.</li><li>Terminás con la sensación de que podrías hacer bastante más.</li><li>No sentís fatiga excesiva.</li></ul>
+<h4>Señales de que necesitás menos volumen</h4>
+<ul><li>Tu rendimiento baja de una semana a otra.</li><li>Estás constantemente fatigado.</li><li>Las agujetas duran demasiado y afectan el siguiente entrenamiento.</li><li>Tenés molestias articulares frecuentes.</li><li>Baja tu motivación por exceso de fatiga.</li></ul>
+<h4>¿Qué es una serie efectiva?</h4>
+<p>Si hacés 15 series de pecho, ¿cuentan las 15? No: solo cuentan las <b>series efectivas</b>, las que se realizan lo suficientemente cerca del fallo muscular, normalmente entre <b>0 y 3 repeticiones en reserva (RIR)</b>.</p>
+
+<h2>Paso 4 · Intensidad del entrenamiento</h2>
+<p>La intensidad es el nivel de esfuerzo con el que se realiza una serie: qué tan cerca se entrena del fallo. El volumen determina cuánto trabajo hacés; la intensidad, la calidad del estímulo.</p>
+<h3>RIR — Repeticiones en reserva</h3>
+<p>Cuántas repeticiones más podrías haber hecho antes del fallo. Cuanto menor el RIR, mayor la intensidad.</p>
+<table><tr><th>RIR</th><th>Significado</th></tr><tr><td>5</td><td>Quedaban unas 5 repeticiones.</td></tr><tr><td>4</td><td>Quedaban unas 4.</td></tr><tr><td>3</td><td>Aún podías hacer 3 más.</td></tr><tr><td>2</td><td>Muy cerca del fallo.</td></tr><tr><td>1</td><td>Prácticamente al límite.</td></tr><tr><td>0</td><td>Fallo: no sale otra con técnica correcta.</td></tr></table>
+<div class="caja">Para hipertrofia, trabajar entre <b>0 y 3 RIR</b>: estímulo suficiente sin llegar al fallo en todas las series.</div>
+<h3>RPE — Esfuerzo percibido</h3>
+<p>Escala del 1 al 10. RPE 10 = RIR 0 · RPE 9 = RIR 1 · RPE 8 = RIR 2 · RPE 7 = RIR 3 · RPE 6 o menos = más de 4 RIR. En esta guía la referencia es el RIR, por ser más fácil de aplicar.</p>
+<h3>Técnicas para aumentar la intensidad</h3>
+<p>Generan más fatiga, así que conviene usarlas de forma puntual, sobre todo en las últimas series de un ejercicio.</p>
+<p><b>Drop set:</b> llegar cerca del fallo, bajar el peso un 20-40 % y seguir sin descansar. Ej.: press 30 kg × 10 → 22 kg × 6-8 → 15 kg al máximo.</p>
+<p><b>Rest-pause:</b> serie cerca del fallo, descansar 10-20 segundos y seguir con el mismo peso. Ej.: curl × 10 (RIR 0-1), 15 s, 3 más, 15 s, 2-3 más.</p>
+<p><b>Series descendentes mecánicas:</b> pasar a una variante más fácil con el mismo peso. Ej.: elevaciones laterales sentado → de pie.</p>
+<p><b>Repeticiones parciales:</b> después del fallo en recorrido completo, seguir solo en la parte del movimiento donde todavía hay fuerza.</p>
+<p><b>Repeticiones forzadas:</b> al llegar al fallo, un compañero ayuda lo mínimo para completar dos o tres más.</p>
+`};
+
+P['calistenia']={p:'s',t:'Calistenia',k:'II · Salud · Ejercicio',h:`
+<p>La calistenia es una forma de entrenar la fuerza utilizando principalmente el peso del propio cuerpo como resistencia. Incluye movimientos como flexiones, dominadas, fondos, sentadillas y sus distintas variantes. Puede practicarse con poco equipamiento; una barra y unas paralelas amplían las posibilidades de ejercicios.</p>
+<h2>Cómo se progresa</h2>
+<p>El principio general es adaptar la dificultad al nivel de cada persona y aumentarla de manera gradual: modificando la inclinación o la palanca del cuerpo, cambiando la variante del ejercicio, ampliando el recorrido, sumando repeticiones o series, controlando más el movimiento y, cuando corresponda, añadiendo carga externa.</p>
+<p>La progresión debe conservar una técnica controlada. Si una variante todavía resulta demasiado exigente, se elige una versión más accesible; si ya no supone un desafío, se avanza a otra más difícil.</p>
+<h2>Organización del entrenamiento</h2>
+<p>Una opción es separar los movimientos de <b>empuje</b> (pecho, hombros y tríceps), <b>jalón</b> (espalda y bíceps) y <b>piernas</b> (tren inferior).</p>
+<p>La elección de ejercicios, variantes, series y descansos depende del nivel, los objetivos y los recursos disponibles.</p>
+`};
+
+P['running']={p:'s',t:'Running',k:'II · Salud · Ejercicio',lead:'Accesible, sin equipamiento ni horarios fijos.',h:`
+<p>Uno de los métodos más accesibles y eficaces: no requiere equipamiento especializado ni horarios fijos. Aumenta la capacidad de sostener esfuerzos prolongados, mejora la recuperación y construye una base física útil para otros deportes.</p>
+<p class="pendiente">✎ Por escribir: principios, métodos y progresión del running.</p>`};
+P['natacion']={p:'s',t:'Natación',k:'II · Salud · Ejercicio',lead:'Ritmo, distancia y respiración coordinada.',h:`
+<p>Combina el desplazamiento en el agua con la coordinación de la respiración y permite regular el esfuerzo mediante la distancia, el ritmo y los descansos.</p>
+<p class="pendiente">✎ Por escribir: características y pautas para organizar la práctica.</p>`};
+P['ciclismo']={p:'s',t:'Ciclismo',k:'II · Salud · Ejercicio',lead:'Continuo o por intervalos, con poco impacto.',h:`
+<p>Desarrolla la capacidad cardiorrespiratoria mediante el pedaleo, al aire libre o en bici fija. Permite esfuerzos continuos o intervalos, fortalece el tren inferior y genera menos impacto sobre las articulaciones que el running, por lo que sirve para regular la carga semanal.</p>
+<p class="pendiente">✎ Por escribir: fundamentos y formas de organizar los entrenamientos.</p>`};
+
+
+P['alimentacion']={p:'s',t:'Alimentación',k:'II · Salud',lead:'Calcular, construir y complementar.',kids:['calorias','dieta','suplementos'],h:`
+<p>La alimentación es uno de los pilares fundamentales de la salud, el rendimiento físico y la calidad de vida. Todo lo que el organismo necesita para funcionar —producir energía, recuperarse, crecer y mantenerse sano— proviene de los nutrientes que obtenemos a través de los alimentos.</p>
+<p>Independientemente del objetivo, ya sea ganar masa muscular, perder grasa, mejorar el rendimiento deportivo o simplemente cuidar la salud, una buena alimentación proporciona al cuerpo los recursos necesarios para alcanzar esas adaptaciones. <b>El entrenamiento actúa como el estímulo para generar cambios, pero es la nutrición la que aporta la energía y los materiales necesarios para que esos cambios puedan producirse.</b></p>
+<h2>Beneficios de una buena alimentación</h2>
+<h4>Proporciona la energía necesaria</h4>
+<p>Los alimentos suministran la energía para entrenar, estudiar, trabajar y todas las funciones del cuerpo. Una alimentación adecuada mantiene el rendimiento durante el día y reduce la fatiga.</p>
+<h4>Favorece la recuperación y el desarrollo muscular</h4>
+<p>Después del entrenamiento, el cuerpo necesita nutrientes para reparar los tejidos y adaptarse. Proteínas, carbohidratos y grasas saludables suficientes permiten progresar de forma constante.</p>
+<h4>Mejora la salud y previene enfermedades</h4>
+<p>Ayuda a mantener un peso saludable, controlar glucosa y colesterol, regular la presión arterial y disminuir el riesgo de enfermedades crónicas como la diabetes tipo 2 o las cardiovasculares.</p>
+<h4>Optimiza el rendimiento físico y mental</h4>
+<p>Mejora la capacidad para entrenar, aumenta la resistencia, favorece la concentración y contribuye a un buen estado de ánimo.</p>
+<h4>Contribuye a una mejor composición corporal</h4>
+<p>Es uno de los factores que más influye en ganar músculo y perder grasa. Combinada con el entrenamiento adecuado, permite alcanzar objetivos de forma eficiente y sostenible.</p>
+<h4>Favorece la salud a largo plazo</h4>
+<p>Los buenos hábitos permiten conservar la capacidad funcional con los años y promover un envejecimiento más saludable.</p>
+<h2>¿Cómo organizar la alimentación?</h2>
+<p>Una buena alimentación sigue un proceso organizado en tres etapas:</p>
+<ol><li><a data-go="calorias"><b>Calcular las necesidades energéticas y los macronutrientes</b></a>: cuántas calorías y cuántos gramos de proteínas, carbohidratos y grasas necesita el cuerpo según el objetivo.</li><li><a data-go="dieta"><b>Construir la dieta</b></a>: elegir los alimentos que cubren esas necesidades, conociendo las fuentes de cada macronutriente.</li><li><a data-go="suplementos"><b>Suplementación</b></a>: qué suplementos tienen evidencia, cuándo son útiles y por qué son un complemento y no un reemplazo.</li></ol>
+`};
+
+P['calorias']={p:'s',t:'Calcular necesidades calóricas',k:'II · Salud · Alimentación · 1',tool:'macros',toolT:'Calorías y macros',h:`
+<p>Antes de elegir qué alimentos vas a consumir, primero necesitás saber <b>cuántas calorías y macronutrientes requiere tu cuerpo</b>. Este cálculo es el punto de partida para construir una dieta adaptada a tu objetivo.</p>
+<h3>Paso 1 · Definir tu objetivo</h3>
+<ul><li><b>Ganar masa muscular:</b> superávit calórico, consumir más calorías de las que gastás.</li><li><b>Perder grasa:</b> déficit calórico, consumir menos de las que gastás.</li><li><b>Recomposición corporal:</b> perder grasa de forma controlada mientras se mantiene o aumenta el músculo. Déficit pequeño o calorías cercanas al mantenimiento.</li></ul>
+<h3>Paso 2 · Calcular tu metabolismo basal</h3>
+<p>Es la energía que tu cuerpo necesita para mantenerse con vida, aun en reposo todo el día.</p>
+<div class="formula">peso corporal × 22 = calorías basales</div>
+<p class="nota">Es una aproximación que sirve como punto de partida.</p>
+<h3>Paso 3 · Calcular tu gasto calórico diario</h3>
+<div class="formula">calorías basales × factor de actividad</div>
+<ul><li>Sedentario: <b>1,3 – 1,6</b></li><li>Poco activo: <b>1,5 – 1,8</b></li><li>Activo: <b>1,7 – 2,0</b></li><li>Muy activo: <b>1,9 – 2,2</b></li></ul>
+<p>El resultado estima las calorías que tu cuerpo consume en un día para mantener su peso actual.</p>
+<h3>Paso 4 · Ajustar según tu objetivo</h3>
+<ul><li><b>Ganar masa muscular:</b> sumar entre 200 y 500 kcal.</li><li><b>Perder grasa:</b> restar entre 200 y 400 kcal.</li><li><b>Recomposición:</b> restar entre 100 y 300 kcal.</li></ul>
+<h2>Calcular los macronutrientes</h2>
+<p>Hay muchas formas de repartir las calorías. Esta distribución es una excelente base para la mayoría:</p>
+<ul><li><b>Proteínas:</b> 1,8 g por kilo de peso corporal (× 4 = kcal).</li><li><b>Grasas:</b> aproximadamente el 30% de las calorías totales (÷ 9 = gramos).</li><li><b>Carbohidratos:</b> las calorías restantes (÷ 4 = gramos).</li></ul>
+<div class="caja">1 g de proteína = 4 kcal · 1 g de carbohidratos = 4 kcal · 1 g de grasa = 9 kcal</div>
+<h3>Registrar la alimentación</h3>
+<p>Aplicaciones como <b>Fitia</b> permiten seguir calorías y macros con una amplia base de datos de alimentos. Registrar las primeras semanas es una de las mejores formas de aprender cuánto aporta lo que comés habitualmente.</p>
+`};
+
+P['dieta']={p:'s',t:'Construir la dieta',k:'II · Salud · Alimentación · 2',h:`
+<h2>Carbohidratos</h2>
+<p>Son la principal fuente de energía del organismo: el combustible de los músculos, el cerebro y el resto de los órganos. No deben verse como algo "malo" ni eliminarse, sino elegir fuentes de buena calidad en cantidades acordes a cada persona.</p>
+<p>Muchas dietas populares los demonizan, cuando el problema suele estar en el exceso de ultraprocesados y azúcares añadidos. Las fuentes naturales dan energía sostenida y aportan vitaminas, minerales y fibra.</p>
+<ul><li><b>Cereales y derivados:</b> arroz, avena, pan, pastas y cereales integrales.</li><li><b>Tubérculos:</b> papa, batata y mandioca.</li><li><b>Legumbres:</b> lentejas, garbanzos, porotos y arvejas (también aportan proteínas y fibra).</li><li><b>Frutas:</b> vitaminas, minerales y carbohidratos naturales.</li></ul>
+<p>Pueden formar parte de todas las comidas. Quienes entrenan con frecuencia o intensidad generalmente necesitan más que quienes llevan una vida sedentaria.</p>
+<h2>Proteínas</h2>
+<p>Construyen, reparan y mantienen los tejidos (músculos, piel, órganos, huesos) y participan en la producción de enzimas, hormonas y anticuerpos. Son esenciales para cualquier persona: preservan la masa muscular, favorecen la recuperación y dan más saciedad.</p>
+<ul><li><b>Carnes:</b> pollo, vacuna, cerdo y pavo.</li><li><b>Pescados y mariscos:</b> atún, merluza, salmón, sardinas.</li><li><b>Huevos:</b> de las de mayor calidad nutricional.</li><li><b>Lácteos:</b> leche, yogur y quesos.</li><li><b>Legumbres:</b> lentejas, garbanzos, porotos, arvejas.</li><li><b>Frutos secos y semillas:</b> sobre todo grasas, pero con buena cantidad de proteína.</li></ul>
+<p>Conviene distribuir su consumo a lo largo del día para tener un aporte constante y más saciedad entre comidas.</p>
+<h2>Grasas saludables</h2>
+<p>Esenciales para producir hormonas, absorber vitaminas A, D, E y K, el funcionamiento del cerebro y la protección de los órganos. La clave no es eliminarlas sino elegir las mejores fuentes (mono y poliinsaturadas).</p>
+<ul><li>Aceite de oliva extra virgen.</li><li>Palta.</li><li>Nueces, almendras, avellanas y pistachos.</li><li>Maní y pasta de maní 100%.</li><li>Aceitunas.</li><li>Semillas de chía, lino, sésamo y girasol.</li><li>Pescados grasos: salmón, sardinas, caballa.</li></ul>
+<p>Manteca y queso pueden formar parte de la dieta, pero con moderación por sus grasas saturadas.</p>
+<h2>Fibra alimentaria</h2>
+<p>No aporta energía, pero mantiene un buen tránsito intestinal, aumenta la saciedad, favorece la microbiota y ayuda a regular la glucosa.</p>
+<p>Las fuentes a priorizar son <b>verduras y frutas</b>: verduras en almuerzo y cena, variando colores; <b>2 a 3 frutas por día</b>, enteras y con cáscara cuando se pueda.</p>
+<ul><li><b>Verduras:</b> brócoli, zanahoria, espinaca, repollo, lechuga, tomate, zapallo.</li><li><b>Frutas:</b> manzana, pera, naranja, banana, kiwi, frutos rojos.</li></ul>
+<p class="nota">Acompañar una dieta rica en fibra con buena hidratación.</p>
+`};
+
+P['suplementos']={p:'s',t:'Suplementación',k:'II · Salud · Alimentación · 3',h:`
+<p>Los suplementos no sustituyen una buena alimentación. Complementan una dieta ya bien estructurada cuando, por practicidad o necesidades específicas, la comida sola no alcanza. Antes de suplementarte, asegurate de comer equilibrado, entrenar bien y descansar.</p>
+<details open><summary>Creatina</summary>
+<p>De los suplementos más estudiados. Aumenta las reservas de fosfocreatina del músculo y permite producir energía más rápido en esfuerzos intensos y cortos: alguna repetición extra o más intensidad. También hay evidencia de beneficios cognitivos en ciertas situaciones.</p>
+<p><b>Dosis:</b> 3 a 5 g por día, sin fase de carga.</p>
+<p><b>¿Cuándo?</b> El horario casi no importa: lo importante es tomarla <b>todos los días</b>.</p></details>
+<details><summary>Proteína en polvo</summary>
+<p>No es mejor que la proteína de los alimentos. Su ventaja es la comodidad para llegar al requerimiento diario cuando cuesta con la comida. Si ya llegás con carnes, huevos, lácteos o legumbres, no suma beneficio extra.</p>
+<p><b>¿Cuándo?</b> En cualquier momento. Lo que importa es el total diario; el batido post entreno es práctico, no obligatorio.</p></details>
+<details><summary>Omega-3</summary>
+<p>Grasa saludable asociada a la salud cardiovascular, cerebral y ocular. Lo mejor es obtenerlo de pescados grasos; si comés poco pescado, el suplemento es una buena alternativa.</p>
+<p><b>¿Cuándo?</b> Con una comida que tenga grasas (almuerzo o cena): mejor absorción y menos molestias.</p></details>
+<details><summary>Vitamina D</summary>
+<p>Se produce principalmente con la exposición al sol. En invierno o pasando mucho tiempo bajo techo, los niveles suelen bajar; ahí la suplementación puede servir, sobre todo con deficiencia confirmada. Priorizar sol adecuado y suplementar solo si hace falta.</p>
+<p><b>¿Cuándo?</b> En el desayuno o almuerzo, con grasas saludables (aceite de oliva, huevos, frutos secos, palta, lácteos).</p></details>
+<details><summary>Magnesio</summary>
+<p>Participa en cientos de procesos: función muscular, sistema nervioso, producción de energía. Con ingesta insuficiente o deficiencia puede mejorar la función muscular y el descanso; si ya lo cubrís con la comida, el beneficio extra es limitado.</p>
+<p><b>¿Cuándo?</b> Muchas personas lo toman 30 a 60 minutos antes de dormir. Si cae pesado, con la cena.</p></details>
+<details><summary>Cafeína</summary>
+<p>Mejora el rendimiento de forma puntual: más alerta, menos percepción del esfuerzo. No conviene depender de ella a diario por la tolerancia y su efecto en el sueño; mejor reservarla para entrenamientos exigentes.</p>
+<p><b>¿Cuándo?</b> 30 a 60 minutos antes de entrenar. Evitarla a la tarde o noche si afecta el sueño.</p></details>
+<h3>Conclusión</h3>
+<p>La suplementación es una herramienta útil, pero nunca el punto de partida. Una buena alimentación, un entrenamiento adecuado y un descanso de calidad siempre tendrán mucho más impacto que cualquier suplemento.</p>
+`};
+
+P['sueno']={p:'s',t:'El sueño',k:'II · Salud',lead:'Tres hábitos para descansar mejor.',tool:'noche',toolT:'Antes de dormir',h:`
+<h2>¿Cómo tener un buen sueño?</h2>
+<h3>1. Comer horas antes de dormir</h3>
+<p>Para entenderlo, podemos verlo así: nuestro cuerpo no puede dormir mientras corre una maratón, sería ilógico. De la misma forma, no puede conciliar el sueño si está trabajando por dentro. Puede que no lo veamos, pero después de comer se está haciendo una maratón interna: la energía del cuerpo se va directamente a hacer la digestión y no a conciliar el sueño, y por eso no dormimos bien.</p>
+<h3>2. Suplementación: magnesio</h3>
+<p>El magnesio nos ayuda a conciliar el sueño. Hoy en día, por la mala alimentación que hay en la sociedad, es difícil llegar a los niveles necesarios, por eso una buena suplementación puede ayudar. Ver más en <a data-go="suplementos">Suplementación</a>.</p>
+<h3>3. Evitar luces y pantallas a la noche</h3>
+<p>Usar filtros en las pantallas para evitar la luz azul a la noche y regular nuestros ritmos circadianos.</p>
+<p>Como humanos tenemos un reloj interno que va indicando si es de día o de noche. Al hacerse de noche, nuestras hormonas cambian y pasan a un modo de descanso: dejamos de segregar cortisol. Los focos y las pantallas emiten luz azul y le mandan al cerebro una información equivocada, haciéndole creer que es de día; seguimos segregando cortisol y no podemos descansar bien. Por eso a la noche conviene evitar la luz azul y poner filtros en las pantallas.</p>
+`};
+
+// ===== III · ASPECTO =====
+P['aspecto']={p:'a',t:'Aspecto',k:'Capítulo III',lead:'Vestimenta, perfumes y cuidado de la piel.',kids:['vestimenta','perfumes','piel']};
+
+P['vestimenta']={p:'a',t:'Vestimenta',k:'III · Aspecto',lead:'Básicos, colores y cuidado de la ropa.',kids:['basicos','colores','ropa-cuidado'],h:`
+<p>La forma de vestir influye en la imagen personal y permite expresar un estilo propio. Elegir prendas que queden bien, sean cómodas y estén cuidadas ayuda a verse prolijo en distintas situaciones.</p>
+<p>En esta sección se organizan las prendas básicas, cómo combinarlas y cómo cuidarlas.</p>
+<a class="ir" data-go="basicos"><span>Básicos<small>Las prendas que forman la base del armario.</small></span><span class="ar">→</span></a>
+<a class="ir" data-go="colores"><span>Colores y combinaciones<small>Qué combina con qué, por ocasión.</small></span><span class="ar">→</span></a>
+<a class="ir" data-go="ropa-cuidado"><span>Cuidado de la ropa<small>Lavado, guardado y mantenimiento.</small></span><span class="ar">→</span></a>
+`};
+P['basicos']={p:'a',t:'Básicos',k:'III · Aspecto · Vestimenta',lead:'Las prendas que forman la base del armario.',h:`<p class="pendiente">✎ Por escribir. Pedímelo y la completamos juntos.</p>`};
+P['colores']={p:'a',t:'Colores y combinaciones',k:'III · Aspecto · Vestimenta',lead:'Qué combina con qué, por ocasión.',h:`<p class="pendiente">✎ Por escribir. Pedímelo y la completamos juntos.</p>`};
+P['ropa-cuidado']={p:'a',t:'Cuidado de la ropa',k:'III · Aspecto · Vestimenta',lead:'Lavado, guardado y mantenimiento.',h:`<p class="pendiente">✎ Por escribir. Pedímelo y la completamos juntos.</p>`};
+
+P['perfumes']={p:'a',t:'Perfumes',k:'III · Aspecto',lead:'Mi colección y cuándo usar cada uno.',kids:['coleccion','cuando-perfume','aplicar'],h:`
+<p>El perfume complementa el aspecto personal y puede transmitir un estilo propio. Elegir un aroma adecuado para cada ocasión y aplicarlo con moderación ayuda a generar una buena impresión.</p>
+<p>En esta sección se organizan mis perfumes, sus características y los momentos en los que conviene usarlos.</p>
+<a class="ir" data-go="coleccion"><span>Mi colección<small>Cada perfume, con sus notas.</small></span><span class="ar">→</span></a>
+<a class="ir" data-go="cuando-perfume"><span>Cuándo usar cada uno<small>Día, noche y estación.</small></span><span class="ar">→</span></a>
+<a class="ir" data-go="aplicar"><span>Cómo aplicarlo<small>Dónde y cuánto.</small></span><span class="ar">→</span></a>
+`};
+P['coleccion']={p:'a',t:'Mi colección',k:'III · Aspecto · Perfumes',lead:'Cada perfume, con sus notas.',h:`<p class="pendiente">✎ Por escribir: tu colección, con notas y ocasión de cada perfume.</p>`};
+P['cuando-perfume']={p:'a',t:'Cuándo usar cada uno',k:'III · Aspecto · Perfumes',lead:'Día, noche y estación.',h:`<p class="pendiente">✎ Por escribir. Pedímelo y la completamos juntos.</p>`};
+P['aplicar']={p:'a',t:'Cómo aplicarlo',k:'III · Aspecto · Perfumes',lead:'Dónde y cuánto.',h:`<p class="pendiente">✎ Por escribir. Pedímelo y la completamos juntos.</p>`};
+
+P['piel']={p:'a',t:'Cuidado de la piel',k:'III · Aspecto',lead:'Rutina de mañana, de noche y productos.',kids:['piel-manana','piel-noche','productos'],h:`
+<p>El cuidado de la piel es una parte importante del aspecto personal. Una rutina sencilla y constante puede ayudar a mantenerla limpia, hidratada y protegida. Para elegir los productos y hábitos adecuados, conviene tener en cuenta el tipo de piel y sus necesidades.</p>
+<a class="ir" data-go="piel-manana"><span>Rutina de mañana<small>Pasos y productos.</small></span><span class="ar">→</span></a>
+<a class="ir" data-go="piel-noche"><span>Rutina de noche<small>Pasos y productos.</small></span><span class="ar">→</span></a>
+<a class="ir" data-go="productos"><span>Productos<small>Qué uso y para qué.</small></span><span class="ar">→</span></a>
+`};
+P['piel-manana']={p:'a',t:'Rutina de mañana',k:'III · Aspecto · Piel',lead:'Pasos y productos.',h:`<p class="pendiente">✎ Por escribir. Cuando tengas tu rutina, la convierto en una checklist diaria.</p>`};
+P['piel-noche']={p:'a',t:'Rutina de noche',k:'III · Aspecto · Piel',lead:'Pasos y productos.',h:`<p class="pendiente">✎ Por escribir. Cuando tengas tu rutina, la convierto en una checklist diaria.</p>`};
+P['productos']={p:'a',t:'Productos',k:'III · Aspecto · Piel',lead:'Qué uso y para qué.',h:`<p class="pendiente">✎ Por escribir. Pedímelo y la completamos juntos.</p>`};
+
+</script>
+<script>
+const S={get(k,d){try{const v=localStorage.getItem('josue.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('josue.'+k,JSON.stringify(v))}catch(e){}}};
+const COL={d:'var(--d)',s:'var(--s)',a:'var(--a)',h:'var(--h)'};
+const ROM={dinero:'I',salud:'II',aspecto:'III'};
+const PAR={};
+for(const id in P)(P[id].kids||[]).forEach(k=>{if(!PAR[k])PAR[k]=id});
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(n,d=0)=>new Intl.NumberFormat('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const num=v=>{v=String(v).trim().replace(/\s/g,'');if(!v)return NaN;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if((v.match(/\./g)||[]).length>1||/\.\d{3}$/.test(v))v=v.replace(/\./g,'');return parseFloat(v)};
+
+// modo noche
+function modo(n){document.documentElement.classList.toggle('noche',n);document.querySelector('meta[name=theme-color]').content=n?'#15130F':'#F3EDE2'}
+modo(S.get('modo',false));
+$('#bNoche').onclick=()=>{const n=!document.documentElement.classList.contains('noche');modo(n);S.set('modo',n)};
+$('#bHome').onclick=()=>go('inicio');
+$('#bBack').onclick=()=>{const id=cur();go(PAR[id]||'inicio')};
+addEventListener('scroll',()=>$('#top').classList.toggle('sc',scrollY>8),{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
+
+let irHerr=false;
+function cur(){const h=location.hash.slice(1);return P[h]||h==='inicio'?h||'inicio':'inicio'}
+function go(id){if(location.hash.slice(1)===id)render();else location.hash=id}
+
+function fila(id,n){const x=P[id];return `<a class="fila" data-go="${id}"><span class="n">${n||''}</span><span class="tt">${esc(x.t)}${x.lead?`<small>${esc(x.lead)}</small>`:''}</span><span class="ar">→</span></a>`}
+function lista(ids,numerar,profundo){return `<ul class="lista">${ids.map((k,i)=>{const sub=profundo?(P[k].kids||[]):[];return `<li>${fila(k,numerar?(i+1):'')}${sub.length?`<ul class="sub">${sub.map(z=>`<li><a data-go="${z}">${esc(P[z].t)}</a></li>`).join('')}</ul>`:''}</li>`}).join('')}</ul>`}
+
+function portada(){
+  return `<section class="vista portada">
+  <div class="sup"><span>JOSUÉ</span><span>v2 · dic 2026</span></div>
+  <h1>El libro<br>de Josué</h1>
+  <div class="sel">J</div>
+  <p class="lead">Lo que aprendí sobre el dinero, la salud y el aspecto, escrito para mí. Tocá un separador para abrir un capítulo.</p>
+  <ul class="lista">
+  ${['dinero','salud','aspecto'].map(c=>`<li style="--pc:${COL[P[c].p]}">${fila(c,ROM[c])}</li>`).join('')}
+  </ul>
+  <div class="firma">Escrito y corregido por mí. Versión 2 — diciembre de 2026.</div>
+  </section>`}
+
+function pagina(id){
+  const x=P[id];const kids=(x.kids||[]);
+  let h=`<section class="vista"><div class="k">${esc(x.k||'')}</div><h1>${esc(x.t)}</h1>${x.lead?`<p class="lead">${esc(x.lead)}</p>`:''}<div class="regla"></div>`;
+  if(x.h)h+=`<div class="cuerpo">${x.h}</div>`;
+  else if(kids.length)h+=lista(kids,true,true);
+  if(x.tool)h+=`<section class="tool" id="herr"><div class="k">✎ Herramienta</div><h2>${esc(x.toolT)}</h2><div id="tool"></div></section>`;
+  const pa=PAR[id];
+  if(pa){const her=P[pa].kids||[];const i=her.indexOf(id);
+    if(i>-1&&her.length>1){const a=her[i-1],b=her[i+1];h+=`<nav class="pasos">${a?`<a data-go="${a}"><span>← Anterior</span><b>${esc(P[a].t)}</b></a>`:'<span style="flex:1"></span>'}${b?`<a class="sig" data-go="${b}"><span>Siguiente →</span><b>${esc(P[b].t)}</b></a>`:''}</nav>`}}
+  return h+`</section>`}
+
+function render(){
+  const id=cur();const x=P[id];
+  const p=x?x.p:null;
+  app.style.setProperty('--pc',p?COL[p]:'var(--s)');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',!!p&&t.dataset.p===p));
+  $('#miga').textContent=x?x.t:'';
+  $('#bBack').style.visibility=id==='inicio'?'hidden':'visible';
+  app.innerHTML=id==='inicio'?portada():pagina(id);
+  if(x&&x.tool)TOOLS[x.tool]($('#tool'));
+  document.title=x?x.t+' · Josué':'Josué';
+  if(irHerr){irHerr=false;const t=$('#herr');if(t){t.scrollIntoView();return}}
+  scrollTo(0,0);
+}
+addEventListener('hashchange',render);
+
+// ===== HERRAMIENTAS =====
+function chips(el,vals,sel,onPick){el.innerHTML=vals.map(v=>`<button class="chip${String(v[0])===String(sel)?' on':''}" data-v="${v[0]}">${v[1]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));onPick(b.dataset.v)}}
+function grupos(inp){inp.addEventListener('input',()=>{const n=num(inp.value);if(!isNaN(n)&&!/[,]$/.test(inp.value)&&!inp.value.includes(','))inp.value=fmt(n)})}
+
+const TOOLS={
+reparto(el){
+  const st=S.get('reparto',{m:'',c:'$'});const vh=S.get('vehiculos',null);const vt=vh?vh.f.reduce((s,r)=>s+(num(r.m)||0),0):0;
+  el.innerHTML=`<div class="herr">
+  <div class="campo"><label for="rm">Lo que cobré este mes</label><input id="rm" inputmode="decimal" autocomplete="off" placeholder="1.200.000" value="${esc(st.m)}"></div>
+  <div class="campo"><label>Moneda</label><div class="chips" id="rc"></div></div>
+  ${vt>0?`<button class="chip" id="rv" style="margin-bottom:12px">Usar el total de Mis vehículos: ${vh.c} ${fmt(vt)}</button>`:''}
+  <div class="err" id="re"></div>
+  <div id="ro"></div></div>
+  <p class="nota">Primero separo inversión y fondo; con lo que queda vivo y disfruto.</p>`;
+  const inp=el.querySelector('#rm');let c=st.c;grupos(inp);
+  const cats=[['Gastos de vida',.5,'--c-vida','vida'],['Inversiones',.25,'--c-inv','inversiones'],['Fondo',.15,'--c-fondo','fondo'],['Disfrute',.10,'--c-disf','disfrute']];
+  function calc(){const m=num(inp.value);const o=el.querySelector('#ro');const er=el.querySelector('#re');S.set('reparto',{m:inp.value,c});
+    if(!inp.value.trim()){er.textContent='';o.innerHTML=`<div class="reparto"><div class="rbar">${cats.map(k=>`<i style="width:${k[1]*100}%;background:var(${k[2]})"></i>`).join('')}</div></div><p class="lead">Escribí un monto para ver el reparto.</p>`;return}
+    if(isNaN(m)||m<=0){er.textContent='Escribí un monto válido, por ejemplo 1.200.000';o.innerHTML='';return}
+    er.textContent='';
+    o.innerHTML=`<div class="reparto"><div class="rbar">${cats.map(k=>`<i style="width:${k[1]*100}%;background:var(${k[2]})"></i>`).join('')}</div>
+    ${cats.map(k=>`<a class="rrow" data-go="${k[3]}"><span class="dot" style="background:var(${k[2]})"></span><span>${k[0]} <span style="color:var(--tinta2)">${k[1]*100}%</span></span><output style="margin-left:auto;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap">${c} ${fmt(m*k[1])}</output></a>`).join('')}</div>
+    <div class="sellito">Primero: ${c} ${fmt(m*.4)} a mi futuro</div>`}
+  chips(el.querySelector('#rc'),[['$','Pesos'],['USD','Dólares']],c,v=>{c=v;calc()});
+  const rv=el.querySelector('#rv');if(rv)rv.onclick=()=>{inp.value=fmt(vt);c=vh.c;chips(el.querySelector('#rc'),[['$','Pesos'],['USD','Dólares']],c,v=>{c=v;calc()});calc()};
+  inp.addEventListener('input',calc);calc();
+},
+retiro(el){
+  const st=Object.assign({e:'3.000',a:'20',b:'50',y:30,inf:2.5,ren:8,ini:'0',pg:0},S.get('retiro2',{}));
+  el.innerHTML=`<div class="pasosc" id="rt"><button data-p="0">1. Objetivo</button><button data-p="1">2. Inversión</button><button data-p="2">3. Retiro</button></div>
+  <div class="rp" data-p="0">
+    <h3 style="margin-top:4px">¿Cuánto patrimonio necesitás?</h3>
+    <div class="campo"><label for="re">Gastos mensuales de hoy (USD)</label><input id="re" inputmode="decimal" value="${esc(st.e)}"></div>
+    <div class="caja"><small>Patrimonio necesario hoy · regla del 4% = gasto anual ÷ 0,04</small><div class="grande" id="rgoal"></div></div>
+    <h3>¿Cuándo querés retirarte?</h3>
+    <p class="nota" style="margin-top:0">Escribí las edades o elegí los años con la barra. Al mover la barra se borran las edades.</p>
+    <div class="dos"><div class="campo"><label for="ra">Edad actual</label><input id="ra" inputmode="numeric" value="${esc(st.a)}"></div><div class="campo"><label for="rb">Edad de retiro</label><input id="rb" inputmode="numeric" value="${esc(st.b)}"></div></div>
+    <div class="campo"><label for="ry">Años de inversión: <b id="ryl"></b></label><input id="ry" type="range" min="1" max="80" value="${st.y}"></div>
+    <div class="campo"><label for="ri">Inflación anual en dólares: <b id="ril"></b></label><input id="ri" type="range" min="0" max="8" step=".5" value="${st.inf}"></div>
+    <div class="caja"><small>Patrimonio objetivo futuro</small><div class="grande" id="rfut"></div><small>Incluye la inflación estimada hasta tu retiro.</small></div>
+  </div>
+  <div class="rp" data-p="1">
+    <h3 style="margin-top:4px">¿Cuánto invertir por mes?</h3>
+    <p class="nota" style="margin-top:0">Un aporte fijo mensual para llegar al objetivo nominal futuro.</p>
+    <div class="caja"><small>Objetivo a alcanzar</small><div class="grande" id="rf2"></div></div>
+    <div class="campo"><label for="rr">Rentabilidad nominal anual promedio estimada: <b id="rrl"></b></label><input id="rr" type="range" min="0" max="12" step=".5" value="${st.ren}"><small class="ayuda">Rendimiento promedio que suponemos antes de descontar la inflación. No significa ganar ese porcentaje todos los años ni es una rentabilidad garantizada.</small></div>
+    <div class="campo"><label for="rc">Capital inicial invertido (USD)</label><input id="rc" inputmode="decimal" value="${esc(st.ini)}"></div>
+    <div class="caja"><b>Impacto del capital inicial</b><small style="display:block;margin:4px 0 10px">Cuánto baja el aporte mensual con el mismo objetivo y la misma fecha de retiro.</small>
+      <div class="dos"><div><small>Sin capital inicial</small><div class="medio" id="rsin"></div><small>/mes</small></div><div><small>Con capital inicial</small><div class="medio" id="rcon"></div><small>/mes</small></div></div>
+      <div style="border-top:1px solid var(--linea);margin-top:10px;padding-top:8px"><b id="rpct"></b> menos · <b id="rahm"></b> menos por mes</div></div>
+    <div class="caja fuerte"><small>Aporte mensual fijo necesario</small><div class="grande" id="rpay"></div></div>
+    <div class="res"><span>Aportes y capital inicial</span><output id="rown"></output></div>
+    <div class="res"><span>Crecimiento proyectado</span><output id="rgro"></output></div>
+    <div class="res"><span>Total proyectado</span><output id="rtot"></output></div>
+    <p class="nota">El aporte es el mismo todos los meses, sin aumentos automáticos: la inflación ya está en el objetivo. Estimación con capitalización mensual, rendimiento constante y aportes a fin de mes. No es una garantía.</p>
+  </div>
+  <div class="rp" data-p="2">
+    <h3 style="margin-top:4px">Vivir de tu patrimonio</h3>
+    <p>Al alcanzar el patrimonio objetivo, uso una parte para mis gastos de vida y el resto sigue invertido.</p>
+    <div class="caja"><small>Primer retiro anual (4%)</small><div class="grande" id="rret"></div><small id="rretm"></small></div>
+    <h4>¿Cómo funciona el retiro?</h4>
+    <p><b>Primer año:</b> retiro el 4% del patrimonio acumulado.<br><b>Años siguientes:</b> ajusto lo retirado el año anterior por la inflación, para mantener el poder adquisitivo.</p>
+    <p id="rej"></p>
+    <h4>¿Qué pasa con el patrimonio?</h4>
+    <p>Sigue invertido y puede subir o bajar con el mercado. Busco una rentabilidad que compense los retiros y la inflación. En años negativos los retiros pesan más sobre el capital, así que conviene administrarlos con responsabilidad y ajustar gastos cuando haga falta.</p>
+    <p>La regla del 4% no garantiza que el patrimonio dure toda la vida ni obliga a conservarlo intacto. Para un retiro de 30 a 35 años, sobre todo si empieza a los 55, conviene revisar los gastos y poder reducir retiros en mercados malos.</p>
+    <div class="caja"><b>Mi objetivo</b><p style="margin:4px 0 0">Construir un patrimonio que financie mi jubilación y usarlo de a poco, para que dure toda esa etapa.</p></div>
+  </div>
+  <div class="rnav"><button id="rprev">← Anterior</button><button id="rnext">Siguiente →</button></div>`;
+  const q=s=>el.querySelector(s);const usd=x=>'USD '+fmt(x);
+  grupos(q('#re'));grupos(q('#rc'));
+  let pg=st.pg||0;
+  function ver(p){pg=Math.max(0,Math.min(2,p));el.querySelectorAll('.rp').forEach(s=>s.hidden=+s.dataset.p!==pg);el.querySelectorAll('#rt button').forEach(b=>b.classList.toggle('on',+b.dataset.p===pg));q('#rprev').disabled=pg===0;q('#rnext').disabled=pg===2;guardar()}
+  const v=x=>Math.max(0,num(q(x).value)||0);
+  function guardar(){S.set('retiro2',{e:q('#re').value,a:q('#ra').value,b:q('#rb').value,y:+q('#ry').value,inf:+q('#ri').value,ren:+q('#rr').value,ini:q('#rc').value,pg})}
+  function calc(){
+    const years=+q('#ry').value,infl=+q('#ri').value,gasto=v('#re'),goal=gasto*300,future=goal*Math.pow(1+infl/100,years),N=years*12,
+      r=Math.pow(1+(+q('#rr').value)/100,1/12)-1,g=Math.pow(1+r,N),an=Math.abs(r)<1e-10?N:(g-1)/r,init=v('#rc'),
+      pay=Math.max(0,(future-init*g)/an),own=init+N*pay,end=init*g+pay*an,base=future/an;
+    q('#ryl').textContent=years;q('#ril').textContent=fmt(infl,1).replace(',0','')+'%';q('#rrl').textContent=fmt(+q('#rr').value,1).replace(',0','')+'%';
+    q('#rgoal').textContent=usd(goal);q('#rfut').textContent=q('#rf2').textContent=usd(future);
+    q('#rpay').textContent=usd(pay);q('#rsin').textContent=usd(base);q('#rcon').textContent=usd(pay);
+    q('#rahm').textContent=usd(Math.max(0,base-pay));q('#rpct').textContent=fmt(base>0?100*Math.max(0,base-pay)/base:0,1).replace(',0','')+'%';
+    q('#rown').textContent=usd(own);q('#rgro').textContent=usd(end-own);q('#rtot').textContent=usd(end);
+    const ret=future*.04;q('#rret').textContent=usd(ret);q('#rretm').textContent=usd(ret/12)+' por mes, equivalentes a '+usd(gasto)+' de hoy';
+    q('#rej').textContent='Ejemplo: si el primer año retiro '+usd(ret)+' y la inflación fue de '+fmt(infl,1).replace(',0','')+'%, el segundo año retiro '+usd(ret*(1+infl/100))+'.';
+    guardar()}
+  el.querySelectorAll('input').forEach(x=>x.addEventListener('input',()=>{
+    if(x.id==='ry'){q('#ra').value='';q('#rb').value=''}
+    if(x.id==='ra'||x.id==='rb'){const a=q('#ra').value,b=q('#rb').value;if(a!==''&&b!==''&&+b>+a&&+b-+a<=80&&Number.isInteger(+a)&&Number.isInteger(+b))q('#ry').value=+b-+a}
+    calc()}));
+  q('#rt').onclick=e=>{const b=e.target.closest('button');if(b)ver(+b.dataset.p)};
+  q('#rprev').onclick=()=>{ver(pg-1);q('#rt').scrollIntoView({block:'center'})};q('#rnext').onclick=()=>{ver(pg+1);q('#rt').scrollIntoView({block:'center'})};
+  calc();ver(pg);
+},
+vehiculos(el){
+  let st=S.get('vehiculos',{c:'$',f:[{n:'',m:'',t:'tiempo'}],prox:''});
+  const TIPOS=[['tiempo','Tiempo por dinero','var(--s)'],['escalable','Escalable','var(--d)'],['pasivo','Pasivo','var(--c-fondo)']];
+  const col=t=>(TIPOS.find(x=>x[0]===t)||TIPOS[0])[2];
+  const save=()=>S.set('vehiculos',st);
+  function filas(){return st.f.map((r,i)=>`<div class="vfila" data-i="${i}">
+    <div class="vtop"><input class="vn" placeholder="Fuente ${i+1} (ej.: mi trabajo)" value="${esc(r.n)}" autocomplete="off">${st.f.length>1?`<button class="vx" aria-label="Quitar">×</button>`:''}</div>
+    <input class="vm" inputmode="decimal" placeholder="Por mes" value="${esc(r.m)}" autocomplete="off">
+    <div class="chips vt">${TIPOS.map(t=>`<button class="chip${r.t===t[0]?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
+  </div>`).join('')}
+  el.innerHTML=`<div id="vo"></div><h3>Mis fuentes de ingreso</h3>
+  <div class="campo"><label>Moneda</label><div class="chips" id="vc"></div></div>
+  <div id="vf"></div>
+  <button class="chip" id="va" style="margin:4px 0 18px">+ Agregar fuente</button>
+  <div class="campo"><label for="vp">Próximo vehículo que quiero construir</label><input id="vp" placeholder="Ej.: tienda online propia" value="${esc(st.prox)}" autocomplete="off"></div>
+  <p class="nota">Cargá todo en la misma moneda. Tiempo por dinero: si no trabajás, no cobrás. Escalable: puede crecer sin sumar horas. Pasivo: entra casi solo.</p>`;
+  const q=s=>el.querySelector(s);
+  function out(){
+    const rs=st.f.map(r=>({...r,v:num(r.m)})).filter(r=>!isNaN(r.v)&&r.v>0);
+    const tot=rs.reduce((s,r)=>s+r.v,0);const o=q('#vo');
+    if(!tot){o.innerHTML='<p class="lead">Cargá tus fuentes de ingreso abajo para ver de dónde viene tu dinero.</p>';return}
+    const pt=rs.filter(r=>r.t==='tiempo').reduce((s,r)=>s+r.v,0)/tot*100;
+    const mx=rs.reduce((a,b)=>b.v>a.v?b:a);const pm=mx.v/tot*100;
+    o.innerHTML=`<div class="k" style="color:var(--pc)">Ingreso total por mes</div><div class="grande">${st.c} ${fmt(tot)}</div>
+    <div class="rbar" style="margin:12px 0 6px">${rs.map(r=>`<i style="width:${r.v/tot*100}%;background:${col(r.t)}"></i>`).join('')}</div>
+    ${rs.map(r=>`<div class="res"><span><span class="dot" style="display:inline-block;background:${col(r.t)};margin-right:8px"></span>${esc(r.n||'Sin nombre')}</span><output>${fmt(r.v/tot*100)}%</output></div>`).join('')}
+    <div class="res"><span>Depende de mi tiempo</span><output>${fmt(pt)}%</output></div>
+    ${rs.length>0&&pm>=70?`<div class="aviso">El ${fmt(pm)}% viene de <b>${esc(mx.n||'una sola fuente')}</b>. Si esa se corta, me quedo casi sin ingresos.</div>`:''}
+    ${st.prox.trim()?`<div class="sellito">Próximo vehículo: ${esc(st.prox)}</div>`:''}
+    <button class="tool-link" id="vr" style="width:100%;background:none;color:inherit;font:inherit;font-style:italic;cursor:pointer">Repartir ${st.c} ${fmt(tot)} en Cómo administrarlo →</button>`;
+    q('#vr').onclick=()=>{S.set('reparto',{m:fmt(tot),c:st.c});irHerr=true;go('administrar')}}
+  function draw(){q('#vf').innerHTML=filas();q('#vf').querySelectorAll('.vm').forEach(grupos);out()}
+  q('#vf').addEventListener('input',e=>{const f=e.target.closest('.vfila');if(!f)return;const r=st.f[+f.dataset.i];if(e.target.classList.contains('vn'))r.n=e.target.value;if(e.target.classList.contains('vm'))r.m=e.target.value;save();out()});
+  q('#vf').addEventListener('click',e=>{const f=e.target.closest('.vfila');if(!f)return;const i=+f.dataset.i;
+    if(e.target.closest('.vx')){st.f.splice(i,1);save();draw();return}
+    const b=e.target.closest('[data-t]');if(b){st.f[i].t=b.dataset.t;f.querySelectorAll('[data-t]').forEach(c=>c.classList.toggle('on',c===b));save();out()}});
+  q('#va').onclick=()=>{st.f.push({n:'',m:'',t:'tiempo'});save();draw();const ns=el.querySelectorAll('.vn');ns[ns.length-1].focus()};
+  q('#vp').addEventListener('input',e=>{st.prox=e.target.value;save();out()});
+  chips(q('#vc'),[['$','Pesos'],['USD','Dólares']],st.c,v=>{st.c=v;save();out()});
+  draw();
+},
+macros(el){
+  const st=S.get('macros',{peso:'',f:'1.65',obj:'-200'});
+  el.innerHTML=`<div class="herr">
+  <div class="campo"><label for="mp">Mi peso (kg)</label><input id="mp" inputmode="decimal" placeholder="75" value="${esc(st.peso)}"></div>
+  <div class="campo"><label>Nivel de actividad</label><div class="chips" id="mf"></div></div>
+  <div class="campo"><label>Objetivo</label><div class="chips" id="mo"></div></div>
+  <div class="err" id="me"></div></div>
+  <div id="mr"></div>
+  <p class="nota">Uso el punto medio de cada rango de la guía. Es una estimación de partida: ajustala según cómo responda tu cuerpo, y registrá en Fitia.</p>`;
+  let f=st.f,obj=st.obj;const q=s=>el.querySelector(s);
+  function calc(){const w=num(q('#mp').value);S.set('macros',{peso:q('#mp').value,f,obj});const o=q('#mr'),er=q('#me');
+    if(!q('#mp').value.trim()){er.textContent='';o.innerHTML='<p class="lead">Escribí tu peso para calcular.</p>';return}
+    if(isNaN(w)||w<30||w>250){er.textContent='Escribí un peso entre 30 y 250 kg.';o.innerHTML='';return}
+    er.textContent='';
+    const bas=w*22,gas=bas*num(f),kc=gas+num(obj),pg=w*1.8,gg=kc*.3/9,cg=(kc-pg*4-gg*9)/4;
+    const tot=pg*4+gg*9+cg*4;
+    o.innerHTML=`<div class="k" style="color:var(--pc)">Calorías por día</div><div class="grande">${fmt(kc)} kcal</div>
+    <div class="rbar" style="margin:12px 0"><i style="width:${pg*4/tot*100}%;background:var(--s)"></i><i style="width:${cg*4/tot*100}%;background:var(--c-fondo)"></i><i style="width:${gg*9/tot*100}%;background:var(--d)"></i></div>
+    <div class="res"><span><span class="dot" style="display:inline-block;background:var(--s);margin-right:8px"></span>Proteínas</span><output>${fmt(pg)} g</output></div>
+    <div class="res"><span><span class="dot" style="display:inline-block;background:var(--c-fondo);margin-right:8px"></span>Carbohidratos</span><output>${fmt(cg)} g</output></div>
+    <div class="res"><span><span class="dot" style="display:inline-block;background:var(--d);margin-right:8px"></span>Grasas</span><output>${fmt(gg)} g</output></div>
+    <div class="res"><span style="color:var(--tinta2)">Metabolismo basal</span><output style="font-size:17px">${fmt(bas)} kcal</output></div>
+    <div class="res"><span style="color:var(--tinta2)">Gasto diario</span><output style="font-size:17px">${fmt(gas)} kcal</output></div>`}
+  chips(q('#mf'),[['1.45','Sedentario'],['1.65','Poco activo'],['1.85','Activo'],['2.05','Muy activo']],f,v=>{f=v;calc()});
+  chips(q('#mo'),[['350','Ganar músculo'],['-300','Perder grasa'],['-200','Recomposición']],obj,v=>{obj=v;calc()});
+  q('#mp').addEventListener('input',calc);calc();
+},
+noche(el){
+  const items=['Cené varias horas antes de dormir','Tomé magnesio','Activé el filtro de luz azul','Dejé las pantallas y bajé las luces'];
+  const hoy=new Date().toLocaleDateString('es-AR');let st=S.get('noche',{d:hoy,v:[]});if(st.d!==hoy)st={d:hoy,v:[]};
+  function draw(){const n=st.v.filter(Boolean).length;
+    el.innerHTML=`<div class="k" style="color:var(--pc)">Esta noche · ${hoy}</div><div class="grande">${n} de ${items.length}</div>
+    <div style="margin:10px 0 18px">${items.map((t,i)=>`<button class="check${st.v[i]?' on':''}" data-i="${i}"><span class="box">${st.v[i]?'✓':''}</span><span class="tx">${t}</span></button>`).join('')}</div>
+    ${n===items.length?'<div class="sellito">Listo para descansar</div>':''}
+    <p class="nota">Se reinicia cada día.</p>`;
+    el.querySelectorAll('.check').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;st.v[i]=!st.v[i];S.set('noche',st);draw()})}
+  draw();
+}};
+
+render();
+
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body>
+</html>
