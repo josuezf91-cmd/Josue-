@@ -22,6 +22,20 @@ body{font-family:'Fraunces',Georgia,serif;font-size:17px;line-height:1.6;font-va
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.cuerpo p b{font-weight:inherit;background:linear-gradient(transparent 55%,color-mix(in srgb,var(--pc) 26%,transparent) 55%);padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cuerpo p{margin:0 0 1.3em;line-height:1.72}
+.cuerpo h2{margin-top:1.8em}
+html.lec{--tab:16px}
+html.lec .tab{font-size:0;width:12px;margin-left:4px;height:64px;position:relative}
+html.lec .tab.on{width:16px;margin-left:0}
+html.lec .tab::after{content:"";position:absolute;inset:-3px 0 -3px -18px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 24px}
+.cat{border:1px solid var(--linea);border-top:4px solid var(--c);border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.45}
+.cat b{display:block;font-size:16px;margin-bottom:4px;font-weight:500}
+.cifra{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:18px 0;margin:20px 0;text-align:center}
+.cifra b{display:block;font-size:64px;line-height:1;font-style:italic;font-weight:400;color:var(--pc);font-variation-settings:"opsz" 144;margin-bottom:8px}
+.cifra span{font-size:16px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -290,7 +304,7 @@ P['administrar']={p:'d',t:'Cómo administrarlo',k:'I · Dinero',lead:'Mi distrib
 <p>Administrar correctamente el dinero no consiste únicamente en controlar cuánto gastamos, sino en <b>decidir conscientemente qué función va a cumplir cada parte de nuestros ingresos</b>. El objetivo es encontrar un equilibrio entre cubrir nuestras necesidades actuales, construir patrimonio, mantener seguridad financiera y disfrutar del dinero que generamos.</p>
 <p>Una de las metodologías más conocidas es <b>Pay Yourself First (Págate primero)</b>. Su principio consiste en destinar una parte de nuestros ingresos al ahorro y las inversiones antes de comenzar a gastar, en lugar de ahorrar únicamente lo que sobra al finalizar el mes.</p>
 <p>Podemos complementar este principio dividiendo nuestros ingresos en cuatro categorías fundamentales:</p>
-<ol><li><b>Gastos de vida:</b> dinero destinado a cubrir nuestras necesidades y mantener nuestro nivel de vida.</li><li><b>Inversiones:</b> capital destinado a construir patrimonio y alcanzar objetivos financieros de largo plazo.</li><li><b>Fondo de seguridad y objetivos de mediano plazo:</b> dinero reservado para afrontar imprevistos y financiar metas futuras sin depender de nuestras inversiones.</li><li><b>Disfrute:</b> dinero destinado al entretenimiento, las experiencias y los deseos personales, sin comprometer nuestra estabilidad financiera.</li></ol>
+<div class="cats"><div class="cat" style="--c:var(--c-vida)"><b>Gastos de vida</b>Dinero destinado a cubrir nuestras necesidades y mantener nuestro nivel de vida.</div><div class="cat" style="--c:var(--c-inv)"><b>Inversiones</b>Capital destinado a construir patrimonio y alcanzar objetivos financieros de largo plazo.</div><div class="cat" style="--c:var(--c-fondo)"><b>Fondo de seguridad y objetivos de mediano plazo</b>Dinero reservado para afrontar imprevistos y financiar metas futuras sin depender de nuestras inversiones.</div><div class="cat" style="--c:var(--c-disf)"><b>Disfrute</b>Dinero destinado al entretenimiento, las experiencias y los deseos personales, sin comprometer nuestra estabilidad financiera.</div></div>
 <h2>Mi distribución actual</h2>
 <p>Partiendo de estos principios, establezco una distribución que busca equilibrar mis necesidades presentes, la construcción de patrimonio, la seguridad financiera y el disfrute personal.</p>
 <div class="reparto">
@@ -300,7 +314,7 @@ P['administrar']={p:'d',t:'Cómo administrarlo',k:'I · Dinero',lead:'Mi distrib
 <a class="rrow" data-go="fondo"><span class="dot" style="background:var(--c-fondo)"></span><b>15%</b> Fondo de seguridad y objetivos<span class="ar">→</span></a>
 <a class="rrow" data-go="disfrute"><span class="dot" style="background:var(--c-disf)"></span><b>10%</b> Disfrute<span class="ar">→</span></a>
 </div>
-<p>Así, el <b>40% de lo que cobro se destina primero a construir mi futuro</b> (inversiones y fondo), antes de gastar en cualquier otra cosa.</p>
+<div class="cifra"><b>40%</b><span>Así, el 40% de lo que cobro se destina primero a construir mi futuro (inversiones y fondo), antes de gastar en cualquier otra cosa.</span></div>
 <p class="nota">Esta estructura representa mi situación y mis prioridades actuales. Podrá revisarse y ajustarse cuando sea necesario, manteniendo siempre el propósito de cada categoría.</p>
 `};
 
@@ -580,18 +594,24 @@ P['alimentacion']={p:'s',t:'Alimentación',k:'II · Salud',lead:'Calcular, const
 <p>La alimentación es uno de los pilares fundamentales de la salud, el rendimiento físico y la calidad de vida. Todo lo que el organismo necesita para funcionar —producir energía, recuperarse, crecer y mantenerse sano— proviene de los nutrientes que obtenemos a través de los alimentos.</p>
 <p>Independientemente del objetivo, ya sea ganar masa muscular, perder grasa, mejorar el rendimiento deportivo o simplemente cuidar la salud, una buena alimentación proporciona al cuerpo los recursos necesarios para alcanzar esas adaptaciones. <b>El entrenamiento actúa como el estímulo para generar cambios, pero es la nutrición la que aporta la energía y los materiales necesarios para que esos cambios puedan producirse.</b></p>
 <h2>Beneficios de una buena alimentación</h2>
-<h4>Proporciona la energía necesaria</h4>
+<details><summary>Proporciona la energía necesaria</summary>
 <p>Los alimentos suministran la energía para entrenar, estudiar, trabajar y todas las funciones del cuerpo. Una alimentación adecuada mantiene el rendimiento durante el día y reduce la fatiga.</p>
-<h4>Favorece la recuperación y el desarrollo muscular</h4>
+</details>
+<details><summary>Favorece la recuperación y el desarrollo muscular</summary>
 <p>Después del entrenamiento, el cuerpo necesita nutrientes para reparar los tejidos y adaptarse. Proteínas, carbohidratos y grasas saludables suficientes permiten progresar de forma constante.</p>
-<h4>Mejora la salud y previene enfermedades</h4>
+</details>
+<details><summary>Mejora la salud y previene enfermedades</summary>
 <p>Ayuda a mantener un peso saludable, controlar glucosa y colesterol, regular la presión arterial y disminuir el riesgo de enfermedades crónicas como la diabetes tipo 2 o las cardiovasculares.</p>
-<h4>Optimiza el rendimiento físico y mental</h4>
+</details>
+<details><summary>Optimiza el rendimiento físico y mental</summary>
 <p>Mejora la capacidad para entrenar, aumenta la resistencia, favorece la concentración y contribuye a un buen estado de ánimo.</p>
-<h4>Contribuye a una mejor composición corporal</h4>
+</details>
+<details><summary>Contribuye a una mejor composición corporal</summary>
 <p>Es uno de los factores que más influye en ganar músculo y perder grasa. Combinada con el entrenamiento adecuado, permite alcanzar objetivos de forma eficiente y sostenible.</p>
-<h4>Favorece la salud a largo plazo</h4>
+</details>
+<details><summary>Favorece la salud a largo plazo</summary>
 <p>Los buenos hábitos permiten conservar la capacidad funcional con los años y promover un envejecimiento más saludable.</p>
+</details>
 <h2>¿Cómo organizar la alimentación?</h2>
 <p>Una buena alimentación sigue un proceso organizado en tres etapas:</p>
 <ol><li><a data-go="calorias"><b>Calcular las necesidades energéticas y los macronutrientes</b></a>: cuántas calorías y cuántos gramos de proteínas, carbohidratos y grasas necesita el cuerpo según el objetivo.</li><li><a data-go="dieta"><b>Construir la dieta</b></a>: elegir los alimentos que cubren esas necesidades, conociendo las fuentes de cada macronutriente.</li><li><a data-go="suplementos"><b>Suplementación</b></a>: qué suplementos tienen evidencia, cuándo son útiles y por qué son un complemento y no un reemplazo.</li></ol>
@@ -766,7 +786,7 @@ function pagina(id){
 function render(){
   const id=cur();const x=P[id];
   const p=x?x.p:null;
-  app.style.setProperty('--pc',p?COL[p]:'var(--s)');
+  app.style.setProperty('--pc',p?COL[p]:'var(--s)');document.documentElement.classList.toggle('lec',!!(x&&x.h));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',!!p&&t.dataset.p===p));
   $('#miga').textContent=x?x.t:'';
   $('#bBack').style.visibility=id==='inicio'?'hidden':'visible';
