@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Josué</title>
-<link rel="icon" type="image/png" href="j-192.png">
-<link rel="apple-touch-icon" href="j-180.png">
-<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="icon" type="image/png" href="a-192.png">
+<link rel="apple-touch-icon" href="a-180.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
 <meta name="apple-mobile-web-app-title" content="Josué">
 <meta name="claude:search" content="Libro personal de lectura pensado para el celular, con estética de cuaderno: papel crema, tinta azul y separadores de color en el borde. Reúne tres capítulos sobre dinero, salud y aspecto personal, con calculadoras de reparto de ingresos, plan de retiro con la regla del 4%, calorías y macros, y una checklist nocturna. Funciona como guía de vida, bitácora o manual personal.">
 <meta name="theme-color" content="#F3EDE2">
@@ -780,7 +780,7 @@ addEventListener('hashchange',render);
 
 // ===== HERRAMIENTAS =====
 function chips(el,vals,sel,onPick){el.innerHTML=vals.map(v=>`<button class="chip${String(v[0])===String(sel)?' on':''}" data-v="${v[0]}">${v[1]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));onPick(b.dataset.v)}}
-function grupos(inp){inp.addEventListener('input',()=>{const n=num(inp.value);if(!isNaN(n)&&!/[,]$/.test(inp.value)&&!inp.value.includes(','))inp.value=fmt(n)})}
+function grupos(inp){inp.addEventListener('input',()=>{let v=inp.value.replace(/[^\d,]/g,'');const i=v.indexOf(',');let e=i<0?v:v.slice(0,i),d=i<0?null:v.slice(i+1).replace(/,/g,'').slice(0,2);e=e.replace(/^0+(?=\d)/,'');if(!e&&d===null){inp.value='';return}inp.value=(e?fmt(+e):'0')+(d!==null?','+d:'')})}
 
 const TOOLS={
 reparto(el){
@@ -956,5 +956,6 @@ noche(el){
 render();
 
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
 </html>
