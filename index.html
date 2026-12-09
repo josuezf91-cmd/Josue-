@@ -37,6 +37,34 @@ html.lec .tab::after{content:"";position:absolute;inset:-3px 0 -3px -18px}
 .cifra b{display:block;font-size:64px;line-height:1;font-style:italic;font-weight:400;color:var(--pc);font-variation-settings:"opsz" 144;margin-bottom:8px}
 .cifra span{font-size:16px;line-height:1.5}
 .k.entreno{margin:34px 0 -6px;padding-top:16px;border-top:1px solid var(--pc)}
+
+.cuerpo .lb h3{display:flex;align-items:baseline;gap:10px;margin:30px 0 8px;padding:0 0 6px;border-bottom:2px solid var(--pc);font-size:20px;font-weight:400;color:var(--tinta)}
+.cuerpo .lb i.ro{color:var(--pc);font-size:15px;font-style:italic}
+.cuerpo .lb h3 small{margin-left:auto;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta2);white-space:nowrap;font-style:normal}
+.cuerpo .r{padding:10px 0;border-bottom:1px solid var(--linea)}
+.cuerpo .r b{display:block;font-weight:500;font-size:16px;line-height:1.3;background:none;padding:0}
+.cuerpo .r span{display:block;font-size:14px;color:var(--tinta2);font-style:italic;line-height:1.5;margin-top:3px}
+.cuerpo .pu{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.cuerpo .pu span{padding:9px 0;border-bottom:1px solid var(--linea);font-size:15px;line-height:1.3}
+.cuerpo div.sub{padding:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pc);margin:18px 0 2px}
+.cuerpo .qa{display:grid;gap:12px;margin:10px 0}
+.cuerpo .qa div{border-left:3px solid var(--pc);padding:2px 0 2px 12px}
+.cuerpo .qa b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pc);font-weight:400;margin-bottom:3px;background:none;padding:0}
+.cuerpo .qa p{margin:0;font-size:15px;line-height:1.6}
+.cuerpo .ej{border:1px solid var(--linea);border-radius:8px;padding:14px;margin:16px 0 6px}
+.cuerpo .ej .t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta2);margin-bottom:8px}
+.cuerpo .ej .tx{font-size:14px;line-height:1.5;margin-bottom:12px}
+.cuerpo .bar{margin:8px 0}.cuerpo .bar .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.cuerpo .bar .l b{font-weight:500;background:none;padding:0}.cuerpo .bar .f{height:10px;border-radius:5px;background:var(--pc)}.cuerpo .bar.s .f{opacity:.35}
+.cuerpo .chk{list-style:none;padding:0;margin:8px 0}.cuerpo .chk li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--linea);font-size:15px;margin:0}
+.cuerpo .chk li::before{content:"";position:absolute;left:2px;top:12px;width:14px;height:14px;border:1.5px solid var(--pc);border-radius:3px;background:none}
+.cuerpo .cl{font-size:14px;font-style:italic;color:var(--tinta2);line-height:1.5;padding:4px 0 0}
+.cuerpo .cl b{font-style:normal;font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pc);margin-right:8px;background:none;padding:0}
+.cuerpo .lb p{margin:0 0 10px}
+.cuerpo .dos2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 6px}
+.cuerpo .dos2>div{border-top:2px solid var(--pc);padding-top:8px}
+.cuerpo .dos2 p{font-size:14px;line-height:1.5;margin:0}
+.cuerpo .dos2 .sub{margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -224,80 +252,38 @@ P['ganarlo']={p:'d',t:'Cómo ganarlo',k:'I · Dinero',lead:'Los tres caminos par
 P['entrada']={p:'d',t:'Trabajos de entrada directa',k:'I · Dinero · Camino 1',h:`
 <p>Los <b>trabajos de entrada directa</b> representan una de las formas más accesibles de comenzar a generar ingresos e incorporarnos al mercado laboral. Se caracterizan por ofrecer oportunidades que no requieren necesariamente un título universitario o una formación profesional extensa, sino que suelen valorar principalmente las habilidades prácticas, la experiencia, la disponibilidad y la capacidad de aprender.</p>
 <p>Este camino nos permite <b>comenzar a generar nuestros propios ingresos, adquirir experiencia laboral y desarrollar habilidades útiles para nuestro crecimiento personal y profesional</b>. Además, puede convertirse en un punto de partida para construir ahorros, financiar una formación especializada o reunir capital para futuros emprendimientos.</p>
-<h2>Principales formas de generar ingresos</h2>
-<p>Existen diferentes sectores laborales que nos permiten comenzar a generar ingresos sin necesidad de contar con una formación profesional extensa. Cada uno presenta distintas oportunidades, requisitos y condiciones de trabajo, por lo que podemos elegir según nuestras habilidades, experiencia, disponibilidad e intereses.</p>
-<h3>1. Ventas y atención al cliente</h3>
-<p>Son trabajos enfocados en la comercialización de productos o servicios y en la interacción directa con los clientes. Suelen valorar habilidades como la comunicación, la persuasión, la resolución de problemas y el trato interpersonal.</p>
-<ul><li>Vendedores en locales comerciales.</li><li>Asesores comerciales y vendedores de campo.</li><li>Telemarketing y call centers.</li><li>Atención al cliente presencial o virtual.</li><li>Cajeros y personal de supermercados.</li><li>Promotores de productos y servicios.</li></ul>
-<h3>2. Gastronomía y hotelería</h3>
-<p>Este sector reúne trabajos relacionados con la preparación de alimentos, la atención al público y el funcionamiento de establecimientos gastronómicos y hoteleros.</p>
-<ul><li>Mozos y camareros.</li><li>Ayudantes de cocina.</li><li>Baristas.</li><li>Personal de restaurantes y comida rápida.</li><li>Personal de recepción y asistencia hotelera.</li><li>Personal de catering y eventos.</li></ul>
-<h3>3. Transporte y reparto</h3>
-<p>Son actividades que permiten generar ingresos mediante el traslado de personas, productos o mercaderías. Algunas ofrecen horarios flexibles, aunque pueden requerir vehículo propio, licencia de conducir o habilitaciones específicas.</p>
-<ul><li>Conductores de Uber, DiDi y aplicaciones similares.</li><li>Repartidores de PedidosYa y otras plataformas.</li><li>Cadetes y mensajeros.</li><li>Choferes de reparto y distribución.</li><li>Personal de entregas de comercios.</li></ul>
-<h3>4. Logística, depósitos e industria</h3>
-<p>Este sector comprende trabajos operativos relacionados con el almacenamiento, la preparación de pedidos, la producción y la distribución de mercaderías.</p>
-<ul><li>Operarios de depósito.</li><li>Repositores.</li><li>Preparadores de pedidos.</li><li>Personal de carga y descarga.</li><li>Operarios de producción.</li><li>Auxiliares de logística.</li></ul>
-<h3>5. Servicios generales y mantenimiento</h3>
-<p>Son actividades orientadas a realizar tareas prácticas, de asistencia y mantenimiento en hogares, comercios, edificios y establecimientos.</p>
-<ul><li>Personal de limpieza.</li><li>Personal de mantenimiento general.</li><li>Ayudantes de construcción.</li><li>Personal de jardinería.</li><li>Personal de lavado y cuidado de vehículos.</li><li>Auxiliares de establecimientos.</li></ul>
-<h3>6. Administración y tareas de oficina</h3>
-<p>Este sector comprende puestos de apoyo administrativo y organización de actividades dentro de empresas o comercios. Algunos requieren conocimientos básicos de informática y herramientas digitales, pero no necesariamente una carrera universitaria.</p>
-<ul><li>Auxiliares administrativos.</li><li>Recepcionistas.</li><li>Personal de carga de datos.</li><li>Asistentes de oficina.</li><li>Personal de gestión de turnos.</li><li>Operadores de atención y soporte administrativo.</li></ul>
+<h2>Principales formas de generar ingresos</h2><p>Sectores donde se puede empezar a trabajar sin una formación extensa. Se elige según habilidades, experiencia, disponibilidad e intereses.</p><section class="lb"><h3><i class="ro">I</i>Ventas y atención al cliente<small>6 puestos</small></h3><div class="pu"><span>Vendedor de local</span><span>Asesor comercial</span><span>Telemarketing y call center</span><span>Atención al cliente</span><span>Cajero de supermercado</span><span>Promotor</span></div></section><section class="lb"><h3><i class="ro">II</i>Gastronomía y hotelería<small>6 puestos</small></h3><div class="pu"><span>Mozo o camarero</span><span>Ayudante de cocina</span><span>Barista</span><span>Comida rápida</span><span>Recepción de hotel</span><span>Catering y eventos</span></div></section><section class="lb"><h3><i class="ro">III</i>Transporte y reparto<small>5 puestos</small></h3><div class="pu"><span>Uber, DiDi y similares</span><span>Repartidor de apps</span><span>Cadete o mensajero</span><span>Chofer de reparto</span><span>Entregas de comercios</span></div></section><section class="lb"><h3><i class="ro">IV</i>Logística, depósitos e industria<small>6 puestos</small></h3><div class="pu"><span>Operario de depósito</span><span>Repositor</span><span>Preparador de pedidos</span><span>Carga y descarga</span><span>Operario de producción</span><span>Auxiliar de logística</span></div></section><section class="lb"><h3><i class="ro">V</i>Servicios generales y mantenimiento<small>6 puestos</small></h3><div class="pu"><span>Limpieza</span><span>Mantenimiento general</span><span>Ayudante de construcción</span><span>Jardinería</span><span>Lavado de vehículos</span><span>Auxiliar de establecimientos</span></div></section><section class="lb"><h3><i class="ro">VI</i>Administración y oficina<small>6 puestos</small></h3><div class="pu"><span>Auxiliar administrativo</span><span>Recepcionista</span><span>Carga de datos</span><span>Asistente de oficina</span><span>Gestión de turnos</span><span>Soporte administrativo</span></div></section>
 <h2>¿Cómo conseguir estos trabajos?</h2>
 <p>Los trabajos de entrada directa se pueden buscar por distintas vías: mediante plataformas y páginas de empresas, asistiendo a ferias de empleo, entregando el currículum personalmente en comercios y establecimientos, o recurriendo a contactos que puedan compartir oportunidades o recomendarte. Combinar estas opciones permite ampliar la búsqueda y conocer vacantes que quizá no se publiquen en internet.</p>
-<h3>Plataformas y páginas de empleo</h3>
-<p>En estas plataformas, las empresas publican vacantes y permiten postularse directamente. Se puede filtrar la búsqueda por ubicación, tipo de trabajo y requisitos.</p>
-<ul><li><b>CompuTrabajo:</b> ofertas en ventas, atención al cliente, logística, comercio y otros sectores.</li><li><b>Bumeran:</b> oportunidades laborales en empresas de distintos sectores.</li><li><b>ZonaJobs:</b> búsquedas en áreas comerciales, administrativas y operativas.</li><li><b>Indeed:</b> reúne ofertas publicadas por diferentes empresas.</li><li><b>LinkedIn Empleos:</b> permite encontrar vacantes y conectar con empresas y reclutadores.</li><li><b>Portal Empleo:</b> plataforma pública de Argentina con oportunidades de empleo y capacitación.</li></ul>
-<p>También conviene revisar las páginas oficiales de las empresas y las agencias de empleo, porque algunas búsquedas se publican allí.</p>
-<h3>Ferias y exposiciones de empleo</h3>
-<p>Organismos públicos, municipios y empresas realizan ferias o exposiciones para conectar a personas que buscan trabajo con empleadores. Estos encuentros permiten conocer vacantes, conversar con representantes y entregar el currículum.</p>
-<h3>Entrega presencial del currículum</h3>
-<p>Otra opción es recorrer comercios y establecimientos para consultar si reciben currículums y dejar uno en persona. Es recomendable elegir un horario tranquilo, llevar el currículum actualizado y presentarse brevemente con la persona encargada.</p>
-<h3>Contactos y recomendaciones</h3>
-<p>También se pueden encontrar oportunidades a través de personas conocidas, como familiares, amigos, excompañeros, docentes o vecinos. Conviene contarles qué tipo de trabajo estás buscando y compartirles el currículum, por si saben de alguna vacante o pueden recomendarte. La recomendación no garantiza conseguir el puesto, pero puede ayudarte a enterarte de búsquedas que todavía no se publicaron.</p>
+<section class="lb"><h3><i class="ro">I</i>Plataformas y páginas de empleo<small>6 plataformas</small></h3><p>En estas plataformas, las empresas publican vacantes y permiten postularse directamente. Se puede filtrar la búsqueda por ubicación, tipo de trabajo y requisitos.</p><div class="r"><b>CompuTrabajo</b><span>Ofertas en ventas, atención al cliente, logística, comercio y otros sectores.</span></div><div class="r"><b>Bumeran</b><span>Oportunidades laborales en empresas de distintos sectores.</span></div><div class="r"><b>ZonaJobs</b><span>Búsquedas en áreas comerciales, administrativas y operativas.</span></div><div class="r"><b>Indeed</b><span>Reúne ofertas publicadas por diferentes empresas.</span></div><div class="r"><b>LinkedIn Empleos</b><span>Permite encontrar vacantes y conectar con empresas y reclutadores.</span></div><div class="r"><b>Portal Empleo</b><span>Plataforma pública de Argentina con oportunidades de empleo y capacitación.</span></div><p class="nota" style="margin-top:14px">También conviene revisar las páginas oficiales de las empresas y las agencias de empleo, porque algunas búsquedas se publican allí.</p></section>
+<section class="lb"><h3><i class="ro">II</i>Ferias y exposiciones de empleo</h3><p>Organismos públicos, municipios y empresas realizan ferias o exposiciones para conectar a personas que buscan trabajo con empleadores. Estos encuentros permiten conocer vacantes, conversar con representantes y entregar el currículum.</p></section>
+<section class="lb"><h3><i class="ro">III</i>Entrega presencial del currículum</h3><p>Otra opción es recorrer comercios y establecimientos para consultar si reciben currículums y dejar uno en persona. Es recomendable elegir un horario tranquilo, llevar el currículum actualizado y presentarse brevemente con la persona encargada.</p></section>
+<section class="lb"><h3><i class="ro">IV</i>Contactos y recomendaciones</h3><p>También se pueden encontrar oportunidades a través de personas conocidas, como familiares, amigos, excompañeros, docentes o vecinos. Conviene contarles qué tipo de trabajo estás buscando y compartirles el currículum, por si saben de alguna vacante o pueden recomendarte. La recomendación no garantiza conseguir el puesto, pero puede ayudarte a enterarte de búsquedas que todavía no se publicaron.</p></section>
 `};
 
 P['carrera']={p:'d',t:'Carrera profesional',k:'I · Dinero · Camino 2',kids:['estudiar'],h:`
-<p>La <b>carrera profesional</b> es una de las principales formas de construir una fuente de ingresos a partir del desarrollo de conocimientos y habilidades especializadas. A diferencia de los trabajos de entrada directa, este camino requiere una etapa de formación y preparación que nos permita adquirir competencias con valor y demanda en el mercado laboral.</p>
-<p>Existen diferentes alternativas para desarrollar estos conocimientos, dependiendo del área en la que queramos especializarnos, el tiempo disponible y nuestros objetivos profesionales.</p>
-<h2>Principales formas de formación</h2>
-<ul><li><b>Licenciaturas:</b> carreras universitarias que brindan una formación académica amplia y especializada en un área de conocimiento.</li><li><b>Ingenierías:</b> carreras universitarias orientadas al desarrollo de conocimientos científicos, tecnológicos y técnicos para resolver problemas complejos.</li><li><b>Tecnicaturas:</b> formaciones de nivel superior, generalmente más cortas que una carrera de grado, enfocadas en competencias técnicas y profesionales específicas.</li><li><b>Diplomaturas:</b> programas de formación orientados a profundizar o complementar conocimientos en una disciplina determinada.</li><li><b>Cursos y certificaciones:</b> formaciones de duración variable que permiten adquirir habilidades concretas o especializarse en determinadas herramientas y actividades.</li><li><b>Formación autodidacta:</b> aprendizaje independiente mediante libros, recursos digitales, documentación y práctica, sin depender necesariamente de una institución educativa.</li></ul>
-<p>El objetivo de cualquiera de estas alternativas es <b>desarrollar conocimientos y habilidades que podamos transformar en oportunidades económicas</b>. La formación por sí sola no garantiza ingresos, pero nos proporciona herramientas para acceder a diferentes posibilidades profesionales.</p>
-<a class="ir" data-go="estudiar"><span>¿Qué estudiar?<small>Las áreas que estoy evaluando.</small></span><span class="ar">→</span></a>
-<h2>Formas de monetizar nuestros conocimientos</h2>
-<p>Una vez que desarrollamos conocimientos y habilidades especializadas, podemos utilizarlos para generar ingresos mediante <b>dos caminos principales: trabajar para una empresa o desarrollar una actividad independiente</b>.</p>
-<h3>1. Empleo profesional — Trabajar para una empresa</h3>
-<p>Consiste en <b>aplicar nuestros conocimientos dentro de una empresa u organización a cambio de un salario</b>, desempeñando funciones relacionadas con nuestra especialidad. A medida que adquirimos experiencia, podemos acceder a mejores oportunidades laborales mediante:</p>
-<ul><li><b>Especialización:</b> desarrollar conocimientos más avanzados en nuestra profesión.</li><li><b>Ascenso profesional:</b> acceder a puestos de mayor responsabilidad y remuneración.</li><li><b>Cambio de empresa:</b> buscar mejores condiciones y oportunidades de crecimiento.</li><li><b>Trabajo internacional:</b> acceder a oportunidades laborales en empresas de otros países.</li></ul>
-<h4>¿Cómo acceder a un empleo profesional?</h4>
-<p>Para encontrar un empleo relacionado con nuestra formación, podemos combinar distintas vías de búsqueda. Lo importante es priorizar puestos vinculados con nuestra especialidad y mostrar cómo nuestra preparación se relaciona con lo que busca cada empresa.</p>
-<ol><li><b>Portales de empleo:</b> usar las plataformas ya mencionadas en <a data-go="entrada">Trabajos de entrada directa</a>, filtrando por profesión, puesto y nivel de experiencia.</li><li><b>Empresas del sector:</b> revisar sus páginas de empleo y postularse por los canales que indiquen.</li><li><b>Contactos profesionales:</b> consultar con docentes, compañeros, colegas y otras personas del área, que pueden compartir vacantes o recomendarnos.</li><li><b>Ferias de empleo:</b> asistir a encuentros relacionados con nuestra profesión para conocer empresas y oportunidades del sector.</li></ol>
-<h3>2. Emprendimiento profesional — Monetizar nuestros conocimientos</h3>
-<p>Consiste en <b>transformar nuestras habilidades y experiencia en servicios o soluciones que podamos ofrecer directamente a personas o empresas</b>, desarrollando una actividad independiente.</p>
-<ul><li><b>Servicios profesionales:</b> aplicar nuestras habilidades para resolver necesidades de clientes.</li><li><b>Consultorías:</b> ofrecer asesoramiento especializado.</li><li><b>Implementaciones:</b> desarrollar y ejecutar soluciones para clientes.</li><li><b>Mentorías:</b> acompañar a otras personas utilizando nuestra experiencia.</li><li><b>Formaciones:</b> enseñar nuestros conocimientos mediante cursos o capacitaciones.</li></ul>
-<p>Esta alternativa conecta directamente con el <a data-go="negocios">Camino 3 — Negocios</a>, donde están los distintos modelos de negocio, entre ellos los negocios de servicios.</p>
+<p>Construir ingresos a partir de conocimientos y habilidades especializadas. A diferencia de los trabajos de entrada directa, requiere una etapa de formación.</p>
+<section class="lb"><h3><i class="ro">I</i>Formas de formación<small>6 opciones</small></h3>
+<div class="pu"><span>Licenciaturas</span><span>Ingenierías</span><span>Tecnicaturas</span><span>Diplomaturas</span><span>Cursos y certificaciones</span><span>Formación autodidacta</span></div>
+<p class="nota" style="margin-top:12px">La formación sola no garantiza ingresos: da herramientas para acceder a oportunidades.</p>
+<a class="ir" data-go="estudiar"><span>¿Qué estudiar?<small>Las áreas que estoy evaluando.</small></span><span class="ar">→</span></a></section>
+<section class="lb"><h3><i class="ro">II</i>Empleo profesional</h3>
+<p>Aplicar mis conocimientos en una empresa a cambio de un salario.</p>
+<div class="sub">Cómo crecer</div><div class="pu"><span>Especialización</span><span>Ascenso profesional</span><span>Cambio de empresa</span><span>Trabajo internacional</span></div>
+<div class="sub">Cómo acceder</div>
+<div class="r"><b>Portales de empleo</b><span>Los de <a data-go="entrada">Trabajos de entrada directa</a>, filtrando por profesión y nivel.</span></div>
+<div class="r"><b>Empresas del sector</b><span>Sus páginas de empleo.</span></div>
+<div class="r"><b>Contactos profesionales</b><span>Docentes, compañeros y colegas del área.</span></div>
+<div class="r"><b>Ferias de empleo</b><span>Encuentros de la profesión.</span></div></section>
+<section class="lb"><h3><i class="ro">III</i>Emprendimiento profesional</h3>
+<p>Ofrecer mis habilidades directamente a personas o empresas, de forma independiente.</p>
+<div class="pu"><span>Servicios profesionales</span><span>Consultorías</span><span>Implementaciones</span><span>Mentorías</span><span>Formaciones</span></div>
+<p class="nota" style="margin-top:12px">Conecta con el <a data-go="negocios">Camino 3 — Negocios</a>.</p></section>
 `};
 
 P['negocios']={p:'d',t:'Negocios',k:'I · Dinero · Camino 3',h:`
-<p>Los <b>negocios e ingresos independientes</b> representan una alternativa para generar dinero fuera del empleo tradicional, mediante la creación de negocios, la comercialización de productos o servicios y otras actividades económicas que nos permitan generar ingresos por cuenta propia.</p>
-<p>A diferencia de trabajar para una empresa a cambio de un salario, este camino nos permite <b>desarrollar nuestras propias fuentes de ingresos, tomar decisiones sobre nuestra actividad y construir modelos que tengan potencial de crecimiento</b>. Sin embargo, también implica asumir mayores responsabilidades, gestionar riesgos y desarrollar habilidades comerciales, financieras y de administración.</p>
-<p>Existen diferentes alternativas que podemos explorar según nuestros conocimientos, experiencia, capital disponible e intereses. Cada una presenta sus propias características, oportunidades, riesgos y posibilidades de crecimiento.</p>
-<h3>Negocios de servicios</h3>
-<p>Este modelo parte de una habilidad, profesión o experiencia que puede resolver un problema concreto de otra persona o empresa. La solución puede venderse como un servicio, una implementación, una consultoría, una mentoría o una formación, según el grado de trabajo y acompañamiento que se ofrezca.</p>
-<p>La marca personal ayuda a mostrar el criterio y la experiencia de quien está detrás, generar confianza y atraer potenciales clientes.</p>
-<h3>E-commerce</h3>
-<p>El e-commerce consiste en vender productos a través de internet. Podemos comenzar en un marketplace, que ya reúne compradores, o crear una tienda propia para tener más control sobre la marca y la experiencia de compra.</p>
-<p>En ambos casos hay que elegir un producto con demanda, conseguir proveedores, presentar bien la oferta y atraer tráfico con contenido o publicidad.</p>
-<h3>Trading</h3>
-<p>El trading consiste en operar activos financieros intentando aprovechar movimientos de precio. Para hacerlo con un método hay que entender el mercado, definir una estrategia, probarla, llevar registros y controlar cuánto se arriesga en cada operación.</p>
-<p>Es un camino de aprendizaje y práctica en el que pueden existir pérdidas; ninguna estrategia garantiza ingresos.</p>
-<h3>Negocios físicos</h3>
-<p>Un negocio físico vende productos o atiende a sus clientes desde un local o espacio concreto. Puede ser una heladería, restaurante, panadería, ferretería, supermercado o gimnasio; cada rubro tiene una inversión, una operación y una demanda diferentes.</p>
-<p>Antes de empezar hay que evaluar la zona, los costos, la competencia y la capacidad para ofrecer una buena experiencia.</p>
-<h3>Startups y SaaS</h3>
-<p>Una startup intenta resolver un problema mediante un producto y encontrar una forma de venderlo que pueda repetirse y crecer. En el caso de SaaS, ese producto es un software al que los clientes acceden por internet y por el que suelen pagar una suscripción.</p>
-<p>El trabajo comienza por entender a los usuarios y validar que necesitan la solución, continúa con una primera versión y mejora a partir de su uso.</p>
+<p>Generar ingresos por cuenta propia, fuera del empleo tradicional. Se elige según conocimientos, experiencia, capital e intereses.</p>
+<div class="dos2"><div><div class="sub">A favor</div><p>Fuentes de ingreso propias, decisiones propias y potencial de crecimiento.</p></div><div><div class="sub">Exige</div><p>Más responsabilidad, gestión del riesgo y habilidades comerciales, financieras y de administración.</p></div></div><section class="lb"><h3><i class="ro">I</i>Negocios de servicios</h3><p>Vender una habilidad o experiencia que resuelve un problema concreto: servicio, implementación, consultoría, mentoría o formación.</p><div class="cl"><b>Clave</b>Una marca personal que genere confianza y atraiga clientes.</div></section><section class="lb"><h3><i class="ro">II</i>E-commerce</h3><p>Vender productos por internet, en un marketplace o en una tienda propia.</p><div class="cl"><b>Clave</b>Producto con demanda, proveedores, buena presentación y tráfico.</div></section><section class="lb"><h3><i class="ro">III</i>Trading</h3><p>Operar activos financieros aprovechando movimientos de precio.</p><div class="cl"><b>Clave</b>Método, estrategia probada, registros y control del riesgo. Puede haber pérdidas.</div></section><section class="lb"><h3><i class="ro">IV</i>Negocios físicos</h3><p>Vender o atender desde un local: heladería, restaurante, ferretería, gimnasio…</p><div class="cl"><b>Clave</b>Evaluar zona, costos, competencia y experiencia del cliente.</div></section><section class="lb"><h3><i class="ro">V</i>Startups y SaaS</h3><p>Un producto, muchas veces software por suscripción, que se vende de forma repetible y escalable.</p><div class="cl"><b>Clave</b>Entender al usuario, validar la necesidad y mejorar desde una primera versión.</div></section>
 `};
 
 P['administrar']={p:'d',t:'Cómo administrarlo',k:'I · Dinero',lead:'Mi distribución, basada en Págate primero.',kids:['vida','inversiones','fondo','disfrute'],tool:'reparto',toolT:'Reparto del mes',h:`
@@ -321,67 +307,51 @@ P['administrar']={p:'d',t:'Cómo administrarlo',k:'I · Dinero',lead:'Mi distrib
 
 P['vida']={p:'d',t:'Gastos de vida',k:'I · Dinero · 50%',h:`
 <p>Esta categoría cubre los costos operativos e indispensables para mantener tu estándar de vida, confort, salud y movilidad. Representa la base sobre la cual funciona tu día a día.</p>
-<h3>Vivienda y hogar</h3>
-<ul><li><b>Alquiler:</b> canon mensual de la propiedad en la zona elegida.</li><li><b>Expensas:</b> expensas ordinarias y mantenimiento de la torre o edificio (amenities, seguridad, etc.).</li></ul>
-<h3>Movilidad y vehículo</h3>
-<ul><li><b>Seguro del vehículo:</b> póliza de cobertura contra todo riesgo.</li><li><b>Patente / impuesto automotor:</b> cuotas del vehículo.</li><li><b>Combustible / carga:</b> presupuesto estimado mensual para uso diario y viajes.</li><li><b>Mantenimiento preventivo y lavados:</b> services oficiales por kilometraje, cambio de fluidos, alineación, balanceo y lavados periódicos.</li></ul>
-<h3>Alimentación y nutrición</h3>
-<ul><li><b>Supermercado y artículos de hogar:</b> compras semanales o mensuales de insumos de cocina, alimentos frescos y artículos de limpieza e higiene personal.</li><li><b>Alimentación especializada:</b> compras en dietéticas, suplementación deportiva o productos específicos de nutrición.</li><li><b>Mercado diario:</b> frutería, carnicería, panadería o compras menores de cercanía.</li></ul>
-<h3>Salud y bienestar</h3>
-<ul><li><b>Medicina prepaga / obra social:</b> cuota mensual del plan de salud de alta cobertura.</li><li><b>Farmacia y medicamentos:</b> gastos recurrentes en medicamentos, cuidado de la piel y botiquín personal.</li><li><b>Gimnasio y deporte:</b> membresía de club o gimnasio y pases de entrenamiento.</li></ul>
-<h3>Servicios e infraestructura</h3>
-<ul><li><b>Servicios básicos:</b> energía eléctrica, gas natural y agua corriente.</li><li><b>Conectividad:</b> internet de alta velocidad o fibra óptica para el hogar.</li><li><b>Telefonía móvil:</b> plan de datos y llamadas del celular.</li><li><b>Servicios digitales básicos:</b> plataformas de trabajo, almacenamiento en la nube o herramientas indispensables de uso diario.</li></ul>
+<section class="lb"><h3><i class="ro">I</i>Vivienda y hogar<small>2 gastos</small></h3><div class="r"><b>Alquiler</b><span>Canon mensual de la propiedad en la zona elegida.</span></div><div class="r"><b>Expensas</b><span>Expensas ordinarias y mantenimiento de la torre o edificio (amenities, seguridad, etc.).</span></div></section>
+<section class="lb"><h3><i class="ro">II</i>Movilidad y vehículo<small>4 gastos</small></h3><div class="r"><b>Seguro del vehículo</b><span>Póliza de cobertura contra todo riesgo.</span></div><div class="r"><b>Patente / impuesto automotor</b><span>Cuotas del vehículo.</span></div><div class="r"><b>Combustible / carga</b><span>Presupuesto estimado mensual para uso diario y viajes.</span></div><div class="r"><b>Mantenimiento preventivo y lavados</b><span>Services oficiales por kilometraje, cambio de fluidos, alineación, balanceo y lavados periódicos.</span></div></section>
+<section class="lb"><h3><i class="ro">III</i>Alimentación y nutrición<small>3 gastos</small></h3><div class="r"><b>Supermercado y artículos de hogar</b><span>Compras semanales o mensuales de insumos de cocina, alimentos frescos y artículos de limpieza e higiene personal.</span></div><div class="r"><b>Alimentación especializada</b><span>Compras en dietéticas, suplementación deportiva o productos específicos de nutrición.</span></div><div class="r"><b>Mercado diario</b><span>Frutería, carnicería, panadería o compras menores de cercanía.</span></div></section>
+<section class="lb"><h3><i class="ro">IV</i>Salud y bienestar<small>3 gastos</small></h3><div class="r"><b>Medicina prepaga / obra social</b><span>Cuota mensual del plan de salud de alta cobertura.</span></div><div class="r"><b>Farmacia y medicamentos</b><span>Gastos recurrentes en medicamentos, cuidado de la piel y botiquín personal.</span></div><div class="r"><b>Gimnasio y deporte</b><span>Membresía de club o gimnasio y pases de entrenamiento.</span></div></section>
+<section class="lb"><h3><i class="ro">V</i>Servicios e infraestructura<small>4 gastos</small></h3><div class="r"><b>Servicios básicos</b><span>Energía eléctrica, gas natural y agua corriente.</span></div><div class="r"><b>Conectividad</b><span>Internet de alta velocidad o fibra óptica para el hogar.</span></div><div class="r"><b>Telefonía móvil</b><span>Plan de datos y llamadas del celular.</span></div><div class="r"><b>Servicios digitales básicos</b><span>Plataformas de trabajo, almacenamiento en la nube o herramientas indispensables de uso diario.</span></div></section>
 `};
 
 P['inversiones']={p:'d',t:'Inversiones',k:'I · Dinero · 25%',h:`
 <p>Esta sección explica primero por qué el tiempo es un factor decisivo (el interés compuesto) y luego presenta tres métodos de inversión: la bolsa, las criptomonedas y los bienes raíces.</p>
-<h2>Interés compuesto</h2>
-<h4>¿Qué es?</h4>
-<p>El interés compuesto es el mecanismo por el cual los rendimientos de una inversión se reinvierten y pasan a formar parte del capital. A partir de ese momento, los rendimientos siguientes se calculan sobre el capital inicial y también sobre las ganancias acumuladas: los rendimientos generan, a su vez, nuevos rendimientos.</p>
-<h4>¿Por qué es importante?</h4>
-<p>Su efecto es pequeño al principio y crece cada vez más con el paso del tiempo. Por eso el tiempo y la constancia pesan tanto: cuanto antes se invierte y más tiempo permanecen invertidos los rendimientos, mayor es el efecto.</p>
-<div class="caja"><b>Ejemplo hipotético:</b> USD 1.000 invertidos durante 30 años al 5% anual llegan a USD 2.500 si la ganancia se calcula siempre sobre el capital inicial (interés simple) y a USD 4.321,94 si los rendimientos se reinvierten (interés compuesto).</div>
-<p class="nota">Es solo una ilustración: no representa una rentabilidad esperada, no incluye comisiones, impuestos ni inflación, y los rendimientos reales no están garantizados.</p>
-<h2>Métodos de inversión</h2>
-<p>Cada método tiene costos, plazos y riesgos distintos, y ninguno garantiza resultados.</p>
-<h3>Bolsa</h3>
+<section class="lb"><h3><i class="ro">I</i>Interés compuesto</h3>
+<div class="qa"><div><b>¿Qué es?</b><p>El interés compuesto es el mecanismo por el cual los rendimientos de una inversión se reinvierten y pasan a formar parte del capital. A partir de ese momento, los rendimientos siguientes se calculan sobre el capital inicial y también sobre las ganancias acumuladas: los rendimientos generan, a su vez, nuevos rendimientos.</p></div>
+<div><b>¿Por qué es importante?</b><p>Su efecto es pequeño al principio y crece cada vez más con el paso del tiempo. Por eso el tiempo y la constancia pesan tanto: cuanto antes se invierte y más tiempo permanecen invertidos los rendimientos, mayor es el efecto.</p></div></div>
+<div class="ej"><div class="t">Ejemplo hipotético</div><div class="tx">USD 1.000 invertidos durante 30 años al 5% anual:</div>
+<div class="bar s"><div class="l"><span>Interés simple</span><b>USD 2.500</b></div><div class="f" style="width:57.8%"></div></div>
+<div class="bar"><div class="l"><span>Interés compuesto</span><b>USD 4.321,94</b></div><div class="f" style="width:100%"></div></div></div>
+<p class="nota">Es solo una ilustración: no representa una rentabilidad esperada, no incluye comisiones, impuestos ni inflación, y los rendimientos reales no están garantizados.</p></section>
+<div class="sub" style="margin-top:30px">Métodos de inversión</div><p>Cada método tiene costos, plazos y riesgos distintos, y ninguno garantiza resultados.</p>
+<section class="lb"><h3><i class="ro">II</i>Bolsa<small>3 instrumentos</small></h3>
 <p>La bolsa permite invertir en empresas, índices y carteras administradas, y su valor puede subir o bajar, por lo que antes de elegir un instrumento conviene entender qué contiene y qué riesgos tiene.</p>
-<ul><li><b>Acción:</b> una parte de la propiedad de una empresa. Su precio puede subir si la empresa crece y algunas reparten dividendos, pero al depender de una sola compañía tiene más riesgo que una cartera diversificada.</li><li><b>ETF:</b> un fondo que cotiza en bolsa y reúne varios activos en un solo instrumento, como los que siguen el S&amp;P 500. Si se concentra en un sector o en pocas compañías mantiene riesgos específicos.</li><li><b>Fondo común de inversión:</b> reúne el dinero de varias personas y lo administra con una estrategia definida, lo que da gestión profesional, pero conviene revisar antes su estrategia, sus costos y sus riesgos.</li></ul>
-<h3>Criptomonedas</h3>
+<div class="r"><b>Acción</b><span>Una parte de la propiedad de una empresa. Su precio puede subir si la empresa crece y algunas reparten dividendos, pero al depender de una sola compañía tiene más riesgo que una cartera diversificada.</span></div>
+<div class="r"><b>ETF</b><span>Un fondo que cotiza en bolsa y reúne varios activos en un solo instrumento, como los que siguen el S&amp;P 500. Si se concentra en un sector o en pocas compañías mantiene riesgos específicos.</span></div>
+<div class="r"><b>Fondo común de inversión</b><span>Reúne el dinero de varias personas y lo administra con una estrategia definida, lo que da gestión profesional, pero conviene revisar antes su estrategia, sus costos y sus riesgos.</span></div></section>
+<section class="lb"><h3><i class="ro">III</i>Criptomonedas</h3>
 <p>Las criptomonedas son activos digitales con riesgos propios, entre ellos variaciones de precio muy grandes y los riesgos del intermediario o de la forma de custodia. Una suba pasada no asegura una ganancia futura.</p>
-<p>Antes de comprar conviene poder responder: qué activo se compra exactamente, cómo se guarda, qué riesgo tiene el intermediario o la custodia y qué pérdida podría soportarse.</p>
-<h3>Bienes raíces</h3>
-<p>Un inmueble puede generar ingresos por alquiler o cambiar de valor con el tiempo, pero antes de invertir conviene analizar el capital inicial y la financiación, los costos de mantenimiento y los impuestos, los períodos sin inquilino y la posibilidad de vender. Hay tres formas de participar:</p>
-<ul><li><b>Comprar para alquilar:</b> financiar una propiedad y alquilarla. Con un inmueble de USD 300.000, una cuota de USD 800 y un alquiler de USD 1.500, la diferencia bruta es de USD 700 al mes, pero no es ganancia neta porque faltan impuestos, mantenimiento, seguros, vacancia y gastos de compra.</li><li><b>Comprar en pozo:</b> adquirir una vivienda durante su construcción para venderla terminada a un valor mayor. El resultado depende del precio de compra, el avance de la obra, el plazo, el contrato y el mercado al vender.</li><li><b>Comprar, remodelar y vender:</b> mejorar una propiedad que necesita arreglos y venderla con un margen. Para evaluarla puede ayudar un arquitecto o ingeniero y un asesor inmobiliario; el costo de la obra, los tiempos y el precio final pueden cambiar el resultado.</li></ul>
+<p style="margin-bottom:0!important">Antes de comprar conviene poder responder:</p>
+<ul class="chk"><li>Qué activo se compra exactamente.</li><li>Cómo se guarda.</li><li>Qué riesgo tiene el intermediario o la custodia.</li><li>Qué pérdida podría soportarse.</li></ul></section>
+<section class="lb"><h3><i class="ro">IV</i>Bienes raíces</h3>
+<p>Un inmueble puede generar ingresos por alquiler o cambiar de valor con el tiempo, pero antes de invertir conviene analizar el capital inicial y la financiación, los costos de mantenimiento y los impuestos, los períodos sin inquilino y la posibilidad de vender.</p></section>
 `};
 
 P['fondo']={p:'d',t:'Fondo de seguridad y objetivos',k:'I · Dinero · 15%',h:`
 <p>Esta categoría tiene como finalidad proporcionar estabilidad financiera en el presente y facilitar el cumplimiento de objetivos importantes en el futuro. Para lograrlo, se divide en dos etapas: una etapa de protección y una etapa de construcción de objetivos.</p>
 <p>La prioridad inicial de este fondo es garantizar la seguridad financiera. Antes de destinar recursos a objetivos personales o materiales, es importante contar con una reserva capaz de cubrir situaciones inesperadas sin afectar las inversiones de largo plazo ni generar endeudamiento innecesario.</p>
-<h2>Etapa 1: Fondo de seguridad</h2>
-<p>El primer objetivo consiste en acumular una reserva equivalente a, <b>al menos, seis meses de gastos de vida.</b> Este dinero debe mantenerse en instrumentos de alta liquidez y bajo riesgo, permitiendo acceder a él rápidamente en caso de emergencias.</p>
-<p>Este fondo puede utilizarse para afrontar situaciones como:</p>
-<ul><li>Pérdida temporal de ingresos.</li><li>Emergencias médicas.</li><li>Reparaciones importantes.</li><li>Gastos inesperados.</li><li>Cualquier circunstancia que requiera disponer de dinero de forma inmediata.</li></ul>
-<p>El propósito de esta etapa no es obtener una alta rentabilidad, sino proporcionar tranquilidad y estabilidad financiera ante eventos imprevistos.</p>
-<h2>Etapa 2: Fondo de objetivos</h2>
-<p>Una vez alcanzado el fondo de seguridad, los nuevos aportes pueden destinarse a la construcción de objetivos de mediano plazo. En esta etapa, el dinero deja de tener una función exclusivamente defensiva y comienza a orientarse hacia metas concretas.</p>
-<ul><li>Compra de un vehículo.</li><li>Entrada para una vivienda.</li><li>Mudanza a una nueva propiedad.</li><li>Estudios y formación profesional.</li><li>Viajes importantes.</li><li>Creación o financiación de un emprendimiento.</li><li>Otros proyectos personales.</li></ul>
-<p>Dado que estos objetivos suelen requerir varios años de ahorro y aportes constantes, los fondos pueden colocarse en instrumentos que permitan obtener cierta rentabilidad, siempre considerando el plazo y el nivel de riesgo adecuado para cada meta.</p>
-<h2>Propósito del fondo</h2>
-<p>El objetivo de esta categoría es equilibrar seguridad y progreso. Primero se construye una base financiera sólida capaz de afrontar imprevistos y, una vez alcanzada esa protección, los recursos comienzan a trabajar en la consecución de metas personales de mediano plazo.</p>
-<p>De esta manera, el sistema permite proteger el presente, prepararse para situaciones inesperadas y avanzar de forma organizada hacia objetivos importantes sin comprometer las inversiones destinadas a la creación de patrimonio y la jubilación.</p>
+<section class="lb"><h3><i class="ro">I</i>Etapa 1: Fondo de seguridad</h3><div class="cifra"><b>6 meses</b><span>El primer objetivo es acumular una reserva equivalente a, al menos, seis meses de gastos de vida.</span></div><p>Este dinero debe mantenerse en instrumentos de alta liquidez y bajo riesgo, permitiendo acceder a él rápidamente en caso de emergencias.</p><div class="sub">Para qué se usa</div><div class="r"><b>Pérdida temporal de ingresos</b></div><div class="r"><b>Emergencias médicas</b></div><div class="r"><b>Reparaciones importantes</b></div><div class="r"><b>Gastos inesperados</b></div><div class="r"><b>Cualquier circunstancia que requiera disponer de dinero de forma inmediata</b></div><p class="nota" style="margin-top:14px">El propósito de esta etapa no es obtener una alta rentabilidad, sino proporcionar tranquilidad y estabilidad financiera ante eventos imprevistos.</p></section>
+<section class="lb"><h3><i class="ro">II</i>Etapa 2: Fondo de objetivos</h3><p>Una vez alcanzado el fondo de seguridad, los nuevos aportes pueden destinarse a la construcción de objetivos de mediano plazo. En esta etapa, el dinero deja de tener una función exclusivamente defensiva y comienza a orientarse hacia metas concretas.</p><div class="sub">Objetivos posibles</div><div class="pu"><span>Compra de un vehículo</span><span>Entrada para una vivienda</span><span>Mudanza a una nueva propiedad</span><span>Estudios y formación profesional</span><span>Viajes importantes</span><span>Creación o financiación de un emprendimiento</span><span>Otros proyectos personales</span></div><p style="margin-top:14px">Dado que estos objetivos suelen requerir varios años de ahorro y aportes constantes, los fondos pueden colocarse en instrumentos que permitan obtener cierta rentabilidad, siempre considerando el plazo y el nivel de riesgo adecuado para cada meta.</p></section>
+<section class="lb"><h3><i class="ro">III</i>Propósito del fondo</h3><p>El objetivo de esta categoría es equilibrar seguridad y progreso. Primero se construye una base financiera sólida capaz de afrontar imprevistos y, una vez alcanzada esa protección, los recursos comienzan a trabajar en la consecución de metas personales de mediano plazo.</p>
+<p>De esta manera, el sistema permite proteger el presente, prepararse para situaciones inesperadas y avanzar de forma organizada hacia objetivos importantes sin comprometer las inversiones destinadas a la creación de patrimonio y la jubilación.</p></section>
 `};
 
 P['disfrute']={p:'d',t:'Vacaciones y disfrute',k:'I · Dinero · 10%',h:`
 <p>Esta categoría cubre los gastos destinados al ocio, experiencias, entretenimiento y consumos personales. Representa la inversión en tu calidad de vida, recreación y bienestar en el presente.</p>
-<h3>Viajes</h3>
-<ul><li><b>Viajes internacionales:</b> aéreos, hospedaje, transporte y gastos generales para viajes al exterior.</li><li><b>Viajes locales y escapadas:</b> destinos nacionales, escapadas de fin de semana, alquiler de vehículos y hotelería.</li></ul>
-<h3>Salidas a comer</h3>
-<ul><li><b>Salidas especiales:</b> cenas y almuerzos en restaurantes sofisticados, experiencias gourmet, rooftops y reservas especiales.</li></ul>
-<h3>Cines y meriendas</h3>
-<ul><li><b>Entretenimiento y salidas cortas:</b> entradas de cine, consumo en salas, salidas a cafés de especialidad, meriendas y actividades recreativas de uso frecuente.</li></ul>
-<h3>Compras personales</h3>
-<ul><li><b>Ropa e indumentaria:</b> renovación de vestuario, prendas de marca y calzado.</li><li><b>Perfumes y cuidado personal:</b> fragancias importadas, perfumería y artículos de estética personal.</li></ul>
+<section class="lb"><h3><i class="ro">I</i>Viajes<small>2 gastos</small></h3><div class="r"><b>Viajes internacionales</b><span>Aéreos, hospedaje, transporte y gastos generales para viajes al exterior.</span></div><div class="r"><b>Viajes locales y escapadas</b><span>Destinos nacionales, escapadas de fin de semana, alquiler de vehículos y hotelería.</span></div></section>
+<section class="lb"><h3><i class="ro">II</i>Salidas a comer<small>1 gasto</small></h3><div class="r"><b>Salidas especiales</b><span>Cenas y almuerzos en restaurantes sofisticados, experiencias gourmet, rooftops y reservas especiales.</span></div></section>
+<section class="lb"><h3><i class="ro">III</i>Cines y meriendas<small>1 gasto</small></h3><div class="r"><b>Entretenimiento y salidas cortas</b><span>Entradas de cine, consumo en salas, salidas a cafés de especialidad, meriendas y actividades recreativas de uso frecuente.</span></div></section>
+<section class="lb"><h3><i class="ro">IV</i>Compras personales<small>2 gastos</small></h3><div class="r"><b>Ropa e indumentaria</b><span>Renovación de vestuario, prendas de marca y calzado.</span></div><div class="r"><b>Perfumes y cuidado personal</b><span>Fragancias importadas, perfumería y artículos de estética personal.</span></div></section>
 `};
 
 P['retiro']={p:'d',t:'Plan de retiro',k:'I · Dinero',lead:'Construir el patrimonio para dejar de depender del trabajo.',tool:'retiro',toolT:'Calculadora de retiro',h:`
