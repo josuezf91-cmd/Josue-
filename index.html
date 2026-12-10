@@ -94,6 +94,39 @@ html.lec .tab::after{content:"";position:absolute;inset:-3px 0 -3px -18px}
 .lomos .sb{font-size:14.5px;line-height:1.9;display:flex;flex-wrap:wrap;align-items:baseline}
 .lomos .sb span{white-space:nowrap}.lomos .sb a{color:var(--tinta);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--pc) 40%,transparent);cursor:pointer}
 .lomos .sb i{color:var(--pc);font-style:normal;margin:0 7px}
+
+/* menú */
+#bMenu svg{fill:none}
+.mx{position:fixed;inset:0;background:rgba(20,22,30,.42);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+#menu{position:fixed;left:0;top:0;bottom:0;width:min(300px,82vw);background:var(--papel);z-index:61;padding:calc(env(safe-area-inset-top) + 26px) 18px 20px;transform:translateX(-102%);transition:transform .28s ease;box-shadow:6px 0 24px rgba(0,0,0,.18)}
+html.menu .mx{opacity:1;pointer-events:auto}html.menu #menu{transform:none}
+.mlg{display:flex;align-items:center;gap:12px;margin:0 4px 26px;font-size:21px;font-style:italic}
+#menu .it{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 12px;border-radius:12px;margin-bottom:6px;color:var(--tinta)}
+#menu .it svg{flex:none;width:26px;height:26px}
+#menu .it b{display:block;font-weight:400;font-size:19px}#menu .it small{display:block;font-size:13px;font-style:italic;color:var(--tinta2);line-height:1.35}
+#menu .it.on{background:color-mix(in srgb,var(--d) 11%,transparent);color:var(--d)}
+#menu .it.pr{color:var(--g)}#menu .it.pr.on{background:color-mix(in srgb,var(--g) 12%,transparent)}
+/* proyectos */
+:root{--g:#8A5A1F}html.noche{--g:#C9A06A}
+html.proy{--tab:0px}html.proy .tabs{display:none}
+.firma.pf{margin-top:6px;border-top:0;padding-top:0}.firma.pf a{color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 45%,transparent);cursor:pointer}
+.proy .ey{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-top:14px}
+.proy h1{font-size:56px;line-height:.98;font-weight:300;margin:14px 0 14px;letter-spacing:-.02em;font-style:normal;font-variation-settings:"opsz" 144}
+.proy h1 em{color:var(--g);font-weight:400}
+.proy .sw{display:block;width:150px;height:12px;color:var(--g);margin:-4px 0 18px}
+.proy .ld{font-size:18px;font-style:italic;color:var(--tinta2);line-height:1.55;margin:0 0 22px}
+.proy mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c,var(--g)) 28%,transparent) 58%);color:inherit;padding:0 1px}
+.proy .q{position:relative;padding:34px 4px 0;font-size:23px;line-height:1.4;font-style:italic;font-variation-settings:"opsz" 72}
+.proy .q:before{content:"“";position:absolute;left:-2px;top:-14px;font-size:84px;line-height:1;color:var(--g);opacity:.55;font-style:normal}
+.gr3{margin:40px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta2)}
+.lm2{margin:0 0 8px;color:var(--c)}
+.lm2 .il{width:46%;margin-top:14px}.lm2 .il svg{display:block;width:100%;height:auto}
+.lm2 .il.r{float:right;margin-left:10px}.lm2 .il.l{float:left;margin-right:10px}
+.lm2 h2{font-size:30px;font-weight:400;margin:22px 0 2px;color:var(--c)}
+.lm2 .fz{font-style:italic;color:var(--tinta2);font-size:16px;line-height:1.45;margin-bottom:12px}
+.lm2 .tx{font-size:17px;line-height:1.7;margin:0 0 .9em;color:var(--tinta)}
+.lm2 .co{display:block;color:var(--c);font-size:15px;line-height:1.7;margin:.2em 0}
+.lm2 .cf{clear:both}
 </style>
 </head>
 <body>
@@ -109,6 +142,7 @@ html.lec .tab::after{content:"";position:absolute;inset:-3px 0 -3px -18px}
 .sello{width:34px;height:34px;border:1.5px solid var(--tinta);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:italic;font-size:18px}
 </style>
 <header class="top" id="top">
+<button class="ib" id="bMenu" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <button class="ib" id="bBack" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="miga" id="miga">Josué</div>
 <button class="ib" id="bNoche" aria-label="Modo noche"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
@@ -123,6 +157,12 @@ html.lec .tab::after{content:"";position:absolute;inset:-3px 0 -3px -18px}
 .tab[data-p=d]{background:var(--d)}.tab[data-p=s]{background:var(--s)}.tab[data-p=a]{background:var(--a)}.tab[data-p=h]{background:var(--h);height:56px;font-size:18px;writing-mode:horizontal-tb}
 html.noche .tab{color:#15130F}
 </style>
+<div id="menuX" class="mx"></div>
+<nav id="menu" aria-label="Menú">
+<div class="mlg"><span class="sello">J</span><span>Josué</span></div>
+<button class="it" data-m="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13M12 6v13M21 6v13"/></svg><span><b>La guía</b><small>Mis pilares: dinero, salud y aspecto</small></span></button>
+<button class="it pr" data-m="proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4"/><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5"/></svg><span><b>Proyectos</b><small>A dónde quiero llegar</small></span></button>
+</nav>
 <nav class="tabs" aria-label="Capítulos">
 <a class="tab" data-p="d" href="#dinero">Dinero</a>
 <a class="tab" data-p="s" href="#salud">Salud</a>
@@ -741,6 +781,29 @@ const SELLO={"Principales formas de generar ingresos": "briefcase", "Ventas y at
 Object.assign(ICO,{"coins": "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3\" />\n  <path d=\"M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4\" />\n  <path d=\"M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598\" />\n  <path d=\"M3 6v10c0 .888 .772 1.45 2 2\" />\n  <path d=\"M3 11c0 .888 .772 1.45 2 2\" />", "shirt": "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15 4l6 2v5h-3v8a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-8h-3v-5l6 -2a3 3 0 0 0 6 0\" />", "perfume": "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M10 6v3\" />\n  <path d=\"M14 6v3\" />\n  <path d=\"M5 11a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -8\" />\n  <path d=\"M10 15a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M9 3h6v3h-6l0 -3\" />"});
 const PARTE={ganarlo:"coins",administrar:"chart-pie",retiro:"beach",ejercicio:"barbell",alimentacion:"salad",sueno:"moon",vestimenta:"shirt",perfumes:"perfume",piel:"droplet"};
 
+// ===== PROYECTOS =====
+const PST='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const PIL={
+casa:`<svg viewBox="0 0 320 140" ${PST}><circle cx="268" cy="30" r="12" stroke-dasharray="3 5"/><path d="M8 122H312"/><rect x="36" y="56" width="128" height="66"/><rect x="62" y="26" width="102" height="30"/><path d="M54 26H172"/><rect x="48" y="70" width="58" height="36"/><path d="M77 70V106M48 88H106"/><rect x="124" y="80" width="22" height="42"/><rect x="76" y="34" width="74" height="14"/><rect x="184" y="106" width="96" height="16" rx="3"/><path d="M194 114q6-5 12 0t12 0 12 0 12 0 12 0 12 0"/><circle cx="298" cy="92" r="14"/><path d="M298 106V122"/></svg>`,
+auto:`<svg viewBox="0 0 320 140" ${PST}><path d="M8 128H312"/><path d="M26 108V82Q26 72 38 70L70 66L84 40Q87 34 94 34H212Q220 34 224 40L246 68L276 72Q290 74 290 86V108Z"/><path d="M92 64L101 44H150V64ZM158 44H209L225 64H158Z"/><path d="M104 27H208M114 27V34M198 27V34"/><circle cx="84" cy="108" r="21" fill="var(--papel)"/><circle cx="84" cy="108" r="8"/><circle cx="232" cy="108" r="21" fill="var(--papel)"/><circle cx="232" cy="108" r="8"/><path d="M280 80h6M150 76v14"/></svg>`,
+mundo:`<svg viewBox="0 0 320 140" ${PST}><circle cx="160" cy="68" r="56"/><ellipse cx="160" cy="68" rx="24" ry="56"/><path d="M160 12V124M104 68H216M114 40Q160 50 206 40M114 96Q160 86 206 96"/><path d="M52 112Q160 160 268 90" stroke-dasharray="4 6"/><circle cx="118" cy="52" r="4" fill="currentColor"/><circle cx="196" cy="44" r="4" fill="currentColor"/><circle cx="182" cy="86" r="4" fill="currentColor"/><circle cx="132" cy="92" r="4" fill="currentColor"/><circle cx="210" cy="72" r="4" fill="currentColor"/><circle cx="150" cy="24" r="4" fill="currentColor"/></svg>`,
+fam:`<svg viewBox="0 0 320 140" ${PST}><path d="M8 122H312"/><circle cx="130" cy="52" r="13"/><path d="M110 122V90Q110 74 130 74Q150 74 150 90V122"/><circle cx="192" cy="58" r="12"/><path d="M174 122V94Q174 80 192 80Q210 80 210 94V122"/><path d="M150 100Q162 106 174 102"/><path d="M161 36C138 20 146 4 161 14C176 4 184 20 161 36Z" fill="currentColor" fill-opacity=".18"/></svg>`};
+function proy(c,il,t,fz,ps,lado){return `<div class="lm2" style="--c:${c}"><div class="il ${lado}">${PIL[il]}</div><h2>${t}</h2><div class="fz">${fz}</div>${ps.map(p=>`<div class="tx">${p}</div>`).join('')}<div class="cf"></div></div>`}
+function proyectos(){const m=x=>`<mark>${x}</mark>`;
+return `<section class="vista proy">
+<div class="ey">Proyectos</div>
+<h1>Por qué<br><em>vivo así</em></h1>
+<svg class="sw" viewBox="0 0 150 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 8Q20 0 40 6T80 6T120 6T148 4"/></svg>
+<p class="ld">Mi día a día es el medio. Esto es a dónde quiero llegar.</p>
+<div class="q">Mucha gente trabaja y entrena. Yo lo hago porque ${m('veo más allá')}.</div>
+<div class="gr3">Lo que quiero construir</div>
+${proy('var(--d)','casa','Mi casa','Un lugar moderno, mío, donde quedarme.',['Quiero una '+m('casa moderna, de 3 ambientes')+'. Mi sueño ideal es que esté en un '+m('barrio privado')+'; y si no, en una '+m('zona linda')+' donde se viva tranquilo.','Con '+m('pileta')+' y '+m('patio')+': un espacio para disfrutar. No es solo una casa, es el lugar desde donde construyo todo lo demás.'],'r')}
+${proy('var(--a)','auto','Mi auto','Libertad para moverme.',['Me gustaría tener una '+m('SUV')+', una buena camioneta, cómoda y firme para el día a día y para salir a la ruta.','Y mi gran sueño: un '+m('superdeportivo')+'. Más que un auto, es poder moverme sin depender de nadie.'],'l')}
+<div class="gr3">Lo que quiero vivir</div>
+${proy('var(--g)','mundo','Viajar','Conocer el mundo.',['Quiero viajar por '+m('todos los continentes')+' y conocerlos de verdad. No me importa tachar países de una lista: me importa conocer el mundo.','<i class="co">América · Europa · Asia · África · Oceanía · Antártida</i>','Un viaje así, al menos una vez en la vida.'],'r')}
+${proy('var(--s)','fam','Mi familia','Con quién compartir todo esto.',['Quiero una '+m('pareja que me acompañe')+', que esté ahí, con quien pueda '+m('construir cosas')+' y '+m('tener hijos')+'.','Todo lo que hago cobra otro sentido cuando tengo con quién compartirlo.'],'l')}
+</section>`}
+
 </script>
 <script>
 const S={get(k,d){try{const v=localStorage.getItem('josue.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('josue.'+k,JSON.stringify(v))}catch(e){}}};
@@ -759,12 +822,15 @@ function modo(n){document.documentElement.classList.toggle('noche',n);document.q
 modo(S.get('modo',false));
 $('#bNoche').onclick=()=>{const n=!document.documentElement.classList.contains('noche');modo(n);S.set('modo',n)};
 $('#bHome').onclick=()=>go('inicio');
+function menu(o){document.documentElement.classList.toggle('menu',o)}
+$('#bMenu').onclick=()=>menu(true);$('#menuX').onclick=()=>menu(false);
+document.querySelectorAll('#menu .it').forEach(b=>b.onclick=()=>{menu(false);go(b.dataset.m)});
 $('#bBack').onclick=()=>{const id=cur();go(PAR[id]||'inicio')};
 addEventListener('scroll',()=>$('#top').classList.toggle('sc',scrollY>8),{passive:true});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
 
 let irHerr=false;
-function cur(){const h=location.hash.slice(1);return P[h]||h==='inicio'?h||'inicio':'inicio'}
+function cur(){const h=location.hash.slice(1);return P[h]||h==='inicio'||h==='proyectos'?h||'inicio':'inicio'}
 function go(id){if(location.hash.slice(1)===id)render();else location.hash=id}
 
 function fila(id,n){const x=P[id];return `<a class="fila" data-go="${id}"><span class="n">${n||''}</span><span class="tt">${esc(x.t)}${x.lead?`<small>${esc(x.lead)}</small>`:''}</span><span class="ar">→</span></a>`}
@@ -781,6 +847,7 @@ function portada(){
   ${['dinero','salud','aspecto'].map(c=>`<li style="--pc:${COL[P[c].p]}">${fila(c,ROM[c])}</li>`).join('')}
   </ul>
   <div class="firma">Escrito y corregido por mí. Versión 2 — diciembre de 2026.</div>
+  <div class="firma pf">¿Para qué todo esto? <a data-go="proyectos">Mis proyectos</a>.</div>
   </section>`}
 
 function pagina(id){
@@ -803,9 +870,11 @@ function render(){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',!!p&&t.dataset.p===p));
   $('#miga').textContent=x?x.t:'';
   $('#bBack').style.visibility=id==='inicio'?'hidden':'visible';
-  app.innerHTML=id==='inicio'?portada():pagina(id);sellos();
+  app.innerHTML=id==='inicio'?portada():id==='proyectos'?proyectos():pagina(id);sellos();
   if(x&&x.tool)TOOLS[x.tool]($('#tool'));
-  document.title=x?x.t+' · Josué':'Josué';
+  document.title=x?x.t+' · Josué':id==='proyectos'?'Proyectos · Josué':'Josué';
+  document.documentElement.classList.toggle('proy',id==='proyectos');if(id==='proyectos')$('#miga').textContent='Proyectos';
+  document.querySelectorAll('#menu .it').forEach(b=>b.classList.toggle('on',(b.dataset.m==='proyectos')===(id==='proyectos')));menu(false);
   if(irHerr){irHerr=false;const t=$('#herr');if(t){t.scrollIntoView();return}}
   scrollTo(0,0);
 }
