@@ -94,6 +94,21 @@ html.lec .tab::after{content:"";position:absolute;inset:-3px 0 -3px -18px}
 .lomos .sb{font-size:14.5px;line-height:1.9;display:flex;flex-wrap:wrap;align-items:baseline}
 .lomos .sb span{white-space:nowrap}.lomos .sb a{color:var(--tinta);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--pc) 40%,transparent);cursor:pointer}
 .lomos .sb i{color:var(--pc);font-style:normal;margin:0 7px}
+/* guía ciencia de datos */
+.big{font-size:19px;line-height:1.55;font-style:italic;color:var(--tinta2);margin:6px 0 20px}
+.dom{background:color-mix(in srgb,var(--pc) 8%,transparent);border-radius:10px;padding:12px 14px;margin:12px 0 26px;font-size:15.5px;line-height:1.55}
+.dom b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pc);font-weight:500;margin-bottom:3px}
+.esc{display:flex;align-items:stretch;gap:6px;margin:16px 0 20px}
+.esc div{flex:1;border:1px solid color-mix(in srgb,var(--pc) 40%,transparent);border-radius:10px;padding:10px 6px;text-align:center;background:color-mix(in srgb,var(--pc) 6%,transparent)}
+.esc div:last-child{background:var(--pc);color:var(--papel)}
+.esc i{display:block;font-size:16px;color:var(--pc);font-style:normal;font-weight:500}.esc div:last-child i{color:var(--papel)}
+.esc span{display:block;font-size:12px;font-style:italic;margin-top:2px;opacity:.85}
+.esc b{align-self:center;color:var(--pc);font-size:18px}
+.parte{margin:44px 0 22px;padding:16px 0 14px;border-top:3px double var(--pc)}
+.parte small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--pc)}
+.parte b{display:block;font-size:30px;font-weight:400;font-style:italic;color:var(--pc);line-height:1.15;margin:4px 0 6px;font-variation-settings:"opsz" 144}
+.parte span{display:block;font-size:15px;font-style:italic;color:var(--tinta2);line-height:1.45}
+.parte+h2,.parte+h2.cs{border-top:0!important;padding-top:0!important;margin-top:18px!important}
 .lomos .co{padding:14px 12px 10px 16px}.lomos .tt{font-size:21px;white-space:nowrap}
 .lomos .fila{display:flex;align-items:flex-end;gap:4px}
 .lomos .fila .ld{margin:0 0 8px;flex:1;min-width:0;font-size:13px}
@@ -322,7 +337,7 @@ P['ganarlo']={p:'d',t:'Cómo ganarlo',k:'I · Dinero',lead:'Los tres caminos par
   <path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" />
   <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" />
-</svg></span></div><div class="cc"><div class="nk">Camino 2</div><div class="tt">Carrera profesional<span>→</span></div><p class="q">Formarte en conocimientos especializados con valor y demanda en el mercado.</p><div class="te"><b>Te da</b>Trabajar para una empresa por un salario, u ofrecer tus servicios por tu cuenta.</div></div></a><a class="cam" data-go="negocios"><div class="eje"><span class="sll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</svg></span></div><div class="cc"><div class="nk">Camino 2</div><div class="tt">Ciencia de datos<span>→</span></div><p class="q">Volverme bueno en una sola carrera: dominar sus bases y aplicarlas.</p><div class="te"><b>Te da</b>Un empleo en una empresa o servicios por tu cuenta, con una especialidad clara.</div></div></a><a class="cam" data-go="negocios"><div class="eje"><span class="sll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
   <path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" />
   <path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" />
@@ -342,24 +357,72 @@ P['entrada']={p:'d',t:'Trabajos de entrada directa',k:'I · Dinero · Camino 1',
 <section class="lb"><h3><i class="ro">IV</i>Contactos y recomendaciones</h3><p>También se pueden encontrar oportunidades a través de personas conocidas, como familiares, amigos, excompañeros, docentes o vecinos. Conviene contarles qué tipo de trabajo estás buscando y compartirles el currículum, por si saben de alguna vacante o pueden recomendarte. La recomendación no garantiza conseguir el puesto, pero puede ayudarte a enterarte de búsquedas que todavía no se publicaron.</p></section>
 `};
 
-P['carrera']={p:'d',t:'Carrera profesional',k:'I · Dinero · Camino 2',kids:['estudiar'],h:`
-<p>Construir ingresos a partir de conocimientos y habilidades especializadas. A diferencia de los trabajos de entrada directa, requiere una etapa de formación.</p>
-<section class="lb"><h3><i class="ro">I</i>Formas de formación<small>6 opciones</small></h3>
-<div class="pu"><span>Licenciaturas</span><span>Ingenierías</span><span>Tecnicaturas</span><span>Diplomaturas</span><span>Cursos y certificaciones</span><span>Formación autodidacta</span></div>
-<p class="nota" style="margin-top:12px">La formación sola no garantiza ingresos: da herramientas para acceder a oportunidades.</p>
-<a class="ir" data-go="estudiar"><span>¿Qué estudiar?<small>Las áreas que estoy evaluando.</small></span><span class="ar">→</span></a></section>
-<section class="lb"><h3><i class="ro">II</i>Empleo profesional</h3>
-<p>Aplicar mis conocimientos en una empresa a cambio de un salario.</p>
-<div class="sub">Cómo crecer</div><div class="pu"><span>Especialización</span><span>Ascenso profesional</span><span>Cambio de empresa</span><span>Trabajo internacional</span></div>
-<div class="sub">Cómo acceder</div>
-<div class="r"><b>Portales de empleo</b><span>Los de <a data-go="entrada">Trabajos de entrada directa</a>, filtrando por profesión y nivel.</span></div>
-<div class="r"><b>Empresas del sector</b><span>Sus páginas de empleo.</span></div>
-<div class="r"><b>Contactos profesionales</b><span>Docentes, compañeros y colegas del área.</span></div>
-<div class="r"><b>Ferias de empleo</b><span>Encuentros de la profesión.</span></div></section>
-<section class="lb"><h3><i class="ro">III</i>Emprendimiento profesional</h3>
-<p>Ofrecer mis habilidades directamente a personas o empresas, de forma independiente.</p>
-<div class="pu"><span>Servicios profesionales</span><span>Consultorías</span><span>Implementaciones</span><span>Mentorías</span><span>Formaciones</span></div>
-<p class="nota" style="margin-top:12px">Conecta con el <a data-go="negocios">Camino 3 — Negocios</a>.</p></section>
+P['carrera']={p:'d',t:'Ciencia de datos',k:'I · Dinero · Camino 2',h:`
+<p>Mi carrera elegida es la <b>ciencia de datos</b>. Esta es una guía corta de las habilidades que tengo que desarrollar para volverme bueno en ella, separadas en técnicas y blandas.</p>
+
+<div class="parte"><small>Parte I</small><b>Habilidades técnicas</b><span>Lo que me permite hacer el trabajo: construir, analizar y evaluar con datos reales.</span></div>
+<h2>Matemática</h2>
+<p class="big">Es lo que me permite entender por qué funciona un modelo, y no solo cómo usarlo. Sin esta base, solo se aprietan botones.</p>
+
+<h3>Estadística y probabilidad</h3>
+<p>La más usada en el día a día. Permite saber si un resultado es real o casualidad, medir la incertidumbre y no engañarse con los datos.</p>
+<div class="dom"><b>Qué dominar</b>Distribuciones, inferencia, tests de hipótesis, regresión y sesgos.</div>
+
+<h3>Álgebra lineal</h3>
+<p>Es el lenguaje con el que los modelos representan y transforman los datos: todo se convierte en vectores y matrices.</p>
+<div class="dom"><b>Qué dominar</b>Vectores, matrices, valores propios y reducción de dimensiones.</div>
+
+<h3>Cálculo</h3>
+<p>Explica cómo aprenden los modelos: ajustan sus valores paso a paso, siguiendo la dirección en la que se equivocan menos.</p>
+<div class="dom"><b>Qué dominar</b>Derivadas, gradientes y optimización.</div>
+
+<h2>Programación y herramientas</h2>
+<p class="big">La programación me da el poder de llevar ese conocimiento matemático a una escala mucho más alta.</p>
+
+<div class="esc"><div><i>Matemática</i><span>el conocimiento</span></div><b>→</b><div><i>Programación</i><span>el motor</span></div><b>→</b><div><i>Escala</i><span>millones de datos</span></div></div>
+
+<p>Lo que haría a mano con diez datos, el código lo resuelve con millones, en segundos y de forma repetible y automática. Por eso la matemática sola no alcanza: la programación la convierte en algo que se puede usar.</p>
+<p>Las herramientas son el lugar donde voy aplicando lo que aprendo. No compiten entre sí: cada una resuelve una parte del trabajo, y en conjunto permiten trabajar con muchas más cosas.</p>
+
+<h3>Excel</h3>
+<p>Es la herramienta más extendida para analizar datos. Casi todas las empresas la usan, y es la forma más rápida de ver una tabla y hacerle preguntas.</p>
+<p>Sirve para ordenar y limpiar datos, calcular con fórmulas, resumir con tablas dinámicas y armar gráficos. Su límite es que se vuelve lenta y difícil de controlar cuando los datos crecen.</p>
+<div class="dom"><b>Refleja</b>La estadística descriptiva: promedios, dispersión y comparaciones.</div>
+
+<h3>SQL</h3>
+<p>Es el lenguaje para trabajar con bases de datos, que es donde las empresas guardan su información. Antes de analizar nada hay que saber traer, filtrar y combinar los datos correctos.</p>
+<p>Un análisis es tan bueno como los datos con los que se hace. Saber pedirlos uno mismo evita depender de archivos sueltos o de otras personas.</p>
+<div class="dom"><b>Refleja</b>La lógica y la estadística descriptiva: agrupar, contar y comparar.</div>
+
+<h3>Python</h3>
+<p>Es la herramienta más usada para crear modelos. Con ella aplico estadística, álgebra lineal y cálculo sobre grandes volúmenes de datos, y automatizo tareas que se repiten.</p>
+<p>Es la que más escala: lo que Excel no aguanta, Python lo procesa. Y es donde los modelos se construyen, se prueban y se mejoran.</p>
+<div class="dom"><b>Refleja</b>El álgebra lineal, la estadística y el cálculo.</div>
+
+<div class="clave"><b>En conjunto.</b> SQL trae los datos, Excel o Python los exploran, y Python construye el modelo. Cada herramienta cubre lo que la otra no alcanza.</div>
+
+<p class="nota">Hoy la IA escribe gran parte del código. Por eso lo que importa es <b>entender, verificar y corregir</b> lo que genera.</p>
+<h2>Especialización en un área</h2>
+<p class="big">Los datos cobran sentido cuando se conoce el área de la que vienen.</p>
+<p>Saber de un área permite hacer mejores preguntas, detectar datos que no tienen sentido y proponer decisiones que se puedan aplicar. Con la misma técnica, rinde más quien entiende qué es lo importante en ese campo.</p>
+<p>No hace falta tenerla definida desde el principio: se puede ir construyendo mientras se aprenden las bases, y cambiar más adelante. Algunos ejemplos de áreas son las finanzas, la salud, la industria, la logística o la educación.</p>
+<div class="dom"><b>Cómo elegirla</b>Un área que me interese, donde pueda conseguir datos reales para practicar y que tenga demanda.</div>
+<p class="nota">Mi área: a definir.</p>
+
+<div class="parte"><small>Parte II</small><b>Habilidades blandas</b><span>Lo que hace que mi trabajo se entienda y se use.</span></div>
+
+<h2>Storytelling con datos</h2>
+<p class="big">Los modelos no toman decisiones: las toman las personas. Un buen resultado que nadie comprende no cambia nada.</p>
+<p>Consiste en convertir un análisis en una historia clara, que alguien sin conocimientos técnicos pueda entender, para que la empresa decida con eso. Es lo que separa a quien sabe analizar de quien logra que sus análisis se usen.</p>
+<div class="esc"><div><i>Problema</i><span>la pregunta</span></div><b>→</b><div><i>Hallazgo</i><span>lo que encontré</span></div><b>→</b><div><i>Decisión</i><span>qué conviene hacer</span></div></div>
+<p>Cada historia parte de un problema concreto, muestra el hallazgo con gráficos simples y termina en una recomendación. Sin jerga y sin mostrar todo lo que se hizo, solo lo que importa para decidir.</p>
+<div class="dom"><b>Para qué sirve</b>Para que los datos lleguen a quien toma las decisiones, y para que mi trabajo tenga impacto real.</div>
+
+<h2>Inglés</h2>
+<p class="big">Es el idioma en el que está casi todo lo que voy a necesitar para aprender y para trabajar.</p>
+<p>La documentación de las herramientas, los cursos, las comunidades y los mensajes de error están en inglés. También gran parte de las ofertas de trabajo remoto e internacional, que son las que más abren el campo laboral.</p>
+<div class="dom"><b>Nivel mínimo</b>Leer documentación y entender cursos y videos técnicos.</div>
+<div class="dom"><b>Nivel ideal</b>Hablar y escribir con soltura, para entrevistas, reuniones y trabajo con equipos de otros países.</div>
 `};
 
 P['negocios']={p:'d',t:'Negocios',k:'I · Dinero · Camino 3',h:`
@@ -465,25 +528,7 @@ P['retiro']={p:'d',t:'Plan de retiro',k:'I · Dinero',lead:'Construir el patrimo
 <p class="nota">Estos montos son referencias orientativas, no objetivos obligatorios. Lo importante es aprovechar nuestra juventud para adelantar parte del esfuerzo de acumulación, teniendo presente que los rendimientos no están garantizados.</p>
 `};
 
-P['estudiar']={p:'d',t:'¿Qué estudiar?',k:'I · Dinero · Carrera profesional',h:`
-<p>Esta guía tiene como objetivo explorar diferentes <b>profesiones, carreras y oficios que puedo aprender y desarrollar a largo plazo</b>, mientras continúo construyendo mis propias fuentes de ingresos mediante el e-commerce u otros proyectos.</p>
-<p>No se trata solamente de elegir qué estudiar, sino de conocer qué hace cada profesional, cómo puede formarse, dónde puede trabajar y qué posibilidades tiene de crecer o desarrollar una actividad independiente. La intención es tomar una decisión informada, considerando mis intereses, el tiempo de formación, las oportunidades laborales y el potencial económico de cada camino.</p>
-<div class="caja"><b>Una consideración al elegir: la inteligencia artificial.</b> La inteligencia artificial está transformando muchas profesiones, pero su impacto no es igual en todas las tareas ni permite anticipar con certeza el futuro de cada carrera. Al evaluar una alternativa, conviene investigar cómo se utilizan estas herramientas en ese sector, qué actividades pueden automatizarse y qué conocimientos humanos siguen siendo importantes. El objetivo no es descartar profesiones por su relación con la IA, sino considerarla como un factor más.</div>
-<h2>Áreas de formación profesional</h2>
-<p>Las opciones están organizadas por sus principales campos de conocimiento y tipos de trabajo. Algunas profesiones pueden combinar varias áreas o recorrerse a través de diferentes títulos, tecnicaturas, cursos y experiencias prácticas.</p>
-<h3>Tecnología y habilidades digitales</h3>
-<p>Profesiones relacionadas con la programación, los sistemas informáticos, el análisis de datos, la ciberseguridad y el desarrollo de soluciones digitales. Permiten trabajar en organizaciones o crear proyectos y servicios propios.</p>
-<h3>Habilidades técnicas y oficios</h3>
-<p>Profesiones relacionadas con la instalación, el diseño, el funcionamiento y el mantenimiento de máquinas, sistemas e infraestructura. Combinan conocimientos técnicos con aplicación práctica, tanto en empresas como en servicios independientes.</p>
-<h3>Ciencias económicas, jurídicas y empresariales</h3>
-<p>Disciplinas que estudian las leyes, el funcionamiento de las empresas, la administración de recursos y las decisiones económicas. Permiten perfiles en organizaciones, instituciones, consultorías y servicios independientes.</p>
-<h3>Salud y ciencias de la vida</h3>
-<p>Profesiones dedicadas al bienestar, la prevención, el diagnóstico, el tratamiento y el estudio de los seres vivos. Muchas requieren formación específica, prácticas profesionales y habilitaciones.</p>
-<h3>Educación, ciencias sociales y comunicación</h3>
-<p>Disciplinas relacionadas con el aprendizaje, el comportamiento humano, la vida en sociedad y la producción de mensajes y contenidos.</p>
-<p><b>El propósito final es encontrar una formación que combine mis intereses, posibilidades de inserción laboral, estabilidad económica, crecimiento y oportunidades de independencia</b>, sin dejar de desarrollar mis propios negocios.</p>
-`};
-
+// (la página "¿Qué estudiar?" se retiró; el Camino 2 es ahora "Ciencia de datos")
 
 // ===== II · SALUD =====
 P['salud']={p:'s',t:'Salud',k:'Capítulo II',lead:'Ejercicio, alimentación y sueño.',kids:['ejercicio','alimentacion','sueno']};
@@ -787,6 +832,19 @@ Object.assign(ICO,{"coins": "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"no
 const PARTE={ganarlo:"coins",administrar:"chart-pie",retiro:"beach",ejercicio:"barbell",alimentacion:"salad",sueno:"moon",vestimenta:"shirt",perfumes:"perfume",piel:"droplet"};
 
 const ESCENA={"ganarlo": "<path class=\"g\" d=\"M6 102H164\"/><rect class=\"f\" x=\"56\" y=\"14\" width=\"6\" height=\"88\" rx=\"2\"/><path class=\"f\" d=\"M62 20H112L124 29L112 38H62Z\"/><path class=\"a\" d=\"M70 29H100\"/><path class=\"f\" d=\"M56 44H20L9 52L20 60H56Z\"/><path class=\"a\" d=\"M26 52H50\"/><path class=\"f\" d=\"M62 66H98L108 73L98 80H62Z\"/><path class=\"a\" d=\"M70 73H88\"/><path class=\"p\" d=\"M128 100 v-7 a16 5.0 0 0 1 32 0 v7 a16 5.0 0 0 1 -32 0z\"/><path class=\"f\" d=\"M128 100 v-7 a16 5.0 0 0 1 32 0 v7 a16 5.0 0 0 1 -32 0z\"/><path d=\"M128 93 a16 5.0 0 0 0 32 0\"/><path class=\"p\" d=\"M128 91 v-7 a16 5.0 0 0 1 32 0 v7 a16 5.0 0 0 1 -32 0z\"/><path class=\"f\" d=\"M128 91 v-7 a16 5.0 0 0 1 32 0 v7 a16 5.0 0 0 1 -32 0z\"/><path d=\"M128 84 a16 5.0 0 0 0 32 0\"/><path class=\"p\" d=\"M128 82 v-7 a16 5.0 0 0 1 32 0 v7 a16 5.0 0 0 1 -32 0z\"/><path class=\"f\" d=\"M128 82 v-7 a16 5.0 0 0 1 32 0 v7 a16 5.0 0 0 1 -32 0z\"/><path d=\"M128 75 a16 5.0 0 0 0 32 0\"/><ellipse class=\"f\" cx=\"144\" cy=\"75\" rx=\"16\" ry=\"5\"/><path class=\"a\" d=\"M144 71v8M141 73h5\"/><path class=\"a\" d=\"M128 47V57M123 52H133\"/><path class=\"a\" d=\"M152 46V54M148 50H156\"/><path class=\"a\" d=\"M30 20V28M26 24H34\"/>", "administrar": "<path class=\"g\" d=\"M6 102H164\"/><path class=\"f\" d=\"M54 62 L54.0 28.0 A34 34 0 1 1 24.6 79.0Z\"/><path class=\"f\" d=\"M60 56 L30.6 73.0 A34 34 0 0 1 60.0 22.0Z\"/><rect class=\"p\" x=\"108\" y=\"70\" width=\"14\" height=\"32\" rx=\"2\"/><rect class=\"f\" x=\"108\" y=\"70\" width=\"14\" height=\"32\" rx=\"2\"/><rect class=\"p\" x=\"126\" y=\"54\" width=\"14\" height=\"48\" rx=\"2\"/><rect class=\"f\" x=\"126\" y=\"54\" width=\"14\" height=\"48\" rx=\"2\"/><rect class=\"p\" x=\"144\" y=\"34\" width=\"14\" height=\"68\" rx=\"2\"/><rect class=\"f\" x=\"144\" y=\"34\" width=\"14\" height=\"68\" rx=\"2\"/><path class=\"a\" d=\"M110 60L130 44L150 22M143 22H150V29\"/><path class=\"a\" d=\"M100 19V29M95 24H105\"/><path class=\"a\" d=\"M14 20V28M10 24H18\"/>", "retiro": "<path class=\"g\" d=\"M6 102H164\"/><circle class=\"f\" cx=\"34\" cy=\"30\" r=\"12\"/><path class=\"a\" d=\"M34 10V6M34 54V50M14 30H10M58 30H54M20 16l-3-3M48 44l3 3M48 16l3-3M20 44l-3 3\"/><path d=\"M126 38V100\"/><path class=\"f\" d=\"M92 44 A34 30 0 0 1 160 44Z\"/><path d=\"M110 44 Q112 30 126 22M142 44 Q140 30 126 22\"/><path class=\"f\" d=\"M58 82 L74 54 L85 60 L70 86Z\"/><path class=\"f\" d=\"M58 84 H112 V92 H58Z\"/><path d=\"M64 92V102M106 92V102\"/><path class=\"a\" d=\"M80 70 L96 84\"/><path class=\"a\" d=\"M8 96 q8 -6 16 0 t16 0\"/><path class=\"a\" d=\"M80 30V38M76 34H84\"/>", "ejercicio": "<path class=\"g\" d=\"M6 102H164\"/><path class=\"a\" d=\"M6 20H44L52 6L62 34L70 14L76 20H164\"/><rect class=\"f\" x=\"16\" y=\"38\" width=\"10\" height=\"36\" rx=\"3\"/><rect class=\"f\" x=\"28\" y=\"44\" width=\"8\" height=\"24\" rx=\"2\"/><path d=\"M36 56H134\"/><rect class=\"f\" x=\"134\" y=\"44\" width=\"8\" height=\"24\" rx=\"2\"/><rect class=\"f\" x=\"144\" y=\"38\" width=\"10\" height=\"36\" rx=\"3\"/><circle class=\"f\" cx=\"85\" cy=\"90\" r=\"12\"/><path d=\"M77 82 a8 10 0 0 1 16 0\"/><path class=\"a\" d=\"M80 90h10\"/><path class=\"a\" d=\"M40 88V96M36 92H44\"/><path class=\"a\" d=\"M130 83V93M125 88H135\"/>", "alimentacion": "<path class=\"g\" d=\"M6 102H164\"/><path class=\"f\" d=\"M30 62 H126 A48 36 0 0 1 30 62Z\"/><path class=\"a\" d=\"M40 72Q78 96 116 72\"/><circle class=\"f\" cx=\"56\" cy=\"50\" r=\"12\"/><circle class=\"f\" cx=\"92\" cy=\"46\" r=\"14\"/><path class=\"f\" d=\"M70 54 q4 -26 22 -30 q2 22 -22 30z\"/><path class=\"f\" d=\"M104 52 q10 -20 28 -18 q-2 20 -28 18z\"/><path class=\"a\" d=\"M92 40 q0 4 4 4M56 44 l0 4\"/><path d=\"M146 38V102M141 38V54a5 5 0 0 0 10 0V38\"/><path class=\"f\" d=\"M20 23 Q20 28 25 28 Q20 28 20 33 Q20 28 15 28 Q20 28 20 23z\"/><path class=\"a\" d=\"M148 18V26M144 22H152\"/>", "sueno": "<path class=\"g\" d=\"M6 102H164\"/><path class=\"f\" d=\"M86 16 A38 38 0 1 0 122 66 A30 30 0 0 1 86 16Z\"/><path class=\"f\" d=\"M124 18 Q124 26 132 26 Q124 26 124 34 Q124 26 116 26 Q124 26 124 18z\"/><path class=\"f\" d=\"M146 43 Q146 48 151 48 Q146 48 146 53 Q146 48 141 48 Q146 48 146 43z\"/><path class=\"f\" d=\"M104 66 Q104 70 108 70 Q104 70 104 74 Q104 70 100 70 Q104 70 104 66z\"/><path class=\"f\" d=\"M18 70 q4 -14 20 -12 q4 -12 20 -6 q14 -4 16 12 q10 0 10 10 H14 q-4 -2 4 -4z\" style=\"fill-opacity:.07\"/><path class=\"a\" d=\"M128 80h12l-12 10h12M146 66h8l-8 7h8\"/><path d=\"M6 102 Q40 90 70 100 T130 98 T164 102\" />", "vestimenta": "<path class=\"g\" d=\"M6 102H164\"/><path d=\"M85 22 a5 5 0 1 1 5 5 v3\"/><path d=\"M85 30 L40 50 M85 30 L130 50\"/><path class=\"p\" d=\"M62 44 L36 56 L44 74 L58 68 V100 H112 V68 L126 74 L134 56 L108 44 Q85 58 62 44Z\"/><path class=\"f\" d=\"M62 44 L36 56 L44 74 L58 68 V100 H112 V68 L126 74 L134 56 L108 44 Q85 58 62 44Z\"/><path class=\"a\" d=\"M70 54 Q85 66 100 54\"/><path class=\"a\" d=\"M85 66V100\" style=\"stroke-dasharray:3 5\"/><circle class=\"a\" cx=\"85\" cy=\"76\" r=\"1\"/><circle class=\"a\" cx=\"85\" cy=\"88\" r=\"1\"/><path class=\"f\" d=\"M134 98 V82 H146 Q148 90 158 92 Q166 94 166 98 Z\"/><path class=\"a\" d=\"M134 94H166\"/><path class=\"a\" d=\"M22 26V34M18 30H26\"/><path class=\"a\" d=\"M150 26V34M146 30H154\"/>", "perfumes": "<path class=\"g\" d=\"M6 102H164\"/><rect class=\"f\" x=\"52\" y=\"48\" width=\"56\" height=\"52\" rx=\"12\"/><rect class=\"a\" x=\"64\" y=\"64\" width=\"32\" height=\"22\" rx=\"4\"/><path class=\"a\" d=\"M70 72H90M72 78H88\"/><rect class=\"f\" x=\"70\" y=\"36\" width=\"20\" height=\"12\" rx=\"2\"/><rect class=\"f\" x=\"64\" y=\"18\" width=\"32\" height=\"18\" rx=\"4\"/><path class=\"a\" d=\"M110 30 q10 -4 14 -14M112 42 q16 -2 24 -14M112 54 q20 2 32 -8\" style=\"stroke-dasharray:1 7;stroke-width:2.6\"/><path class=\"f\" d=\"M24 88 q-8 -10 0 -18 q8 8 0 18z M24 88 q-10 -4 -10 -14 q10 0 10 14z M24 88 q10 -4 10 -14 q-10 0 -10 14z\"/><path d=\"M24 88V102\"/><path class=\"f\" d=\"M140 63 Q140 70 147 70 Q140 70 140 77 Q140 70 133 70 Q140 70 140 63z\"/><path class=\"f\" d=\"M150 86 Q150 90 154 90 Q150 90 150 94 Q150 90 146 90 Q150 90 150 86z\"/>", "piel": "<path class=\"g\" d=\"M6 102H164\"/><path class=\"f\" d=\"M84 12 C84 12 54 44 54 66 A30 30 0 0 0 114 66 C114 44 84 12 84 12Z\"/><path class=\"a\" d=\"M68 70 A16 16 0 0 0 80 86\"/><rect class=\"f\" x=\"18\" y=\"62\" width=\"28\" height=\"38\" rx=\"6\"/><rect class=\"f\" x=\"26\" y=\"54\" width=\"12\" height=\"8\" rx=\"2\"/><path class=\"f\" d=\"M27 54 V40 a5 6 0 0 1 10 0 V54\"/><path class=\"a\" d=\"M24 78H40M24 86H40\"/><path class=\"f\" d=\"M132 100 C130 76 140 54 160 46 C162 70 154 92 132 100Z\"/><path class=\"a\" d=\"M132 100 Q142 74 154 56\"/><path class=\"a\" d=\"M120 23V33M115 28H125\"/><path class=\"a\" d=\"M40 20V28M36 24H44\"/>"};
+
+ICO["math-function"]="<path d=\"M3 19a2 2 0 0 0 2 2c2 0 2 -4 3 -9s1 -9 3 -9a2 2 0 0 1 2 2\" />\n  <path d=\"M5 12h6\" />\n  <path d=\"M15 12l6 6\" />\n  <path d=\"M15 18l6 -6\" />";
+ICO["chart-histogram"]="<path d=\"M3 3v18h18\" />\n  <path d=\"M20 18v3\" />\n  <path d=\"M16 16v5\" />\n  <path d=\"M12 13v8\" />\n  <path d=\"M8 16v5\" />\n  <path d=\"M3 11c6 0 5 -5 9 -5s3 5 9 5\" />";
+ICO["matrix"]="<path d=\"M8 16h.013\" />\n  <path d=\"M12.01 16h.005\" />\n  <path d=\"M16.015 16h.005\" />\n  <path d=\"M16.015 12h.005\" />\n  <path d=\"M8.01 12h.005\" />\n  <path d=\"M12.01 12h.005\" />\n  <path d=\"M16.02 8h.005\" />\n  <path d=\"M8.015 8h.005\" />\n  <path d=\"M12.015 8h.005\" />\n  <path d=\"M7 4h-1a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h1\" />\n  <path d=\"M17 4h1a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-1\" />";
+ICO["math-integral-x"]="<path d=\"M3 19a2 2 0 0 0 2 2c2 0 2 -4 3 -9s1 -9 3 -9a2 2 0 0 1 2 2\" />\n  <path d=\"M14 12l6 6\" />\n  <path d=\"M14 18l6 -6\" />";
+ICO["code"]="<path d=\"M7 8l-4 4l4 4\" />\n  <path d=\"M17 8l4 4l-4 4\" />\n  <path d=\"M14 4l-4 16\" />";
+ICO["table"]="<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" />\n  <path d=\"M3 10h18\" />\n  <path d=\"M10 3v18\" />";
+ICO["database"]="<path d=\"M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0\" />\n  <path d=\"M4 6v6a8 3 0 0 0 16 0v-6\" />\n  <path d=\"M4 12v6a8 3 0 0 0 16 0v-6\" />";
+ICO["brand-python"]="<path d=\"M12 9h-7a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h3\" />\n  <path d=\"M12 15h7a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-3\" />\n  <path d=\"M8 9v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v5a2 2 0 0 1 -2 2h-4a2 2 0 0 0 -2 2v5a2 2 0 0 0 2 2h4a2 2 0 0 0 2 -2v-4\" />\n  <path d=\"M11 6l0 .01\" />\n  <path d=\"M13 18l0 .01\" />";
+ICO["presentation"]="<path d=\"M3 4l18 0\" />\n  <path d=\"M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10\" />\n  <path d=\"M12 16l0 4\" />\n  <path d=\"M9 20l6 0\" />\n  <path d=\"M8 12l3 -3l2 2l3 -3\" />";
+ICO["language"]="<path d=\"M9 6.371c0 4.418 -2.239 6.629 -5 6.629\" />\n  <path d=\"M4 6.371h7\" />\n  <path d=\"M5 9c0 2.144 2.252 3.908 6 4\" />\n  <path d=\"M12 20l4 -9l4 9\" />\n  <path d=\"M19.1 18h-6.2\" />\n  <path d=\"M6.694 3l.793 .582\" />";
+ICO["compass"]="<path d=\"M8 16l2 -6l6 -2l-2 6l-6 2\" />\n  <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />\n  <path d=\"M12 3l0 2\" />\n  <path d=\"M12 19l0 2\" />\n  <path d=\"M3 12l2 0\" />\n  <path d=\"M19 12l2 0\" />";
+Object.assign(SELLO,{"Matemática": "math-function", "Estadística y probabilidad": "chart-histogram", "Álgebra lineal": "matrix", "Cálculo": "math-integral-x", "Programación y herramientas": "code", "Excel": "table", "SQL": "database", "Python": "brand-python", "Storytelling con datos": "presentation", "Inglés": "language", "Especialización en un área": "compass"});
 
 // ===== PROYECTOS =====
 const PST='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
