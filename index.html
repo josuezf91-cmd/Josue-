@@ -100,6 +100,14 @@ html.lec .tab::after{content:"";position:absolute;inset:-3px 0 -3px -18px}
 .cuerpo .puertas3 .pls{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 .cuerpo .puertas3 .pls span{display:flex;align-items:center;justify-content:center;border:1.2px solid var(--pc);border-radius:18px;padding:7px 8px;font-size:14px;line-height:1.2;color:var(--tinta);background:color-mix(in srgb,var(--pc) 10%,var(--papel2))}
 .cuerpo .puertas3+h3.pt{margin-top:24px}
+.cuerpo .acceso{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 10px;border:1px solid var(--linea);border-radius:16px;background:var(--papel2);overflow:hidden}
+.cuerpo .acceso .ce{padding:14px 14px 15px;display:flex;flex-direction:column;gap:3px}
+.cuerpo .acceso .ce:nth-child(odd){border-right:1px solid var(--linea)}
+.cuerpo .acceso .ce:nth-child(-n+2){border-bottom:1px solid var(--linea)}
+.cuerpo .acceso .ci{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--pc) 13%,var(--papel));color:var(--pc);margin-bottom:6px}
+.cuerpo .acceso .ci svg{width:19px;height:19px}
+.cuerpo .acceso b{font-weight:400;font-size:16px;line-height:1.2;color:var(--tinta)}
+.cuerpo .acceso .ce>span:last-child{font-style:italic;font-size:13px;line-height:1.4;color:var(--tinta2)}
 .cuerpo .lb h3 small{margin-left:auto;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta2);white-space:nowrap;font-style:normal}
 .cuerpo .r{padding:10px 0;border-bottom:1px solid var(--linea)}
 .cuerpo .r b{display:block;font-weight:500;font-size:16px;line-height:1.3;background:none;padding:0}
@@ -427,11 +435,21 @@ P['entrada']={p:'d',t:'Trabajos de entrada directa',k:'I · Dinero · Camino 1',
   <path d="M9 17l6 0" /></svg></span><div><b>Administración y oficina</b><span>Tareas administrativas, carga de datos y atención.</span></div></div></div>
 
 <h2>¿Cómo conseguir estos trabajos?</h2>
-<p>Los trabajos de entrada directa se pueden buscar por distintas vías: mediante plataformas y páginas de empresas, asistiendo a ferias de empleo, entregando el currículum personalmente en comercios y establecimientos, o recurriendo a contactos que puedan compartir oportunidades o recomendarte. Combinar estas opciones permite ampliar la búsqueda y conocer vacantes que quizá no se publiquen en internet.</p>
-<section class="lb"><h3><i class="ro">I</i>Plataformas y páginas de empleo</h3><p>En estas plataformas, las empresas publican vacantes y permiten postularse directamente. Se puede filtrar la búsqueda por ubicación, tipo de trabajo y requisitos.</p><div class="r"><b>CompuTrabajo</b><span>Ofertas en ventas, atención al cliente, logística, comercio y otros sectores.</span></div><div class="r"><b>Bumeran</b><span>Oportunidades laborales en empresas de distintos sectores.</span></div><div class="r"><b>ZonaJobs</b><span>Búsquedas en áreas comerciales, administrativas y operativas.</span></div><div class="r"><b>Indeed</b><span>Reúne ofertas publicadas por diferentes empresas.</span></div><div class="r"><b>LinkedIn Empleos</b><span>Permite encontrar vacantes y conectar con empresas y reclutadores.</span></div><div class="r"><b>Portal Empleo</b><span>Plataforma pública de Argentina con oportunidades de empleo y capacitación.</span></div><p class="nota" style="margin-top:14px">También conviene revisar las páginas oficiales de las empresas y las agencias de empleo, porque algunas búsquedas se publican allí.</p></section>
-<section class="lb"><h3><i class="ro">II</i>Ferias y exposiciones de empleo</h3><p>Organismos públicos, municipios y empresas realizan ferias o exposiciones para conectar a personas que buscan trabajo con empleadores. Estos encuentros permiten conocer vacantes, conversar con representantes y entregar el currículum.</p></section>
-<section class="lb"><h3><i class="ro">III</i>Entrega presencial del currículum</h3><p>Otra opción es recorrer comercios y establecimientos para consultar si reciben currículums y dejar uno en persona. Es recomendable elegir un horario tranquilo, llevar el currículum actualizado y presentarse brevemente con la persona encargada.</p></section>
-<section class="lb"><h3><i class="ro">IV</i>Contactos y recomendaciones</h3><p>También se pueden encontrar oportunidades a través de personas conocidas, como familiares, amigos, excompañeros, docentes o vecinos. Conviene contarles qué tipo de trabajo estás buscando y compartirles el currículum, por si saben de alguna vacante o pueden recomendarte. La recomendación no garantiza conseguir el puesto, pero puede ayudarte a enterarte de búsquedas que todavía no se publicaron.</p></section>
+<p>Se pueden buscar por distintas vías. Combinarlas permite ampliar la búsqueda y conocer vacantes que quizá no se publiquen en internet.</p>
+<div class="acceso"><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 19l18 0" />
+  <path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8" /></svg></span><b>Plataformas y páginas</b><span>Como CompuTrabajo, Bumeran, ZonaJobs o LinkedIn, y las páginas de empleo de las empresas.</span></div><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M18 8a3 3 0 0 1 0 6" />
+  <path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5" />
+  <path d="M12 8l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8" /></svg></span><b>Ferias de empleo</b><span>Eventos de organismos, municipios y empresas para conocer vacantes y dejar el currículum.</span></div><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" />
+  <path d="M11 12.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0" />
+  <path d="M13 11l1.5 6l1.5 -6" /></svg></span><b>En persona</b><span>Entregar el currículum en comercios y establecimientos, en un horario tranquilo.</span></div><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+  <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg></span><b>Contactos</b><span>Familiares, amigos, colegas y docentes que puedan recomendarte o avisarte de una vacante.</span></div></div>
 `};
 
 P['carrera']={p:'d',t:'Carrera profesional',k:'I · Dinero · Camino 2',kids:['cdatos'],h:`
@@ -456,7 +474,20 @@ P['carrera']={p:'d',t:'Carrera profesional',k:'I · Dinero · Camino 2',kids:['c
   <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" /></svg></g><rect class="nd" x="0" y="29.0" width="112" height="46" rx="12"/><text x="56.0" y="49.0" text-anchor="middle">Ascender a</text><text x="56.0" y="64.0" text-anchor="middle">un mejor puesto</text><rect class="nd" x="228" y="29.0" width="112" height="46" rx="12"/><text x="284.0" y="49.0" text-anchor="middle">Cambiar a empresa</text><text x="284.0" y="64.0" text-anchor="middle">que pague más</text></svg></div>
 <p class="nota">Acá crecer siempre es una de esas dos cosas: ascender a un mejor puesto o buscar una empresa que pague más.</p>
 <div class="sub">Cómo acceder</div>
-<div class="acg"><div class="ac"><b>Portales de empleo</b><span>Los de <a data-go="entrada">Trabajos de entrada directa</a>, filtrando por profesión y nivel.</span></div><div class="ac"><b>Empresas del sector</b><span>Sus páginas de empleo.</span></div><div class="ac"><b>Contactos profesionales</b><span>Docentes, compañeros y colegas del área.</span></div><div class="ac"><b>Ferias de empleo</b><span>Encuentros de la profesión.</span></div></div>
+<div class="acceso"><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 19l18 0" />
+  <path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8" /></svg></span><b>Plataformas y páginas</b><span>Como CompuTrabajo, Bumeran, ZonaJobs o LinkedIn, y las páginas de empleo de las empresas.</span></div><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M18 8a3 3 0 0 1 0 6" />
+  <path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5" />
+  <path d="M12 8l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8" /></svg></span><b>Ferias de empleo</b><span>Eventos de organismos, municipios y empresas para conocer vacantes y dejar el currículum.</span></div><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" />
+  <path d="M11 12.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0" />
+  <path d="M13 11l1.5 6l1.5 -6" /></svg></span><b>En persona</b><span>Entregar el currículum en comercios y establecimientos, en un horario tranquilo.</span></div><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+  <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg></span><b>Contactos</b><span>Familiares, amigos, colegas y docentes que puedan recomendarte o avisarte de una vacante.</span></div></div>
 <h3 class="pt">Emprendimiento profesional</h3>
 <p>Ofrecer mis habilidades directamente a personas o empresas, de forma independiente. Al principio puede ser más difícil, porque no hay algo estable, pero abre la puerta a un techo mucho más alto: armar tu propio negocio en base a tus conocimientos.</p>
 <div class="hubw"><svg class="hub" viewBox="0 0 340 174" role="img" aria-hidden="true"><defs><marker id="mC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1.5 1.5L8 5L1.5 8.5" class="mk"/></marker></defs><path class="fl" d="M145.8 59.0 C131.9 59.0 131.9 27.0 118.0 27.0" marker-end="url(#mC)"/><path class="fl" d="M133.0 87.0 C125.5 87.0 125.5 87.0 118.0 87.0" marker-end="url(#mC)"/><path class="fl" d="M145.8 115.0 C131.9 115.0 131.9 147.0 118.0 147.0" marker-end="url(#mC)"/><path class="fl" d="M202.0 68.5 C212.0 68.5 212.0 57.0 222.0 57.0" marker-end="url(#mC)"/><path class="fl" d="M202.0 105.5 C212.0 105.5 212.0 117.0 222.0 117.0" marker-end="url(#mC)"/><circle class="cc" cx="170.0" cy="87.0" r="34"/><g class="ic" transform="translate(155.0,72.0) scale(1.25)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform-origin:0 0"><svg x="0" y="0" width="24" height="24" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
