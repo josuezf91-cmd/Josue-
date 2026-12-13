@@ -108,6 +108,70 @@ html.lec .tab::after{content:"";position:absolute;inset:-3px 0 -3px -18px}
 .cuerpo .acceso .ci svg{width:19px;height:19px}
 .cuerpo .acceso b{font-weight:400;font-size:16px;line-height:1.2;color:var(--tinta)}
 .cuerpo .acceso .ce>span:last-child{font-style:italic;font-size:13px;line-height:1.4;color:var(--tinta2)}
+.cuerpo .et1{font-size:24px;line-height:1.2;font-style:italic;color:var(--pc);margin:30px 0 6px}
+.cuerpo .puertas4{display:flex;flex-direction:column;align-items:center;text-align:center;margin:10px 0 0}
+.cuerpo .puertas4:before{content:"";width:1.5px;height:34px;background:var(--pc);opacity:.5;margin-bottom:10px}
+.cuerpo .puertas4 .pt1{font-size:24px;line-height:1.2;font-style:italic;color:var(--pc);text-wrap:balance;max-width:300px}
+.cuerpo .puertas4 svg.fork{width:100%;height:auto;display:block;overflow:visible;margin:4px 0 4px}
+.cuerpo .tabsP{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.cuerpo .tabP{font:inherit;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 13px;border:1.5px solid var(--pc);border-radius:18px;background:var(--papel2);color:var(--tinta);font-size:16px;line-height:1.2;cursor:pointer;transition:background .15s,color .15s}
+.cuerpo .tabP .pico2{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--pc) 13%,var(--papel));color:var(--pc);transition:background .15s,color .15s}
+.cuerpo .tabP .pico2 svg{width:26px;height:26px}
+.cuerpo .tabP.on{background:var(--pc);color:var(--papel)}
+.cuerpo .tabP.on .pico2{background:color-mix(in srgb,var(--papel) 20%,transparent);color:var(--papel)}
+.cuerpo .panP{display:none;margin-top:14px;padding:16px 14px 6px;border-radius:18px;background:color-mix(in srgb,var(--pc) 6%,var(--papel2));border:1px solid var(--linea);position:relative}
+.cuerpo .panP.on{display:block}
+.cuerpo .panP>p:first-child{margin-top:0}
+.cuerpo .et1s{display:flex;align-items:center;gap:12px}
+.cuerpo .et1s .cap{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--pc);background:color-mix(in srgb,var(--pc) 12%,var(--papel));color:var(--pc);display:flex;align-items:center;justify-content:center}
+.cuerpo .et1s .cap svg{width:24px;height:24px}
+.cuerpo .est{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin:22px 0 0;padding:0 2px;border-bottom:5px solid var(--tinta);position:relative}
+.cuerpo .est+.est{margin-top:30px}
+.cuerpo .est:after{content:"";position:absolute;left:-4px;right:-4px;bottom:-11px;height:6px;border-radius:0 0 6px 6px;background:color-mix(in srgb,var(--tinta) 14%,transparent)}
+.cuerpo .lo{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:10px 0 12px;border-radius:5px 5px 0 0;color:#f7f0e2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 10px 0 -8px rgba(255,255,255,.35),inset 0 -10px 0 -8px rgba(255,255,255,.3)}
+.cuerpo .lo svg{width:20px;height:20px;flex:none;opacity:.92}
+.cuerpo .lo b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:14px;line-height:1.15;writing-mode:vertical-rl;letter-spacing:.02em;color:#fffaf0;max-height:100%;text-shadow:0 1px 1px rgba(0,0,0,.28)}
+.cuerpo .lo.l1{height:214px;background:var(--pc)}
+.cuerpo .lo.l2{height:188px;background:var(--s)}
+.cuerpo .lo.l3{height:228px;background:#35476b}
+.cuerpo .lo.l4{height:200px;background:color-mix(in srgb,var(--pc) 62%,#35476b)}
+.cuerpo .lo.l5{height:176px;background:color-mix(in srgb,var(--s) 70%,#6b4a2a)}
+.cuerpo .lo.l6{height:208px;background:color-mix(in srgb,#35476b 55%,var(--s))}
+.cuerpo .car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -20px 0;padding:4px 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cuerpo .car::-webkit-scrollbar{display:none}
+.cuerpo .cd{flex:0 0 74%;scroll-snap-align:start;scroll-margin-left:20px;position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 18px 18px;min-height:210px;border-radius:20px;color:#fffaf0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 6px 16px -8px rgba(30,25,15,.35)}
+.cuerpo .cd .cic{width:58px;height:58px;border-radius:50%;background:rgba(255,250,240,.16);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.cuerpo .cd .cic svg{width:32px;height:32px}
+.cuerpo .cd b{font-weight:400;font-size:22px;line-height:1.15}
+.cuerpo .cd>span:not(.cic){font-style:italic;font-size:15px;line-height:1.35;opacity:.92}
+.cuerpo .cd .cn{position:absolute;right:16px;top:18px;font-style:normal;font-size:12px;letter-spacing:.1em;opacity:.75}
+.cuerpo .cd.c1{background:var(--pc)}
+.cuerpo .cd.c2{background:var(--s)}
+.cuerpo .cd.c3{background:#35476b}
+.cuerpo .cd.c4{background:color-mix(in srgb,var(--pc) 62%,#35476b)}
+.cuerpo .cd.c5{background:color-mix(in srgb,var(--s) 70%,#6b4a2a)}
+.cuerpo .cd.c6{background:color-mix(in srgb,#35476b 55%,var(--s))}
+.cuerpo .carh{font-style:italic;font-size:13.5px;color:var(--tinta2);text-align:right;margin:2px 0 0}
+.cuerpo .chk{display:flex;flex-direction:column;gap:10px;margin:14px 0 0}
+.cuerpo .ck{font:inherit;text-align:left;display:flex;align-items:center;gap:14px;width:100%;padding:14px 14px;border:1.5px solid var(--linea);border-radius:16px;background:var(--papel2);color:var(--tinta);}
+.cuerpo .ck .bx{flex:none;width:40px;height:40px;border-radius:50%;background:var(--pc);color:var(--papel);display:flex;align-items:center;justify-content:center}
+.cuerpo .ck .bx svg{width:20px;height:20px}
+.cuerpo .ck .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cuerpo .ck .tx b{font-weight:400;font-size:18px;line-height:1.2}
+.cuerpo .ck .tx span{font-style:italic;font-size:14px;line-height:1.3;color:var(--tinta2)}
+.cuerpo .ck .ci2{flex:none;width:30px;height:30px;color:var(--pc);opacity:.55}
+.cuerpo .ck .ci2 svg{width:30px;height:30px}
+.cuerpo .fichas{display:flex;flex-direction:column;gap:16px;margin:22px 0 0}
+.cuerpo .fh{display:flex;align-items:stretch;border:1.5px solid var(--tc);border-radius:18px;overflow:hidden;background:var(--papel2)}
+.cuerpo .fh.inv{flex-direction:row-reverse}
+.cuerpo .fh .fb{flex:none;width:64px;background:var(--tc);color:#fffaf0;display:flex;align-items:flex-start;justify-content:center;padding-top:18px}
+.cuerpo .fh .fi svg{width:32px;height:32px;display:block}
+.cuerpo .fh .fc{flex:1;min-width:0;padding:16px 16px 14px}
+.cuerpo .fh .ft{font-size:23px;line-height:1.15;color:var(--tinta)}
+.cuerpo .fh p{margin:8px 0 0}
+.cuerpo .fh .fk{margin-top:14px;padding-top:12px;border-top:1px solid var(--linea);display:flex;flex-direction:column;gap:4px;font-style:italic;font-size:15.5px;line-height:1.35;color:var(--tinta2)}
+.cuerpo .fh .fl2{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tc)}
+.cuerpo .fh .fl2 svg{width:17px;height:17px}
 .cuerpo .lb h3 small{margin-left:auto;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta2);white-space:nowrap;font-style:normal}
 .cuerpo .r{padding:10px 0;border-bottom:1px solid var(--linea)}
 .cuerpo .r b{display:block;font-weight:500;font-size:16px;line-height:1.3;background:none;padding:0}
@@ -416,54 +480,71 @@ P['ganarlo']={p:'d',t:'Cómo ganarlo',k:'I · Dinero',lead:'Los tres caminos par
 P['entrada']={p:'d',t:'Trabajos de entrada directa',k:'I · Dinero · Camino 1',h:`
 <p>Los <b>trabajos de entrada directa</b> representan una de las formas más accesibles de comenzar a generar ingresos e incorporarnos al mercado laboral. Se caracterizan por ofrecer oportunidades que no requieren necesariamente un título universitario o una formación profesional extensa, sino que suelen valorar principalmente las habilidades prácticas, la experiencia, la disponibilidad y la capacidad de aprender.</p>
 <p>Este camino nos permite <b>comenzar a generar nuestros propios ingresos, adquirir experiencia laboral y desarrollar habilidades útiles para nuestro crecimiento personal y profesional</b>. Además, puede convertirse en un punto de partida para construir ahorros, financiar una formación especializada o reunir capital para futuros emprendimientos.</p>
-<h2>Principales formas de generar ingresos</h2><p>Sectores donde se puede empezar a trabajar sin una formación extensa. Se elige según habilidades, experiencia, disponibilidad e intereses.</p><div class="sect"><div class="it"><span class="sll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+<h2>Principales formas de generar ingresos</h2><p>Sectores donde se puede empezar a trabajar sin una formación extensa. Se elige según habilidades, experiencia, disponibilidad e intereses.</p><div class="car"><div class="cd c1"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304" />
-  <path d="M9 11v-5a3 3 0 0 1 6 0v5" /></svg></span><div><b>Ventas y atención al cliente</b><span>Locales, call center, cajas y promoción.</span></div></div><div class="it"><span class="sll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3" /></svg></span><div><b>Gastronomía y hotelería</b><span>Salón, cocina, barista y recepción.</span></div></div><div class="it"><span class="sll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M9 11v-5a3 3 0 0 1 6 0v5" /></svg></span><b>Ventas y atención al cliente</b><span>Locales, call center, cajas y promoción.</span><i class="cn">1 / 6</i></div><div class="cd c2"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3" /></svg></span><b>Gastronomía y hotelería</b><span>Salón, cocina, barista y recepción.</span><i class="cn">2 / 6</i></div><div class="cd c3"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M5 17h-2v-4m-1 -8h11v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" />
-  <path d="M3 9l4 0" /></svg></span><div><b>Transporte y reparto</b><span>Apps de transporte, delivery y mensajería.</span></div></div><div class="it"><span class="sll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 9l4 0" /></svg></span><b>Transporte y reparto</b><span>Apps de transporte, delivery y mensajería.</span><i class="cn">3 / 6</i></div><div class="cd c4"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M3 21v-13l9 -4l9 4v13" />
   <path d="M13 13h4v8h-10v-6h6" />
-  <path d="M13 21v-9a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v3" /></svg></span><div><b>Logística, depósitos e industria</b><span>Depósito, reposición y producción.</span></div></div><div class="it"><span class="sll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5" /></svg></span><div><b>Servicios generales y mantenimiento</b><span>Limpieza, mantenimiento y construcción.</span></div></div><div class="it"><span class="sll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M13 21v-9a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v3" /></svg></span><b>Logística, depósitos e industria</b><span>Depósito, reposición y producción.</span><i class="cn">4 / 6</i></div><div class="cd c5"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5" /></svg></span><b>Servicios generales y mantenimiento</b><span>Limpieza, mantenimiento y construcción.</span><i class="cn">5 / 6</i></div><div class="cd c6"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" />
   <path d="M9 9l1 0" />
   <path d="M9 13l6 0" />
-  <path d="M9 17l6 0" /></svg></span><div><b>Administración y oficina</b><span>Tareas administrativas, carga de datos y atención.</span></div></div></div>
+  <path d="M9 17l6 0" /></svg></span><b>Administración y oficina</b><span>Tareas administrativas, carga de datos y atención.</span><i class="cn">6 / 6</i></div></div><div class="carh">Deslizá para ver todos <span>→</span></div>
 
 <h2>¿Cómo conseguir estos trabajos?</h2>
 <p>Se pueden buscar por distintas vías. Combinarlas permite ampliar la búsqueda y conocer vacantes que quizá no se publiquen en internet.</p>
-<div class="acceso"><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+<div class="chk"><div class="ck"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M3 19l18 0" />
-  <path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8" /></svg></span><b>Plataformas y páginas</b><span>Como CompuTrabajo, Bumeran, ZonaJobs o LinkedIn, y las páginas de empleo de las empresas.</span></div><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8" /></svg></span><span class="tx"><b>Plataformas y páginas</b><span>Como CompuTrabajo, Bumeran, ZonaJobs o LinkedIn, y las páginas de empleo de las empresas.</span></span></div><div class="ck"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M18 8a3 3 0 0 1 0 6" />
   <path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5" />
-  <path d="M12 8l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8" /></svg></span><b>Ferias de empleo</b><span>Eventos de organismos, municipios y empresas para conocer vacantes y dejar el currículum.</span></div><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M12 8l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8" /></svg></span><span class="tx"><b>Ferias de empleo</b><span>Eventos de organismos, municipios y empresas para conocer vacantes y dejar el currículum.</span></span></div><div class="ck"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" />
   <path d="M11 12.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0" />
-  <path d="M13 11l1.5 6l1.5 -6" /></svg></span><b>En persona</b><span>Entregar el currículum en comercios y establecimientos, en un horario tranquilo.</span></div><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M13 11l1.5 6l1.5 -6" /></svg></span><span class="tx"><b>En persona</b><span>Entregar el currículum en comercios y establecimientos, en un horario tranquilo.</span></span></div><div class="ck"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
   <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
   <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-  <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg></span><b>Contactos</b><span>Familiares, amigos, colegas y docentes que puedan recomendarte o avisarte de una vacante.</span></div></div>
+  <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg></span><span class="tx"><b>Contactos</b><span>Familiares, amigos, colegas y docentes que puedan recomendarte o avisarte de una vacante.</span></span></div></div>
 `};
 
 P['carrera']={p:'d',t:'Carrera profesional',k:'I · Dinero · Camino 2',kids:['cdatos'],h:`
 <p>Construir ingresos a partir de conocimientos y habilidades especializadas. A diferencia de los trabajos de entrada directa, requiere una etapa de formación. Dedicar más tiempo al estudio nos abre más oportunidades y nos permite elegir más. Eso sí: la formación sola no garantiza ingresos, da herramientas para acceder a ellas.</p>
-<div class="sub">Algunas formas de formación son</div>
-<div class="hubw"><svg class="hub" viewBox="0 0 340 246" aria-hidden="true"><defs><marker id="tA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1.5 1.5L8 5L1.5 8.5" class="mk"/></marker></defs><path class="fl" d="M170.0 66 L170.0 219.0"/><path class="fl" d="M170.0 111.0 L139 111.0" marker-end="url(#tA)"/><path class="fl" d="M170.0 111.0 L201 111.0" marker-end="url(#tA)"/><path class="fl" d="M170.0 165.0 L139 165.0" marker-end="url(#tA)"/><path class="fl" d="M170.0 165.0 L201 165.0" marker-end="url(#tA)"/><path class="fl" d="M170.0 219.0 L139 219.0" marker-end="url(#tA)"/><path class="fl" d="M170.0 219.0 L201 219.0" marker-end="url(#tA)"/><circle class="cc" cx="170.0" cy="34" r="30"/><g class="ic" transform="translate(156.0,20) scale(1.17)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg x="0" y="0" width="24" height="24" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" />
-  <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></svg></g><rect class="nd" x="0" y="90.0" width="134" height="42" rx="12"/><text x="67.0" y="115.5" text-anchor="middle">Licenciaturas</text><rect class="nd" x="206" y="90.0" width="134" height="42" rx="12"/><text x="273.0" y="115.5" text-anchor="middle">Diplomaturas</text><rect class="nd" x="0" y="144.0" width="134" height="42" rx="12"/><text x="67.0" y="169.5" text-anchor="middle">Ingenierías</text><rect class="nd" x="206" y="144.0" width="134" height="42" rx="12"/><text x="273.0" y="162.0" text-anchor="middle">Cursos y</text><text x="273.0" y="177.0" text-anchor="middle">certificaciones</text><rect class="nd" x="0" y="198.0" width="134" height="42" rx="12"/><text x="67.0" y="223.5" text-anchor="middle">Tecnicaturas</text><rect class="nd" x="206" y="198.0" width="134" height="42" rx="12"/><text x="273.0" y="216.0" text-anchor="middle">Formación</text><text x="273.0" y="231.0" text-anchor="middle">autodidacta</text></svg></div>
+<div class="et1 et1s"><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" />
+  <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></svg></span>Algunas formas de formación son</div>
+<div class="est"><span class="lo l1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+  <path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" />
+  <path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" />
+  <path d="M6 9l12 0" />
+  <path d="M6 12l3 0" />
+  <path d="M6 15l2 0" /></svg><b>Licenciaturas</b></span><span class="lo l2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M5 8v-3a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5" />
+  <path d="M3 14a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+  <path d="M4.5 17l-1.5 5l3 -1.5l3 1.5l-1.5 -5" /></svg><b>Diplomaturas</b></span><span class="lo l3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16l2 -6l6 -2l-2 6l-6 2" />
+  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M12 3l0 2" />
+  <path d="M12 19l0 2" />
+  <path d="M3 12l2 0" />
+  <path d="M19 12l2 0" /></svg><b>Ingenierías</b></span><span class="lo l4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" />
+  <path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889" />
+  <path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889" /></svg><b>Cursos y certificaciones</b></span><span class="lo l5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4" />
+  <path d="M14.5 5.5l4 4" />
+  <path d="M12 8l-5 -5l-4 4l5 5" />
+  <path d="M7 8l-1.5 1.5" />
+  <path d="M16 12l5 5l-4 4l-5 -5" />
+  <path d="M16 17l-1.5 1.5" /></svg><b>Tecnicaturas</b></span><span class="lo l6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />
+  <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />
+  <path d="M9.7 17l4.6 0" /></svg><b>Formación autodidacta</b></span></div>
 <a class="ir" data-go="cdatos"><span><em class="pre">Si me tuviera que dedicar a algo, lo haría a</em>Ciencia de datos<small>Lo que quiero estudiar y las bases que tengo que dominar.</small></span><span class="ar">→</span></a>
-<div class="puertas3"><span class="pt1">La formación te abre las puertas a</span><svg class="fork" viewBox="0 0 340 40" aria-hidden="true"><defs><marker id="fk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1.5 1.5L8 5L1.5 8.5" class="mk"/></marker></defs><path class="fl" d="M170 0 L170 10 C170 24 85 20 85 37" marker-end="url(#fk)"/><path class="fl" d="M170 10 C170 24 255 20 255 37" marker-end="url(#fk)"/></svg><div class="pls"><span>Empleo profesional</span><span>Emprendimiento profesional</span></div></div>
-<h3 class="pt">Empleo profesional</h3>
-<p>Aplicar mis conocimientos en una empresa a cambio de un salario. Con formación se accede a empleos profesionales: más opciones para elegir y, probablemente, un mejor salario.</p>
-<div class="sub">Cómo crecer</div>
-<div class="hubw"><svg class="hub" viewBox="0 0 340 104" role="img" aria-hidden="true"><defs><marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1.5 1.5L8 5L1.5 8.5" class="mk"/></marker></defs><path class="fl" d="M133.0 52.0 C125.5 52.0 125.5 52.0 118.0 52.0" marker-end="url(#mB)"/><path class="fl" d="M207.0 52.0 C214.5 52.0 214.5 52.0 222.0 52.0" marker-end="url(#mB)"/><circle class="cc" cx="170.0" cy="52.0" r="34"/><g class="ic" transform="translate(155.0,37.0) scale(1.25)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform-origin:0 0"><svg x="0" y="0" width="24" height="24" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+<div class="puertas4"><span class="pt1">La formación te abre las puertas a</span><svg class="fork" viewBox="0 0 340 40" aria-hidden="true"><defs><marker id="fk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1.5 1.5L8 5L1.5 8.5" class="mk"/></marker></defs><path class="fl" d="M170 0 L170 10 C170 24 85 20 85 37" marker-end="url(#fk)"/><path class="fl" d="M170 10 C170 24 255 20 255 37" marker-end="url(#fk)"/></svg><div class="tabsP"><button type="button" class="tabP on" data-t="pe" onclick="var r=this.closest('.cuerpo');r.querySelectorAll('.tabP').forEach(function(x){x.classList.toggle('on',x===this)},this);r.querySelectorAll('.panP').forEach(function(x){x.classList.toggle('on',x.id===this.dataset.t)},this)"><span class="pico2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M3 21l18 0" />
   <path d="M9 8l1 0" />
   <path d="M9 12l1 0" />
@@ -471,7 +552,17 @@ P['carrera']={p:'d',t:'Carrera profesional',k:'I · Dinero · Camino 2',kids:['c
   <path d="M14 8l1 0" />
   <path d="M14 12l1 0" />
   <path d="M14 16l1 0" />
-  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" /></svg></g><rect class="nd" x="0" y="29.0" width="112" height="46" rx="12"/><text x="56.0" y="49.0" text-anchor="middle">Ascender a</text><text x="56.0" y="64.0" text-anchor="middle">un mejor puesto</text><rect class="nd" x="228" y="29.0" width="112" height="46" rx="12"/><text x="284.0" y="49.0" text-anchor="middle">Cambiar a empresa</text><text x="284.0" y="64.0" text-anchor="middle">que pague más</text></svg></div>
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" /></svg></span><span>Empleo profesional</span></button><button type="button" class="tabP" data-t="pm" onclick="var r=this.closest('.cuerpo');r.querySelectorAll('.tabP').forEach(function(x){x.classList.toggle('on',x===this)},this);r.querySelectorAll('.panP').forEach(function(x){x.classList.toggle('on',x.id===this.dataset.t)},this)"><span class="pico2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+  <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" />
+  <path d="M12.5 15.5l2 2" />
+  <path d="M15 13l2 2" /></svg></span><span>Emprendimiento profesional</span></button></div></div>
+<div class="panP on" id="pe">
+<p>Aplicar mis conocimientos en una empresa a cambio de un salario. Con formación se accede a empleos profesionales: más opciones para elegir y, probablemente, un mejor salario.</p>
+<div class="sub">Cómo crecer</div>
+<div class="hubw"><svg class="hub" viewBox="0 0 340 104" role="img" aria-hidden="true"><defs><marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1.5 1.5L8 5L1.5 8.5" class="mk"/></marker></defs><path class="fl" d="M133.0 52.0 C125.5 52.0 125.5 52.0 118.0 52.0" marker-end="url(#mB)"/><path class="fl" d="M207.0 52.0 C214.5 52.0 214.5 52.0 222.0 52.0" marker-end="url(#mB)"/><circle class="cc" cx="170.0" cy="52.0" r="34"/><g class="ic" transform="translate(155.0,37.0) scale(1.25)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform-origin:0 0"><svg x="0" y="0" width="24" height="24" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 17l6 -6l4 4l8 -8" />
+  <path d="M14 7l7 0l0 7" /></svg></g><rect class="nd" x="0" y="29.0" width="112" height="46" rx="12"/><text x="56.0" y="49.0" text-anchor="middle">Ascender a</text><text x="56.0" y="64.0" text-anchor="middle">un mejor puesto</text><rect class="nd" x="228" y="29.0" width="112" height="46" rx="12"/><text x="284.0" y="49.0" text-anchor="middle">Cambiar a empresa</text><text x="284.0" y="64.0" text-anchor="middle">que pague más</text></svg></div>
 <p class="nota">Acá crecer siempre es una de esas dos cosas: ascender a un mejor puesto o buscar una empresa que pague más.</p>
 <div class="sub">Cómo acceder</div>
 <div class="acceso"><div class="ce"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -488,13 +579,15 @@ P['carrera']={p:'d',t:'Carrera profesional',k:'I · Dinero · Camino 2',kids:['c
   <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
   <path d="M16 3.13a4 4 0 0 1 0 7.75" />
   <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg></span><b>Contactos</b><span>Familiares, amigos, colegas y docentes que puedan recomendarte o avisarte de una vacante.</span></div></div>
-<h3 class="pt">Emprendimiento profesional</h3>
+</div>
+<div class="panP" id="pm">
 <p>Ofrecer mis habilidades directamente a personas o empresas, de forma independiente. Al principio puede ser más difícil, porque no hay algo estable, pero abre la puerta a un techo mucho más alto: armar tu propio negocio en base a tus conocimientos.</p>
 <div class="hubw"><svg class="hub" viewBox="0 0 340 174" role="img" aria-hidden="true"><defs><marker id="mC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1.5 1.5L8 5L1.5 8.5" class="mk"/></marker></defs><path class="fl" d="M145.8 59.0 C131.9 59.0 131.9 27.0 118.0 27.0" marker-end="url(#mC)"/><path class="fl" d="M133.0 87.0 C125.5 87.0 125.5 87.0 118.0 87.0" marker-end="url(#mC)"/><path class="fl" d="M145.8 115.0 C131.9 115.0 131.9 147.0 118.0 147.0" marker-end="url(#mC)"/><path class="fl" d="M202.0 68.5 C212.0 68.5 212.0 57.0 222.0 57.0" marker-end="url(#mC)"/><path class="fl" d="M202.0 105.5 C212.0 105.5 212.0 117.0 222.0 117.0" marker-end="url(#mC)"/><circle class="cc" cx="170.0" cy="87.0" r="34"/><g class="ic" transform="translate(155.0,72.0) scale(1.25)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform-origin:0 0"><svg x="0" y="0" width="24" height="24" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" />
   <path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" />
   <path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg></g><rect class="nd" x="0" y="4.0" width="112" height="46" rx="12"/><text x="56.0" y="24.0" text-anchor="middle">Servicios</text><text x="56.0" y="39.0" text-anchor="middle">profesionales</text><rect class="nd" x="0" y="64.0" width="112" height="46" rx="12"/><text x="56.0" y="91.5" text-anchor="middle">Consultorías</text><rect class="nd" x="0" y="124.0" width="112" height="46" rx="12"/><text x="56.0" y="151.5" text-anchor="middle">Implementaciones</text><rect class="nd" x="228" y="34.0" width="112" height="46" rx="12"/><text x="284.0" y="61.5" text-anchor="middle">Mentorías</text><rect class="nd" x="228" y="94.0" width="112" height="46" rx="12"/><text x="284.0" y="121.5" text-anchor="middle">Formaciones</text></svg></div>
 <p class="nota" style="margin-top:12px">Conecta con el <a data-go="negocios">Camino 3 — Negocios</a>.</p>
+</div>
 `};
 
 P['negocios']={p:'d',t:'Negocios',k:'I · Dinero · Camino 3',h:`
@@ -503,14 +596,14 @@ P['negocios']={p:'d',t:'Negocios',k:'I · Dinero · Camino 3',h:`
   <path d="M9 12h6" />
   <path d="M12 9v6" /></svg></span><b>A favor</b><p>Fuentes de ingreso propias, decisiones propias y potencial de crecimiento.</p></div><div class="mn"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
   <path d="M9 12l6 0" /></svg></span><b>Exige</b><p>Más responsabilidad, gestión del riesgo y habilidades comerciales, financieras y de administración.</p></div></div>
-<div class="tl"><div class="st"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5" /></svg></span><div class="sb"><div class="tt"><i>I</i>Negocios de servicios</div><p>Vender una habilidad o experiencia que resuelve un problema concreto: servicio, implementación, consultoría, mentoría o formación.</p><div class="kv"><span class="kk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
-  <path d="M15 9h.01" /></svg>Clave</span>Una marca personal que genere confianza y atraiga clientes.</div></div></div><div class="st"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+<div class="fichas"><div class="fh" style="--tc:var(--pc)"><div class="fb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5" /></svg></span></div><div class="fc"><div class="ft">Negocios de servicios</div><p>Vender una habilidad o experiencia que resuelve un problema concreto: servicio, implementación, consultoría, mentoría o formación.</p><div class="fk"><span class="fl2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
+  <path d="M15 9h.01" /></svg>Clave</span><span>Una marca personal que genere confianza y atraiga clientes.</span></div></div></div><div class="fh inv" style="--tc:var(--s)"><div class="fb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M17 17h-11v-14h-2" />
-  <path d="M6 5l14 1l-1 7h-13" /></svg></span><div class="sb"><div class="tt"><i>II</i>E-commerce</div><p>Vender productos por internet, en un marketplace o en una tienda propia.</p><div class="kv"><span class="kk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
-  <path d="M15 9h.01" /></svg>Clave</span>Producto con demanda, proveedores, buena presentación y tráfico.</div></div></div><div class="st"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M6 5l14 1l-1 7h-13" /></svg></span></div><div class="fc"><div class="ft">E-commerce</div><p>Vender productos por internet, en un marketplace o en una tienda propia.</p><div class="fk"><span class="fl2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
+  <path d="M15 9h.01" /></svg>Clave</span><span>Producto con demanda, proveedores, buena presentación y tráfico.</span></div></div></div><div class="fh" style="--tc:#35476b"><div class="fb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M4 7a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -3" />
   <path d="M6 4l0 2" />
   <path d="M6 11l0 9" />
@@ -519,18 +612,18 @@ P['negocios']={p:'d',t:'Negocios',k:'I · Dinero · Camino 3',h:`
   <path d="M12 19l0 1" />
   <path d="M16 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -4" />
   <path d="M18 4l0 1" />
-  <path d="M18 11l0 9" /></svg></span><div class="sb"><div class="tt"><i>III</i>Trading</div><p>Operar activos financieros aprovechando movimientos de precio.</p><div class="kv"><span class="kk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
-  <path d="M15 9h.01" /></svg>Clave</span>Método, estrategia probada, registros y control del riesgo. Puede haber pérdidas.</div></div></div><div class="st"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M18 11l0 9" /></svg></span></div><div class="fc"><div class="ft">Trading</div><p>Operar activos financieros aprovechando movimientos de precio.</p><div class="fk"><span class="fl2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
+  <path d="M15 9h.01" /></svg>Clave</span><span>Método, estrategia probada, registros y control del riesgo. Puede haber pérdidas.</span></div></div></div><div class="fh inv" style="--tc:color-mix(in srgb,var(--pc) 62%,#35476b)"><div class="fb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M3 21l18 0" />
   <path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" />
   <path d="M5 21l0 -10.15" />
   <path d="M19 21l0 -10.15" />
-  <path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></svg></span><div class="sb"><div class="tt"><i>IV</i>Negocios físicos</div><p>Vender o atender desde un local: heladería, restaurante, ferretería, gimnasio…</p><div class="kv"><span class="kk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
-  <path d="M15 9h.01" /></svg>Clave</span>Evaluar zona, costos, competencia y experiencia del cliente.</div></div></div><div class="st"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></svg></span></div><div class="fc"><div class="ft">Negocios físicos</div><p>Vender o atender desde un local: heladería, restaurante, ferretería, gimnasio…</p><div class="fk"><span class="fl2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
+  <path d="M15 9h.01" /></svg>Clave</span><span>Evaluar zona, costos, competencia y experiencia del cliente.</span></div></div></div><div class="fh" style="--tc:color-mix(in srgb,#35476b 55%,var(--s))"><div class="fb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" />
   <path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" />
-  <path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg></span><div class="sb"><div class="tt"><i>V</i>Startups y SaaS</div><p>Un producto, muchas veces software por suscripción, que se vende de forma repetible y escalable.</p><div class="kv"><span class="kk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
-  <path d="M15 9h.01" /></svg>Clave</span>Entender al usuario, validar la necesidad y mejorar desde una primera versión.</div></div></div></div>
+  <path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg></span></div><div class="fc"><div class="ft">Startups y SaaS</div><p>Un producto, muchas veces software por suscripción, que se vende de forma repetible y escalable.</p><div class="fk"><span class="fl2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
+  <path d="M15 9h.01" /></svg>Clave</span><span>Entender al usuario, validar la necesidad y mejorar desde una primera versión.</span></div></div></div></div>
 `};
 
 P['administrar']={p:'d',t:'Cómo administrarlo',k:'I · Dinero',lead:'Mi distribución, basada en Págate primero.',kids:['vida','inversiones','fondo','disfrute'],tool:'reparto',toolT:'Reparto del mes',h:`
