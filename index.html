@@ -1059,43 +1059,35 @@ retiro(el){
   calc();ver(pg);
 },
 vehiculos(el){
-  let st=S.get('vehiculos',{c:'$',f:[{n:'',m:'',t:'tiempo'}],prox:''});
-  const TIPOS=[['tiempo','Tiempo por dinero','var(--s)'],['escalable','Escalable','var(--d)'],['pasivo','Pasivo','var(--c-fondo)']];
-  const col=t=>(TIPOS.find(x=>x[0]===t)||TIPOS[0])[2];
+  let st=S.get('vehiculos',{c:'$',f:[{n:'',m:''}]});
+  if(!st.f||!st.f.length)st.f=[{n:'',m:''}];
+  const COLS=['var(--pc)','var(--s)','var(--d)','var(--c-fondo)','var(--c-inv)','var(--c-disf)'];
+  const col=i=>COLS[i%COLS.length];
   const save=()=>S.set('vehiculos',st);
   function filas(){return st.f.map((r,i)=>`<div class="vfila" data-i="${i}">
     <div class="vtop"><input class="vn" placeholder="Fuente ${i+1} (ej.: mi trabajo)" value="${esc(r.n)}" autocomplete="off">${st.f.length>1?`<button class="vx" aria-label="Quitar">×</button>`:''}</div>
     <input class="vm" inputmode="decimal" placeholder="Por mes" value="${esc(r.m)}" autocomplete="off">
-    <div class="chips vt">${TIPOS.map(t=>`<button class="chip${r.t===t[0]?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
   </div>`).join('')}
   el.innerHTML=`<div id="vo"></div><h3>Mis fuentes de ingreso</h3>
   <div class="campo"><label>Moneda</label><div class="chips" id="vc"></div></div>
   <div id="vf"></div>
   <button class="chip" id="va" style="margin:4px 0 18px">+ Agregar fuente</button>
-  <div class="campo"><label for="vp">Próximo vehículo que quiero construir</label><input id="vp" placeholder="Ej.: tienda online propia" value="${esc(st.prox)}" autocomplete="off"></div>
-  <p class="nota">Cargá todo en la misma moneda. Tiempo por dinero: si no trabajás, no cobrás. Escalable: puede crecer sin sumar horas. Pasivo: entra casi solo.</p>`;
+  <p class="nota">Cargá todo en la misma moneda.</p>`;
   const q=s=>el.querySelector(s);
   function out(){
-    const rs=st.f.map(r=>({...r,v:num(r.m)})).filter(r=>!isNaN(r.v)&&r.v>0);
+    const rs=st.f.map((r,i)=>({...r,i,v:num(r.m)})).filter(r=>!isNaN(r.v)&&r.v>0);
     const tot=rs.reduce((s,r)=>s+r.v,0);const o=q('#vo');
     if(!tot){o.innerHTML='<p class="lead">Cargá tus fuentes de ingreso abajo para ver de dónde viene tu dinero.</p>';return}
-    const pt=rs.filter(r=>r.t==='tiempo').reduce((s,r)=>s+r.v,0)/tot*100;
-    const mx=rs.reduce((a,b)=>b.v>a.v?b:a);const pm=mx.v/tot*100;
     o.innerHTML=`<div class="k" style="color:var(--pc)">Ingreso total por mes</div><div class="grande">${st.c} ${fmt(tot)}</div>
-    <div class="rbar" style="margin:12px 0 6px">${rs.map(r=>`<i style="width:${r.v/tot*100}%;background:${col(r.t)}"></i>`).join('')}</div>
-    ${rs.map(r=>`<div class="res"><span><span class="dot" style="display:inline-block;background:${col(r.t)};margin-right:8px"></span>${esc(r.n||'Sin nombre')}</span><output>${fmt(r.v/tot*100)}%</output></div>`).join('')}
-    <div class="res"><span>Depende de mi tiempo</span><output>${fmt(pt)}%</output></div>
-    ${rs.length>0&&pm>=70?`<div class="aviso">El ${fmt(pm)}% viene de <b>${esc(mx.n||'una sola fuente')}</b>. Si esa se corta, me quedo casi sin ingresos.</div>`:''}
-    ${st.prox.trim()?`<div class="sellito">Próximo vehículo: ${esc(st.prox)}</div>`:''}
+    <div class="rbar" style="margin:12px 0 6px">${rs.map(r=>`<i style="width:${r.v/tot*100}%;background:${col(r.i)}"></i>`).join('')}</div>
+    ${rs.map(r=>`<div class="res"><span><span class="dot" style="display:inline-block;background:${col(r.i)};margin-right:8px"></span>${esc(r.n||'Sin nombre')}</span><output>${fmt(r.v/tot*100)}%</output></div>`).join('')}
     <button class="tool-link" id="vr" style="width:100%;background:none;color:inherit;font:inherit;font-style:italic;cursor:pointer">Repartir ${st.c} ${fmt(tot)} en Cómo administrarlo →</button>`;
     q('#vr').onclick=()=>{S.set('reparto',{m:fmt(tot),c:st.c});irHerr=true;go('administrar')}}
   function draw(){q('#vf').innerHTML=filas();q('#vf').querySelectorAll('.vm').forEach(grupos);out()}
   q('#vf').addEventListener('input',e=>{const f=e.target.closest('.vfila');if(!f)return;const r=st.f[+f.dataset.i];if(e.target.classList.contains('vn'))r.n=e.target.value;if(e.target.classList.contains('vm'))r.m=e.target.value;save();out()});
   q('#vf').addEventListener('click',e=>{const f=e.target.closest('.vfila');if(!f)return;const i=+f.dataset.i;
-    if(e.target.closest('.vx')){st.f.splice(i,1);save();draw();return}
-    const b=e.target.closest('[data-t]');if(b){st.f[i].t=b.dataset.t;f.querySelectorAll('[data-t]').forEach(c=>c.classList.toggle('on',c===b));save();out()}});
-  q('#va').onclick=()=>{st.f.push({n:'',m:'',t:'tiempo'});save();draw();const ns=el.querySelectorAll('.vn');ns[ns.length-1].focus()};
-  q('#vp').addEventListener('input',e=>{st.prox=e.target.value;save();out()});
+    if(e.target.closest('.vx')){st.f.splice(i,1);save();draw()}});
+  q('#va').onclick=()=>{st.f.push({n:'',m:''});save();draw();const ns=el.querySelectorAll('.vn');ns[ns.length-1].focus()};
   chips(q('#vc'),[['$','Pesos'],['USD','Dólares']],st.c,v=>{st.c=v;save();out()});
   draw();
 },
