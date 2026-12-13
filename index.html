@@ -186,13 +186,6 @@ html.lec .tab::after{content:"";position:absolute;inset:-3px 0 -3px -18px}
 .cuerpo .bt .bd{font-size:13.5px;line-height:1.45;font-style:italic;color:var(--tinta2)}
 .cuerpo .bt .chp{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .cuerpo .bt .chp span{display:block;margin:0;font-size:12.5px;font-style:normal;color:var(--tinta);border:1px solid color-mix(in srgb,var(--g) 35%,transparent);border-radius:99px;padding:2px 10px;background:var(--papel)}
-a.cat{display:flex;flex-direction:column;text-decoration:none!important;color:var(--tinta)!important;cursor:pointer}
-a.cat .cd2{display:block}
-a.cat .go{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-style:italic;color:var(--tinta2)}
-a.cat .cd2+.go{margin-top:auto}
-a.cat .go svg{width:17px;height:17px;flex:none;color:var(--tinta)}
-a.cat:active{background:color-mix(in srgb,var(--c) 12%,var(--papel))}
-.rrow.rr{cursor:default}
 .cuerpo .lb h3 small{margin-left:auto;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta2);white-space:nowrap;font-style:normal}
 .cuerpo .r{padding:10px 0;border-bottom:1px solid var(--linea)}
 .cuerpo .r b{display:block;font-weight:500;font-size:16px;line-height:1.3;background:none;padding:0}
@@ -652,15 +645,15 @@ P['administrar']={p:'d',t:'Cómo administrarlo',k:'I · Dinero',lead:'Mi distrib
 <p>Administrar correctamente el dinero no consiste únicamente en controlar cuánto gastamos, sino en <b>decidir conscientemente qué función va a cumplir cada parte de nuestros ingresos</b>. El objetivo es encontrar un equilibrio entre cubrir nuestras necesidades actuales, construir patrimonio, mantener seguridad financiera y disfrutar del dinero que generamos.</p>
 <p>Una de las metodologías más conocidas es <b>Pay Yourself First (Págate primero)</b>. Su principio consiste en destinar una parte de nuestros ingresos al ahorro y las inversiones antes de comenzar a gastar, en lugar de ahorrar únicamente lo que sobra al finalizar el mes.</p>
 <p>Podemos complementar este principio dividiendo nuestros ingresos en cuatro categorías fundamentales:</p>
-<div class="cats"><a class="cat" data-go="vida" style="--c:var(--c-vida)"><b>Gastos de vida</b><span class="cd2">Dinero destinado a cubrir nuestras necesidades y mantener nuestro nivel de vida.</span><span class="go">Ver qué incluye<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="cat" data-go="inversiones" style="--c:var(--c-inv)"><b>Inversiones</b><span class="cd2">Capital destinado a construir patrimonio y alcanzar objetivos financieros de largo plazo.</span><span class="go">Ver qué incluye<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="cat" data-go="fondo" style="--c:var(--c-fondo)"><b>Fondo de seguridad y objetivos de mediano plazo</b><span class="cd2">Dinero reservado para afrontar imprevistos y financiar metas futuras sin depender de nuestras inversiones.</span><span class="go">Ver qué incluye<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="cat" data-go="disfrute" style="--c:var(--c-disf)"><b>Disfrute</b><span class="cd2">Dinero destinado al entretenimiento, las experiencias y los deseos personales, sin comprometer nuestra estabilidad financiera.</span><span class="go">Ver qué incluye<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+<div class="cats"><div class="cat" style="--c:var(--c-vida)"><b>Gastos de vida</b>Dinero destinado a cubrir nuestras necesidades y mantener nuestro nivel de vida.</div><div class="cat" style="--c:var(--c-inv)"><b>Inversiones</b>Capital destinado a construir patrimonio y alcanzar objetivos financieros de largo plazo.</div><div class="cat" style="--c:var(--c-fondo)"><b>Fondo de seguridad y objetivos de mediano plazo</b>Dinero reservado para afrontar imprevistos y financiar metas futuras sin depender de nuestras inversiones.</div><div class="cat" style="--c:var(--c-disf)"><b>Disfrute</b>Dinero destinado al entretenimiento, las experiencias y los deseos personales, sin comprometer nuestra estabilidad financiera.</div></div>
 <h2>Mi distribución actual</h2>
 <p>Partiendo de estos principios, establezco una distribución que busca equilibrar mis necesidades presentes, la construcción de patrimonio, la seguridad financiera y el disfrute personal.</p>
 <div class="reparto">
 <div class="rbar"><i style="width:50%;background:var(--c-vida)"></i><i style="width:25%;background:var(--c-inv)"></i><i style="width:15%;background:var(--c-fondo)"></i><i style="width:10%;background:var(--c-disf)"></i></div>
-<div class="rrow rr"><span class="dot" style="background:var(--c-vida)"></span><b>50%</b> Gastos de vida</div>
-<div class="rrow rr"><span class="dot" style="background:var(--c-inv)"></span><b>25%</b> Inversiones</div>
-<div class="rrow rr"><span class="dot" style="background:var(--c-fondo)"></span><b>15%</b> Fondo de seguridad y objetivos</div>
-<div class="rrow rr"><span class="dot" style="background:var(--c-disf)"></span><b>10%</b> Disfrute</div>
+<a class="rrow" data-go="vida"><span class="dot" style="background:var(--c-vida)"></span><b>50%</b> Gastos de vida<span class="ar">→</span></a>
+<a class="rrow" data-go="inversiones"><span class="dot" style="background:var(--c-inv)"></span><b>25%</b> Inversiones<span class="ar">→</span></a>
+<a class="rrow" data-go="fondo"><span class="dot" style="background:var(--c-fondo)"></span><b>15%</b> Fondo de seguridad y objetivos<span class="ar">→</span></a>
+<a class="rrow" data-go="disfrute"><span class="dot" style="background:var(--c-disf)"></span><b>10%</b> Disfrute<span class="ar">→</span></a>
 </div>
 <div class="cifra"><b>40%</b><span>Así, el 40% de lo que cobro se destina primero a construir mi futuro (inversiones y fondo), antes de gastar en cualquier otra cosa.</span></div>
 <p class="nota">Esta estructura representa mi situación y mis prioridades actuales. Podrá revisarse y ajustarse cuando sea necesario, manteniendo siempre el propósito de cada categoría.</p>
