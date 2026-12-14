@@ -806,7 +806,7 @@ P['cdatos']={p:'d',t:'Ciencia de datos',k:'I · Dinero · Carrera profesional',h
 // ===== II · SALUD =====
 P['salud']={p:'s',t:'Salud',k:'Capítulo II',lead:'Ejercicio, alimentación y sueño.',kids:['ejercicio','alimentacion','sueno']};
 
-P['ejercicio']={p:'s',t:'Ejercicio físico',k:'II · Salud',lead:'Fuerza y capacidad cardiorrespiratoria.',kids:['gimnasio','calistenia','running','natacion','ciclismo'],h:`
+P['ejercicio']={p:'s',t:'Ejercicio físico',k:'II · Salud',lead:'Fuerza y capacidad cardiorrespiratoria.',kids:['gimnasio','calistenia','running','natacion','ciclismo'],tool:'vsalud',toolT:'Lo que hago hoy',h:`
 <p>El ejercicio es uno de los pilares de la salud. El cuerpo se adapta a los estímulos que recibe y, con entrenamiento, se vuelve más fuerte, resistente y capaz, tanto en el día a día como en el deporte.</p>
 <p>Me enfoco en dos capacidades: la <b>fuerza e hipertrofia</b>, para construir un cuerpo más fuerte y con más músculo, y la <b>capacidad cardiorrespiratoria</b>, para sostener esfuerzos largos. Juntas dan un físico equilibrado y funcional, preparado para el gimnasio y para deportes como el fútbol, el boxeo o las artes marciales.</p>
 
@@ -956,7 +956,7 @@ P['ciclismo']={p:'s',t:'Ciclismo',k:'II · Salud · Ejercicio',lead:'Continuo o 
 <p class="pendiente">✎ Por escribir: fundamentos y formas de organizar los entrenamientos.</p>`};
 
 
-P['alimentacion']={p:'s',t:'Alimentación',k:'II · Salud',lead:'Calcular, construir y complementar.',kids:['calorias','dieta','suplementos'],h:`
+P['alimentacion']={p:'s',t:'Alimentación',k:'II · Salud',lead:'Calcular, construir y complementar.',kids:['calorias','dieta','suplementos'],tool:'ruta',toolT:'Mi ruta de alimentación',h:`
 <p>La alimentación es uno de los pilares fundamentales de la salud, el rendimiento físico y la calidad de vida. Todo lo que el organismo necesita para funcionar —producir energía, recuperarse, crecer y mantenerse sano— proviene de los nutrientes que obtenemos a través de los alimentos.</p>
 <p>Independientemente del objetivo, ya sea ganar masa muscular, perder grasa, mejorar el rendimiento deportivo o simplemente cuidar la salud, una buena alimentación proporciona al cuerpo los recursos necesarios para alcanzar esas adaptaciones. <b>El entrenamiento actúa como el estímulo para generar cambios, pero es la nutrición la que aporta la energía y los materiales necesarios para que esos cambios puedan producirse.</b></p>
 <h2>Beneficios de una buena alimentación</h2>
@@ -1314,6 +1314,99 @@ retiro(el){
   q('#rt').onclick=e=>{const b=e.target.closest('button');if(b)ver(+b.dataset.p)};
   q('#rprev').onclick=()=>{ver(pg-1);q('#rt').scrollIntoView({block:'center'})};q('#rnext').onclick=()=>{ver(pg+1);q('#rt').scrollIntoView({block:'center'})};
   calc();ver(pg);
+},
+ruta(el){
+  const pasos=[['Calculé mis calorías y macros','calorias'],['Armé mi dieta','dieta'],['Definí mi suplementación','suplementos']];
+  const st=S.get('ruta',{v:[false,false,false]});
+  const auto=()=>{const m=S.get('macros',null);return !!(m&&m.peso)};
+  function draw(){
+    const v=pasos.map((p,i)=>i===0?(auto()||st.v[0]):st.v[i]),n=v.filter(Boolean).length;
+    el.innerHTML=`<div class="k" style="color:var(--pc)">Mi ruta</div><div class="grande">${n} de ${pasos.length}</div>
+    <div style="margin:10px 0 18px">${pasos.map((p,i)=>`<div style="border-bottom:1px solid var(--linea)"><button class="check${v[i]?' on':''}" data-i="${i}" style="border:0"><span class="box">${v[i]?'✓':''}</span><span class="tx">${p[0]}</span></button>
+      <a data-go="${p[1]}" style="display:block;margin:-8px 0 14px 42px;font-style:italic;color:var(--pc)">${v[i]?'Volver a verlo →':'Ir a esta parte →'}</a></div>`).join('')}</div>
+    ${n===pasos.length?'<div class="sellito">Alimentación lista</div>':''}`;
+    el.querySelectorAll('.check').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;st.v[i]=!(i===0?(auto()||st.v[0]):st.v[i]);S.set('ruta',st);draw()})}
+  draw();
+},
+vsalud(el){
+  const nm0=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+  const V=[
+   ['Gimnasio','f','gym,pesas,musculacion,fuerza'],['Calistenia','f','barras,dominadas,flexiones,peso corporal'],
+   ['Crossfit','f','cross fit,funcional,entrenamiento funcional'],['Escalada','f','boulder,trepar'],
+   ['Running','c','correr,trotar,carrera,footing'],['Natación','c','nadar,pileta'],['Ciclismo','c','bici,bicicleta,andar en bici'],
+   ['Caminata','c','caminar,senderismo,trekking'],['Spinning','c','indoor cycling'],['HIIT','c','intervalos,tabata'],
+   ['Fútbol','c','futbol,futsal,pelota'],['Básquet','c','basquet,basket,basquetbol'],['Vóley','c','voley,voleibol'],
+   ['Tenis','c',''],['Pádel','c','padel'],['Rugby','c',''],['Hockey','c',''],
+   ['Boxeo','c','kickboxing,muay thai'],['Artes marciales','c','mma,karate,judo,jiu jitsu,taekwondo'],
+   ['Remo','c','kayak'],['Baile','c','danza,zumba,salsa'],['Patinaje','c','patin,skate,roller'],['Saltar la soga','c','soga,comba'],
+   ['Yoga','o','estiramiento,movilidad'],['Pilates','o','']
+  ].map(([n,g,a])=>({k:nm0(n),n,g,a:[nm0(n),...a.split(',').filter(Boolean).map(nm0)]}));
+  const D=['L','M','M','J','V','S','D'],DN=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+  const nm=nm0;
+  let st=S.get('vsalud',null);if(!st||!Array.isArray(st.items)||st.items.some(i=>!Array.isArray(i.d)))st={items:[]};
+  let sel=[],pend=null;
+  const save=()=>S.set('vsalud',st);
+  const col={f:'var(--pc)',c:'var(--c-vida)',o:'var(--d)'};
+  el.innerHTML=`<div id="so"></div>
+  <div class="campo"><label for="sn">Agregar lo que hacés</label>
+   <input id="sn" type="text" autocomplete="off" placeholder="Ej: gimnasio, correr, natación…"></div>
+  <div class="chips" id="sg" style="margin:-4px 0 12px"></div>
+  <div id="sq"></div>
+  <div class="k" style="margin:4px 0 8px">¿Qué días?</div>
+  <div id="sdias" style="display:flex;gap:6px;margin-bottom:16px"></div>
+  <button class="chip on" id="sa" style="padding:0 26px">Agregar</button>`;
+  const q=s=>el.querySelector(s),inp=q('#sn');
+  function dias(){q('#sdias').innerHTML=D.map((l,i)=>`<button class="chip${sel.includes(i)?' on':''}" data-x="${i}" aria-label="${DN[i]}" style="flex:1 1 0;min-width:0;padding:0;border-radius:10px">${l}</button>`).join('')}
+  function match(t){const x=nm(t);if(!x)return null;
+    return V.find(v=>v.a.some(a=>a===x))||V.find(v=>v.a.some(a=>x.length>=3&&(a.startsWith(x)||x.startsWith(a))))||null}
+  function sug(){const x=nm(inp.value);
+    const l=(x?V.filter(v=>v.a.some(a=>a.startsWith(x))||nm(v.n).includes(x)):V.slice(0,8)).slice(0,8);
+    q('#sg').innerHTML=l.map(v=>`<button class="chip" data-s="${v.k}">${v.n}</button>`).join('')}
+  const cab=`${D.map(l=>`<span class="k" style="margin:0;text-align:center">${l}</span>`).join('')}`;
+  function out(){
+    const o=q('#so'),it=st.items;
+    if(!it.length){o.innerHTML=`<div class="k" style="color:var(--pc)">Mi semana</div><div class="grande">0 de 7 días</div>
+    <p class="nota" style="margin:2px 0 14px">Todavía no cargaste nada. Escribí abajo lo que hacés y marcá los días.</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) repeat(7,34px)"><span></span>${cab}
+    <div style="border-top:1px solid var(--linea);min-height:60px;display:flex;align-items:center;font-style:italic;color:var(--tinta2);font-size:15px">Tu actividad</div>
+    ${D.map(()=>`<span style="border-top:1px solid var(--linea);display:flex;align-items:center;justify-content:center"><i style="display:block;width:24px;height:24px;border-radius:6px;border:1.5px dashed var(--linea)"></i></span>`).join('')}</div><div style="height:24px"></div>`;return}
+    const U=g=>new Set(it.filter(i=>!g||i.g===g).flatMap(i=>i.d)).size;
+    const t=U(),f=U('f'),c=U('c'),m=U('o');
+    o.innerHTML=`<div class="k" style="color:var(--pc)">Mi semana</div>
+    <div class="grande">${t} de 7 días</div>
+    <p class="nota" style="margin:2px 0 14px">${7-t===0?'Sin días de descanso.':7-t+(7-t===1?' día':' días')+' de descanso.'}</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) repeat(7,34px);align-items:stretch;gap:0">
+     <span></span>${cab}
+     ${it.map((i,x)=>`<div style="padding:8px 0;border-top:1px solid var(--linea);display:flex;flex-direction:column;justify-content:center;min-height:60px"><div style="font-size:16px;line-height:1.2">${esc(i.n)}</div>
+       <a data-d="${x}" role="button" style="font-style:italic;font-size:13px;color:var(--tinta2);cursor:pointer">quitar</a></div>
+       ${D.map((l,y)=>`<button data-t="${x}-${y}" aria-label="${esc(i.n)} ${DN[y]}" style="min-height:60px;border:0;border-top:1px solid var(--linea);background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center"><i style="display:block;width:24px;height:24px;border-radius:6px;${i.d.includes(y)?'background:'+col[i.g]:'border:1.5px solid var(--linea)'}"></i></button>`).join('')}`).join('')}
+    </div>
+    <div class="nota" style="display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 4px"><span><span class="dot" style="display:inline-block;background:var(--pc);margin-right:6px"></span>Fuerza ${f} ${f===1?'día':'días'}</span><span><span class="dot" style="display:inline-block;background:var(--c-vida);margin-right:6px"></span>Cardio ${c} ${c===1?'día':'días'}</span>${m?`<span><span class="dot" style="display:inline-block;background:var(--d);margin-right:6px"></span>Movilidad ${m} ${m===1?'día':'días'}</span>`:''}</div>
+    <p class="nota" style="margin:0 0 28px">Tocá un cuadrito para sumar o sacar un día.</p>`}
+  function add(n,g,k){
+    const e=st.items.find(i=>nm(i.n)===nm(n));
+    if(e)e.d=[...sel].sort();else st.items.push({n,g,k,d:[...sel].sort()});
+    save();inp.value='';sel=[];pend=null;q('#sq').innerHTML='';sug();dias();out()}
+  function intentar(){
+    const t=inp.value.trim();if(!t){inp.focus();return}
+    if(!sel.length){q('#sq').innerHTML='<p class="nota" style="margin:0 0 12px">Marcá al menos un día.</p>';return}
+    const m=match(t);
+    if(m){add(m.n,m.g,m.k);return}
+    pend=t;q('#sq').innerHTML=`<p class="nota" style="margin:0 0 8px">No la tengo en la lista. ¿“${esc(t)}” es de…?</p>
+     <div class="chips" style="margin-bottom:12px"><button class="chip" data-q="f">Fuerza</button><button class="chip" data-q="c">Cardio</button><button class="chip" data-q="o">Movilidad</button></div>`}
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('button,a[data-d]');if(!b)return;
+    if(b.dataset.s){const v=V.find(v=>v.k===b.dataset.s);inp.value=v.n;sug();return}
+    if(b.dataset.x!==undefined){const i=+b.dataset.x;sel=sel.includes(i)?sel.filter(z=>z!==i):[...sel,i];q('#sq').innerHTML='';dias();return}
+    if(b.dataset.d!==undefined){st.items.splice(+b.dataset.d,1);save();out();return}
+    if(b.dataset.t){const[x,y]=b.dataset.t.split('-').map(Number),it=st.items[x];
+      it.d=it.d.includes(y)?it.d.filter(z=>z!==y):[...it.d,y].sort();
+      if(!it.d.length)st.items.splice(x,1);save();out();return}
+    if(b.dataset.q){const t=pend;if(t)add(t[0].toUpperCase()+t.slice(1),b.dataset.q,'otra');return}
+    if(b.id==='sa')intentar()});
+  inp.addEventListener('input',()=>{pend=null;q('#sq').innerHTML='';sug()});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();intentar()}});
+  sug();dias();out();
 },
 vehiculos(el){
   let st=S.get('vehiculos',{c:'$',f:[{n:'',m:''}]});
