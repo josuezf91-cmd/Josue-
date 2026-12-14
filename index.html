@@ -1360,7 +1360,7 @@ vsalud(el){
   function match(t){const x=nm(t);if(!x)return null;
     return V.find(v=>v.a.some(a=>a===x))||V.find(v=>v.a.some(a=>x.length>=3&&(a.startsWith(x)||x.startsWith(a))))||null}
   function sug(){const x=nm(inp.value);
-    const l=(x?V.filter(v=>v.a.some(a=>a.startsWith(x))||nm(v.n).includes(x)):V.slice(0,8)).slice(0,8);
+    const l=(x?V.filter(v=>v.a.some(a=>a.startsWith(x))||nm(v.n).includes(x)):['Gimnasio','Running','Natación'].map(n=>V.find(v=>v.n===n))).slice(0,3);
     q('#sg').innerHTML=l.map(v=>`<button class="chip" data-s="${v.k}">${v.n}</button>`).join('')}
   const cab=`${D.map(l=>`<span class="k" style="margin:0;text-align:center">${l}</span>`).join('')}`;
   function out(){
