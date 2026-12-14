@@ -1381,8 +1381,8 @@ vsalud(el){
        <a data-d="${x}" role="button" style="font-style:italic;font-size:13px;color:var(--tinta2);cursor:pointer">quitar</a></div>
        ${D.map((l,y)=>`<button data-t="${x}-${y}" aria-label="${esc(i.n)} ${DN[y]}" style="min-height:60px;border:0;border-top:1px solid var(--linea);background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center"><i style="display:block;width:24px;height:24px;border-radius:6px;${i.d.includes(y)?'background:'+col[i.g]:'border:1.5px solid var(--linea)'}"></i></button>`).join('')}`).join('')}
     </div>
-    <div class="nota" style="display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 4px"><span><span class="dot" style="display:inline-block;background:var(--pc);margin-right:6px"></span>Fuerza ${f} ${f===1?'día':'días'}</span><span><span class="dot" style="display:inline-block;background:var(--c-vida);margin-right:6px"></span>Cardio ${c} ${c===1?'día':'días'}</span>${m?`<span><span class="dot" style="display:inline-block;background:var(--d);margin-right:6px"></span>Movilidad ${m} ${m===1?'día':'días'}</span>`:''}</div>
-    <p class="nota" style="margin:0 0 28px">Tocá un cuadrito para sumar o sacar un día.</p>`}
+    <div class="nota" style="display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 28px"><span><span class="dot" style="display:inline-block;background:var(--pc);margin-right:6px"></span>Fuerza ${f} ${f===1?'día':'días'}</span><span><span class="dot" style="display:inline-block;background:var(--c-vida);margin-right:6px"></span>Cardio ${c} ${c===1?'día':'días'}</span>${m?`<span><span class="dot" style="display:inline-block;background:var(--d);margin-right:6px"></span>Movilidad ${m} ${m===1?'día':'días'}</span>`:''}</div>
+    `}
   function add(n,g,k){
     const e=st.items.find(i=>nm(i.n)===nm(n));
     if(e)e.d=[...sel].sort();else st.items.push({n,g,k,d:[...sel].sort()});
@@ -1469,8 +1469,8 @@ macros(el){
   q('#mp').addEventListener('input',calc);calc();
 },
 noche(el){
-  const items=['Cené varias horas antes de dormir','Tomé magnesio','Activé el filtro de luz azul','Dejé las pantallas y bajé las luces'];
-  const hoy=new Date().toLocaleDateString('es-AR');let st=S.get('noche',{d:hoy,v:[]});if(st.d!==hoy)st={d:hoy,v:[]};
+  const items=['Activé el filtro de luz azul','Cené varias horas antes de dormir','Me suplementé'];
+  const hoy=new Date().toLocaleDateString('es-AR');let st=S.get('noche',{d:hoy,v:[]});if(st.d!==hoy||st.v.length>3)st={d:hoy,v:[]};
   function draw(){const n=st.v.filter(Boolean).length;
     el.innerHTML=`<div class="k" style="color:var(--pc)">Esta noche · ${hoy}</div><div class="grande">${n} de ${items.length}</div>
     <div style="margin:10px 0 18px">${items.map((t,i)=>`<button class="check${st.v[i]?' on':''}" data-i="${i}"><span class="box">${st.v[i]?'✓':''}</span><span class="tx">${t}</span></button>`).join('')}</div>
