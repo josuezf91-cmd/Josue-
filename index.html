@@ -60,6 +60,38 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cuerpo .tin[data-tool="vehiculos"] .nota{font-size:13px;margin:0 0 10px;padding:4px 0 4px 12px}
 .cuerpo .tin[data-tool="vehiculos"] .grande{font-size:28px}
 .cuerpo .tin[data-tool="vehiculos"] .res{padding:7px 0;font-size:15px}
+.cuerpo .tin .herr{border:0;background:none;padding:0;margin:0 0 6px;border-radius:0}
+.cuerpo .tin[data-tool="reparto"]{padding:15px 14px 6px}
+.cuerpo .tin[data-tool="reparto"] .th{font-size:21px;margin:1px 0 8px}
+.cuerpo .tin[data-tool="reparto"] .campo{margin:0 0 10px;gap:2px}
+.cuerpo .tin[data-tool="reparto"] .campo label{font-size:11.5px}
+.cuerpo .tin[data-tool="reparto"] .campo input{font-size:19px;min-height:40px;padding:4px 2px}
+.cuerpo .tin[data-tool="reparto"] .campo:nth-of-type(2){flex-direction:row;align-items:center;gap:10px}
+.cuerpo .tin[data-tool="reparto"] .chip{min-height:34px;padding:0 13px;font-size:14px}
+.cuerpo .tin[data-tool="reparto"] .reparto{margin:6px 0 2px}
+.cuerpo .tin[data-tool="reparto"] .rbar{height:10px;margin-bottom:6px}
+.cuerpo .tin[data-tool="reparto"] .rrow{min-height:40px;font-size:15px;gap:9px}
+.cuerpo .tin[data-tool="reparto"] .rrow output{font-size:17px!important}
+.cuerpo .tin[data-tool="reparto"] .sellito{margin:12px 0 2px;font-size:12px;padding:5px 10px}
+.cuerpo .tin[data-tool="reparto"] .nota{font-size:13px;margin:8px 0 8px;padding:4px 0 4px 12px}
+.cuerpo .tin[data-tool="retiro"]{padding:15px 14px 6px}
+.cuerpo .tin[data-tool="retiro"] .th{font-size:21px;margin:1px 0 8px}
+.cuerpo .tin[data-tool="retiro"] .pasosc{position:static;margin:0 0 12px;padding:0;gap:5px}
+.cuerpo .tin[data-tool="retiro"] .pasosc button{min-height:36px;font-size:13.5px;border-radius:999px}
+.cuerpo .tin[data-tool="retiro"] h3{font-size:17.5px;font-style:italic;font-weight:400;margin:14px 0 6px;font-variation-settings:"opsz" 72}
+.cuerpo .tin[data-tool="retiro"] h4{font-size:15.5px;margin:12px 0 3px}
+.cuerpo .tin[data-tool="retiro"] .campo{margin:0 0 10px;gap:2px}
+.cuerpo .tin[data-tool="retiro"] .campo label{font-size:11.5px}
+.cuerpo .tin[data-tool="retiro"] .campo input:not([type=range]){font-size:19px;min-height:40px;padding:4px 2px}
+.cuerpo .tin[data-tool="retiro"] input[type=range]{min-height:28px}
+.cuerpo .tin[data-tool="retiro"] .dos{gap:10px}
+.cuerpo .tin[data-tool="retiro"] .caja{padding:9px 12px;margin:0 0 10px;font-size:14.5px;border-radius:10px}
+.cuerpo .tin[data-tool="retiro"] .caja small,.cuerpo .tin[data-tool="retiro"] .ayuda{font-size:12.5px}
+.cuerpo .tin[data-tool="retiro"] .grande{font-size:26px}
+.cuerpo .tin[data-tool="retiro"] .medio{font-size:19px}
+.cuerpo .tin[data-tool="retiro"] .res{padding:7px 0;font-size:15px}
+.cuerpo .tin[data-tool="retiro"] p{font-size:15px;line-height:1.5;margin:0 0 .8em}
+.cuerpo .tin[data-tool="retiro"] .nota{font-size:13px;margin:6px 0 8px;padding:4px 0 4px 12px}
 .cuerpo .tin .th{font-size:24px;font-style:italic;color:var(--pc);margin:2px 0 12px}
 .cuerpo h2{margin-top:1.8em}
 #app[data-pil="d"] .cuerpo h2{font-size:25px;font-weight:400;font-style:italic;line-height:1.15;font-variation-settings:"opsz" 72;color:var(--pc,var(--tinta))}
@@ -1267,7 +1299,7 @@ reparto(el){
   const inp=el.querySelector('#rm');let c=st.c;grupos(inp);
   const cats=[['Gastos de vida',.5,'--c-vida','vida'],['Inversiones',.25,'--c-inv','inversiones'],['Fondo',.15,'--c-fondo','fondo'],['Disfrute',.10,'--c-disf','disfrute']];
   function calc(){const m=num(inp.value);const o=el.querySelector('#ro');const er=el.querySelector('#re');S.set('reparto',{m:inp.value,c});
-    if(!inp.value.trim()){er.textContent='';o.innerHTML=`<div class="reparto"><div class="rbar">${cats.map(k=>`<i style="width:${k[1]*100}%;background:var(${k[2]})"></i>`).join('')}</div></div><p class="lead">Escribí un monto para ver el reparto.</p>`;return}
+    if(!inp.value.trim()){er.textContent='';o.innerHTML=`<div class="reparto"><div class="rbar">${cats.map(k=>`<i style="width:${k[1]*100}%;background:var(${k[2]})"></i>`).join('')}</div></div>`;return}
     if(isNaN(m)||m<=0){er.textContent='Escribí un monto válido, por ejemplo 1.200.000';o.innerHTML='';return}
     er.textContent='';
     o.innerHTML=`<div class="reparto"><div class="rbar">${cats.map(k=>`<i style="width:${k[1]*100}%;background:var(${k[2]})"></i>`).join('')}</div>
