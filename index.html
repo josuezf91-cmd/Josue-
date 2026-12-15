@@ -46,6 +46,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cuerpo .tin{padding:20px 18px 12px;border:1.5px solid color-mix(in srgb,var(--pc) 38%,transparent);border-radius:20px;background:color-mix(in srgb,var(--pc) 5%,transparent);scroll-margin-top:110px;margin:34px 0 8px}
 .cuerpo .rh{margin:64px 0 18px}
 .cuerpo .rh .rt-t{margin-bottom:6px}
+.cuerpo .tin[data-tool="vehiculos"]{padding:15px 14px 6px}
+.cuerpo .tin[data-tool="vehiculos"] .th{font-size:21px;margin:1px 0 8px}
+.cuerpo .tin[data-tool="vehiculos"] .campo{flex-direction:row;align-items:center;gap:10px;margin:0 0 10px}
+.cuerpo .tin[data-tool="vehiculos"] .campo label{font-size:11.5px}
+.cuerpo .tin[data-tool="vehiculos"] .chip{min-height:34px;padding:0 13px;font-size:14px}
+.cuerpo .tin[data-tool="vehiculos"] .vfila{display:flex;gap:8px;align-items:center;padding:3px 6px 3px 10px;margin:0 0 7px;border-radius:12px}
+.cuerpo .tin[data-tool="vehiculos"] .vtop{flex:1.5;min-width:0}
+.cuerpo .tin[data-tool="vehiculos"] .vfila input{font-size:15.5px;min-height:38px;padding:4px 2px;margin:0}
+.cuerpo .tin[data-tool="vehiculos"] .vm{flex:1;min-width:0;width:auto}
+.cuerpo .tin[data-tool="vehiculos"] .vx{min-width:34px;min-height:34px;font-size:20px;margin:0}
+.cuerpo .tin[data-tool="vehiculos"] #va{min-height:34px;font-size:14px;margin:2px 0 10px!important}
+.cuerpo .tin[data-tool="vehiculos"] .nota{font-size:13px;margin:0 0 10px;padding:4px 0 4px 12px}
+.cuerpo .tin[data-tool="vehiculos"] .grande{font-size:28px}
+.cuerpo .tin[data-tool="vehiculos"] .res{padding:7px 0;font-size:15px}
 .cuerpo .tin .th{font-size:24px;font-style:italic;color:var(--pc);margin:2px 0 12px}
 .cuerpo h2{margin-top:1.8em}
 #app[data-pil="d"] .cuerpo h2{font-size:25px;font-weight:400;font-style:italic;line-height:1.15;font-variation-settings:"opsz" 72;color:var(--pc,var(--tinta))}
@@ -514,7 +528,6 @@ P['dinero']={p:'d',t:'Dinero',k:'Capítulo I',lead:'Cómo ganarlo, cómo adminis
 <section class="rt rh" id="s1"><div class="rt-i sc"><svg viewBox="0 0 240 150" role="img" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--c-fondo) 28%,var(--papel2))"/><stop offset="1" style="stop-color:var(--papel2)"/></linearGradient><clipPath id="g1c"><rect width="240" height="150" rx="24"/></clipPath></defs><g clip-path="url(#g1c)"><rect width="240" height="150" fill="url(#g1)"/><circle cx="188" cy="36" r="30" fill="var(--c-fondo)" fill-opacity=".22"/><circle cx="188" cy="36" r="19" fill="var(--c-fondo)"/><g fill="var(--papel2)" opacity=".95"><ellipse cx="60" cy="30" rx="20" ry="7"/><ellipse cx="74" cy="25" rx="14" ry="7"/><ellipse cx="96" cy="34" rx="16" ry="5.5"/></g><path d="M0 100V78q22-24 50-12t52-2t58 8t80-6V100Z" fill="var(--d)" fill-opacity=".32"/><path d="M0 104V90q34-22 74-8t80 0t86-6V104Z" fill="var(--d)" fill-opacity=".62"/><g stroke="var(--tinta)" stroke-width="1.6"><path d="M214 98v-12"/><circle cx="214" cy="80" r="8" fill="var(--d)"/></g><rect y="108" width="240" height="42" fill="var(--a)"/><rect y="108" width="240" height="4" fill="var(--tinta)" fill-opacity=".25"/><path d="M0 129H240" stroke="var(--papel)" stroke-width="2" stroke-dasharray="14 12" stroke-opacity=".75"/><ellipse cx="118" cy="121" rx="84" ry="5" fill="#000" fill-opacity=".28"/><path d="M10 86h26M20 96h20M6 106h18" stroke="var(--c-fondo)" stroke-width="2.6" fill="none"/><g stroke="var(--tinta)" stroke-width="2"><path d="M40 114V100q0-7 7-9l24-7l18-20q3-3 8-3h44q6 0 10 4l17 19l19 5q9 2 9 11V114Z" fill="var(--s)"/><path d="M78 83l13-16q2-2 5-2h21V83Z" fill="var(--a)" fill-opacity=".38"/><path d="M123 65h17q3 0 5 2l14 16H123Z" fill="var(--a)" fill-opacity=".38"/><path d="M121 83V112" stroke-width="1.4" fill="none"/><path d="M108 92h8M128 92h8" stroke-width="1.8" fill="none"/><path d="M42 102H194" stroke="var(--c-fondo)" stroke-width="3" fill="none"/><path d="M99 69l-10 14M135 66l-8 17" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" fill="none"/><path d="M190 94h5q3 0 3 3v3h-8z" fill="var(--c-fondo)" stroke-width="1.4"/><rect x="39" y="96" width="5" height="8" rx="1.5" fill="var(--c-fondo)" stroke-width="1.4"/><path d="M44 110h-3v-4M196 110h2v-4" stroke-width="2.2" fill="none"/></g><path d="M60 96c6-6 20-6 26 0" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/><g stroke="var(--tinta)" stroke-width="2"><circle cx="70" cy="114" r="17.5" fill="var(--papel)" stroke="none"/><circle cx="166" cy="114" r="17.5" fill="var(--papel)" stroke="none"/><circle cx="70" cy="114" r="14" fill="var(--tinta)"/><circle cx="166" cy="114" r="14" fill="var(--tinta)"/><circle cx="70" cy="114" r="7.5" fill="var(--c-fondo)"/><circle cx="166" cy="114" r="7.5" fill="var(--c-fondo)"/><circle cx="70" cy="114" r="2.4" fill="var(--tinta)"/><circle cx="166" cy="114" r="2.4" fill="var(--tinta)"/></g><g stroke="var(--tinta)" stroke-width="1.4"><path d="M70 107v14M63 114h14M65 109l10 10M75 109l-10 10"/><path d="M166 107v14M159 114h14M161 109l10 10M171 109l-10 10"/></g></g><rect x=".75" y=".75" width="238.5" height="148.5" rx="23.5" fill="none" stroke="var(--tinta)" stroke-opacity=".18" stroke-width="1.5"/></svg></div><div class="k">Parte I</div><div class="rt-t" role="heading">Cómo ganarlo</div></section>
 <p>Para ganar dinero hace falta un vehículo: lo que te lleva a generar ingresos, ya sea un trabajo, una carrera o un negocio propio. Saber cuál es el tuyo, y elegirlo bien, es lo que más pesa en tus finanzas.</p>
 <p>Hay distintos caminos para generar ingresos y construir independencia económica. Cada uno tiene sus oportunidades y requisitos según tus conocimientos, experiencia, recursos y objetivos.</p>
-<div class="clave"><b>No son excluyentes.</b> Se complementan: la experiencia, el conocimiento y el capital de uno sirven para avanzar en el siguiente.</div>
 <div class="ruta"><a class="cam" data-go="entrada"><div class="eje"><span class="sll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
   <path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9" />
@@ -1435,7 +1448,7 @@ vehiculos(el){
     <div class="vtop"><input class="vn" placeholder="Fuente ${i+1} (ej.: mi trabajo)" value="${esc(r.n)}" autocomplete="off">${st.f.length>1?`<button class="vx" aria-label="Quitar">×</button>`:''}</div>
     <input class="vm" inputmode="decimal" placeholder="Por mes" value="${esc(r.m)}" autocomplete="off">
   </div>`).join('')}
-  el.innerHTML=`<div id="vo"></div><h3>Mis fuentes de ingreso</h3>
+  el.innerHTML=`<div id="vo"></div>
   <div class="campo"><label>Moneda</label><div class="chips" id="vc"></div></div>
   <div id="vf"></div>
   <button class="chip" id="va" style="margin:4px 0 18px">+ Agregar fuente</button>
