@@ -92,6 +92,35 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cuerpo .tin[data-tool="retiro"] .res{padding:7px 0;font-size:15px}
 .cuerpo .tin[data-tool="retiro"] p{font-size:15px;line-height:1.5;margin:0 0 .8em}
 .cuerpo .tin[data-tool="retiro"] .nota{font-size:13px;margin:6px 0 8px;padding:4px 0 4px 12px}
+
+.tl2{margin:22px 0 12px;position:relative}
+.tl2 .r1,.tl2 .r2,.tl2 .r3{display:flex;justify-content:space-between;align-items:flex-end}
+.tl2 .e{font-size:12.5px;line-height:1.1;color:var(--tinta2)}
+.tl2 .e b{display:block;font-size:20px;font-weight:400;font-style:italic;color:var(--tinta);background:none;padding:0;box-shadow:none}
+.tl2 .e.d{text-align:right}
+.tl2 .bar{position:relative;display:flex;height:16px;border-radius:999px;overflow:hidden;margin:8px 0 0}
+.tl2 .bar i{display:block}
+.tl2 .pin{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--papel)}
+.tl2 .r2{position:relative;height:36px;margin-top:3px}
+.tl2 .m{position:absolute;top:0;font-size:12.5px;line-height:1.1;color:var(--tinta2)}
+.tl2 .m b{font-size:16px;font-weight:400;font-style:italic;color:var(--tinta);background:none;padding:0;box-shadow:none}
+.tl2 .m.a{right:53.8%;text-align:right;padding-right:6px}
+.tl2 .m.b{left:46.2%;padding-left:6px}
+.tl2 .r3{margin-top:4px;font-size:13px;font-style:italic;color:var(--tinta2)}
+.cuerpo .stp{display:flex;gap:12px;margin:14px 0 18px}
+.cuerpo .stp .n{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--pc);color:var(--pc);display:flex;align-items:center;justify-content:center;font-style:italic;font-size:16px}
+.cuerpo .stp .tt{font-size:19px;font-style:italic;line-height:1.2;color:var(--tinta);margin:2px 0 6px;font-variation-settings:"opsz" 72}
+.cuerpo .st p{font-size:15.5px;line-height:1.55;margin:0 0 .5em}
+.cuerpo .fm{display:inline-block;font-size:14px;font-style:italic;background:color-mix(in srgb,var(--pc) 8%,var(--papel2));border:1px solid color-mix(in srgb,var(--pc) 25%,transparent);border-radius:10px;padding:6px 11px;margin:0 0 8px}
+.cuerpo .ex{display:flex;align-items:center;gap:6px;margin:4px 0 10px}
+.cuerpo .ex span{flex:1;border:1px solid var(--linea);border-radius:10px;padding:7px 6px;text-align:center;font-size:16px;line-height:1.2;background:var(--papel2)}
+.cuerpo .ex span:last-child{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 8%,var(--papel2))}
+.cuerpo .ex small{display:block;font-size:11px;color:var(--tinta2);font-style:italic;margin-top:2px}
+.cuerpo .ex i{color:var(--sepia);font-style:normal}
+.cuerpo .lema{margin:6px 0 14px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--d) 10%,var(--papel2));border:1px solid color-mix(in srgb,var(--d) 30%,transparent);font-size:17px;line-height:1.45;font-style:italic;color:var(--tinta);text-align:center}
+.cuerpo .mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 8px}
+.cuerpo .mini div{border:1px solid var(--linea);border-radius:12px;padding:10px 12px;background:var(--papel2);font-size:14px;line-height:1.4;color:var(--tinta2)}
+.cuerpo .mini b{display:block;font-size:19px;font-weight:400;font-style:italic;color:var(--pc);background:none;padding:0;box-shadow:none;margin-bottom:2px}
 .cuerpo .tin .th{font-size:24px;font-style:italic;color:var(--pc);margin:2px 0 12px}
 .cuerpo h2{margin-top:1.8em}
 #app[data-pil="d"] .cuerpo h2{font-size:25px;font-weight:400;font-style:italic;line-height:1.15;font-variation-settings:"opsz" 72;color:var(--pc,var(--tinta))}
@@ -585,30 +614,24 @@ P['dinero']={p:'d',t:'Dinero',k:'Capítulo I',lead:'Cómo ganarlo, cómo adminis
 </div><div class="tool tin" id=herr data-tool="reparto" style="--pc:var(--h)"><div class="k">✎ Herramienta</div><div class="th">Reparto del mes</div><div class="tb"></div></div><section class="rt rh" id="s3" style="--pc:var(--c-vida)"><div class="rt-i sc"><svg viewBox="0 0 240 150" role="img" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--c-disf) 22%,var(--papel2))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--c-fondo) 40%,var(--papel2))"/></linearGradient><clipPath id="g3c"><rect width="240" height="150" rx="24"/></clipPath></defs><g clip-path="url(#g3c)"><rect width="240" height="150" fill="url(#g3)"/><circle cx="150" cy="88" r="46" fill="var(--c-fondo)" fill-opacity=".18"/><circle cx="150" cy="88" r="32" fill="var(--c-fondo)"/><g stroke="var(--c-fondo)" stroke-width="2.4" fill="none"><path d="M182.3 77.5L191.8 74.4" /><path d="M177.5 68.0L185.6 62.1" /><path d="M170.0 60.5L175.9 52.4" /><path d="M160.5 55.7L163.6 46.2" /><path d="M150.0 54.0L150.0 44.0" /><path d="M139.5 55.7L136.4 46.2" /><path d="M130.0 60.5L124.1 52.4" /><path d="M122.5 68.0L114.4 62.1" /><path d="M117.7 77.5L108.2 74.4" /></g><g fill="var(--papel2)" opacity=".9"><ellipse cx="62" cy="26" rx="18" ry="6"/><ellipse cx="76" cy="21" rx="12" ry="6"/><ellipse cx="206" cy="30" rx="14" ry="5"/></g><path d="M196 18q4-5 8 0q4-5 8 0M214 34q3-4 6 0q3-4 6 0" stroke="var(--tinta)" stroke-width="1.6" fill="none"/><rect y="88" width="240" height="36" fill="var(--a)"/><g fill="var(--c-fondo)" fill-opacity=".75"><rect x="132" y="91" width="36" height="2.4" rx="1.2"/><rect x="138" y="96" width="24" height="2.4" rx="1.2"/><rect x="143" y="101" width="14" height="2.4" rx="1.2"/></g><g stroke="var(--papel)" stroke-opacity=".5" stroke-width="1.6" fill="none"><path d="M6 96q5-3 10 0t10 0M60 100q5-3 10 0t10 0M184 98q5-3 10 0t10 0M214 108q5-3 10 0"/></g><g stroke="var(--tinta)" stroke-width="1.7"><path d="M196 62V92" fill="none"/><path d="M198 64q18 10 20 26h-20Z" fill="var(--papel2)"/><path d="M194 70q-12 8-14 20h14Z" fill="var(--c-fondo)"/><path d="M178 94h44l-6 9h-32z" fill="var(--s)"/></g><path d="M0 124q60-16 120-6t120-4V150H0Z" fill="color-mix(in srgb,var(--c-fondo) 42%,var(--papel2))"/><path d="M0 136q70-14 140-6t100-2V150H0Z" fill="color-mix(in srgb,var(--c-fondo) 70%,var(--papel2))"/><g stroke="var(--tinta)" stroke-width="2"><path d="M34 138q8-34 -2-66" stroke="var(--h)" stroke-width="5" fill="none"/><path d="M32 72q-18-12-30-2q16-4 30 2Zm0 0q-4-20-22-22q14 8 22 22Zm0 0q14-18 32-14q-18 2-32 14Zm0 0q22-4 34 8q-18-8-34-8Zm0 0q-6-14 4-26q-1 14-4 26Z" fill="var(--d)"/><circle cx="31" cy="76" r="3.4" fill="var(--s)"/><circle cx="36" cy="79" r="3.2" fill="var(--s)"/></g><g transform="translate(0 24)" stroke="var(--tinta)" stroke-width="2"><path d="M96 138V86" fill="none"/><path d="M66 92a30 24 0 0 1 60 0Z" fill="var(--s)"/><path d="M66 92q8-12 14-20q-6 10-6 20ZM86 92q0-14-6-20q-2 0 0 0Z" fill="none"/><path d="M76 92q4-16 20-22q-4 10-8 22ZM96 92q-2-14 0-22q14 6 20 22Z" fill="var(--papel2)"/><path d="M66 92q3 6 10 0q4 6 10 0q4 6 10 0q4 6 10 0q4 6 10 0q4 6 10 0" fill="none" stroke-width="1.6"/></g><g stroke="var(--tinta)" stroke-width="1.8"><path d="M118 142l30-4l6 10l-30 4z" fill="var(--d)"/><path d="M122 143l24-3M126 147l24-3" stroke="var(--papel2)" stroke-width="1.6" fill="none"/></g></g><rect x=".75" y=".75" width="238.5" height="148.5" rx="23.5" fill="none" stroke="var(--tinta)" stroke-opacity=".18" stroke-width="1.5"/></svg></div><div class="k">Parte III</div><div class="rt-t" role="heading">Plan de retiro</div></section><div class="sec" style="--pc:var(--c-vida)"><p>Un <b>plan de retiro</b> tiene como objetivo construir el patrimonio necesario para que, llegado el momento, podamos <b>dejar de depender de nuestros ingresos laborales y disponer de mayor libertad sobre nuestro tiempo</b>. No se trata simplemente de ahorrar dinero para el futuro, sino de prepararnos económicamente para disfrutar de una nueva etapa de nuestra vida sin la obligación de seguir trabajando.</p>
 <p>Para conseguirlo, es fundamental comenzar a planificar con anticipación, aprovechando <b>el ahorro constante, las inversiones y el poder del interés compuesto</b> para acumular capital a lo largo de nuestra vida laboral.</p>
 <p>El propósito no es acumular la mayor cantidad de dinero posible, sino <b>alcanzar un patrimonio suficiente para financiar el estilo de vida que deseamos durante nuestra jubilación</b>, manteniendo nuestra independencia económica y la posibilidad de dedicar nuestro tiempo a lo que realmente disfrutamos.</p>
-<h2>Nuestro horizonte de inversión y jubilación</h2>
-<p>Nuestro plan de retiro toma como referencia <b>comenzar a realizar aportes sistemáticos a los 25 años y jubilarnos aproximadamente a los 60</b>, estableciendo un <b>período de acumulación de 35 años.</b></p>
-<p>Elegimos este horizonte porque representa una etapa laboral razonable que nos permite <b>aprovechar el tiempo y el interés compuesto para construir nuestro patrimonio</b>, sin necesidad de prolongar nuestra vida laboral más de lo deseado.</p>
-<ul><li><b>55 años — Jubilación anticipada:</b> una posibilidad si conseguimos acumular suficiente patrimonio antes de lo previsto.</li><li><b>60 años — Objetivo principal:</b> buscamos alcanzar la independencia económica y disponer de mayor libertad para disfrutar de nuestro tiempo.</li></ul>
-<p>Nuestro objetivo principal es <b>financiar aproximadamente 30 años de jubilación, desde los 60 hasta los 90 años</b>, contemplando también la posibilidad de vivir más tiempo. Estas edades son referencias de planificación, no fechas obligatorias. Podemos adaptar nuestro horizonte según nuestros ingresos, capacidad de ahorro, patrimonio acumulado y circunstancias personales.</p>
-<details><summary>La regla del 4% y el patrimonio objetivo</summary>
-<p>La <b>regla del 4%</b> es una referencia que nos permite estimar cuánto patrimonio necesitamos acumular para financiar nuestro estilo de vida durante la jubilación. Consiste en planificar un retiro inicial equivalente al 4% del patrimonio alcanzado.</p>
-<div class="formula">patrimonio objetivo = gastos anuales ÷ 0,04</div>
-<p>Por ejemplo, si queremos disponer de <b>USD 3.000 mensuales con el poder adquisitivo de hoy</b>, necesitaríamos USD 36.000 anuales, lo que equivale a un patrimonio objetivo de <b>USD 900.000 expresados en dólares actuales</b>.</p>
-<p>Como todavía faltan años para nuestra jubilación, debemos <b>ajustar ese patrimonio objetivo por la inflación estimada</b> hasta la fecha de retiro, para conservar el poder adquisitivo que deseamos. Una vez determinado el monto futuro, podemos calcular cuánto necesitamos invertir periódicamente utilizando nuestro horizonte de acumulación y una rentabilidad anual nominal estimada.</p>
-<h3>¿Cómo funciona el retiro del 4%?</h3>
-<p>Al jubilarnos, nuestro patrimonio permanece invertido con el objetivo de seguir generando rendimientos mientras financiamos nuestros gastos.</p>
-<ul><li><b>Primer año:</b> retiramos el 4% del patrimonio acumulado al comenzar la jubilación.</li><li><b>Años siguientes:</b> ajustamos por inflación el importe retirado el año anterior, en lugar de retirar automáticamente el 4% del saldo actualizado.</li><li><b>Rendimientos y capital:</b> los retiros pueden financiarse tanto con las ganancias de nuestras inversiones como con una parte del capital acumulado.</li></ul>
-<p><b>El objetivo no es conservar intacto nuestro patrimonio, sino utilizarlo para financiar nuestra jubilación durante aproximadamente 30 años.</b></p>
-<p class="nota">La regla del 4% no garantiza que el dinero alcance durante todo ese período. Por eso, es importante revisar periódicamente nuestra situación financiera y adaptar los retiros cuando las condiciones del mercado lo requieran. Finalmente, el patrimonio objetivo es una referencia, no un límite.</p>
-</details><details><summary>La ventaja de acumular capital anticipadamente</summary>
-<p>Aunque nuestro plan de retiro toma como referencia <b>comenzar a realizar aportes sistemáticos a los 25 años</b>, acumular capital antes de esa edad puede representar una ventaja importante. Si durante nuestros primeros años de generación de ingresos tenemos gastos reducidos, podemos aprovechar esa oportunidad para <b>construir una base de capital que continúe creciendo mediante el interés compuesto</b> durante los siguientes 35 años.</p>
-<p>Contar con ese capital inicial nos permitiría <b>reducir los aportes mensuales futuros, mantenerlos para acumular un patrimonio mayor o incluso adelantar nuestra jubilación</b>, dependiendo de los resultados de nuestras inversiones.</p>
-<h4>Capital inicial de USD 25.000</h4>
-<p>Comenzar con <b>USD 25.000 acumulados</b> representaría una ventaja considerable frente a partir desde cero. Este capital tendría 35 años para generar rendimientos compuestos, contribuyendo al crecimiento de nuestro patrimonio y reduciendo la dependencia de las aportaciones posteriores.</p>
-<h4>Capital inicial de USD 50.000</h4>
-<p>Alcanzar <b>USD 50.000 acumulados</b> supondría una ventaja todavía mayor. Al partir de una base más importante, el interés compuesto tendría un impacto potencial superior, permitiéndonos reducir más significativamente los aportes futuros o mantenerlos para acelerar la acumulación.</p>
-<p class="nota">Estos montos son referencias orientativas, no objetivos obligatorios. Lo importante es aprovechar nuestra juventud para adelantar parte del esfuerzo de acumulación, teniendo presente que los rendimientos no están garantizados.</p>
-</details></div><div class="tool tin" data-tool="retiro" style="--pc:var(--c-vida)"><div class="k">✎ Herramienta</div><div class="th">Calculadora de retiro</div><div class="tb"></div></div>`};
+<h2>Nuestro horizonte</h2>
+<p>Tomo como referencia <b>aportar desde los 25 años y jubilarme alrededor de los 60</b>: 35 años de acumulación que aprovechan el interés compuesto, sin alargar la vida laboral más de lo deseado.</p>
+<div class="tl2"><div class="r1"><div class="e"><b>25</b>empiezo</div><div class="e d"><b>90</b>fin del plan</div></div>
+<div class="bar"><i style="flex:35;background:var(--c-vida)"></i><i style="flex:30;background:var(--c-inv)"></i><span class="pin" style="left:46.2%"></span><span class="pin" style="left:53.8%"></span></div>
+<div class="r2"><div class="m a"><b>55</b><br>anticipada</div><div class="m b"><b>60</b><br>objetivo</div></div>
+<div class="r3"><span>Acumulo · 35 años</span><span>Jubilación · ~30 años</span></div></div>
+<p class="nota">Son referencias de planificación, no fechas obligatorias: se adaptan a mis ingresos, mi capacidad de ahorro y mis circunstancias.</p>
+<h2>La regla del 4%</h2>
+<p>Es la referencia que convierte mi estilo de vida en un número: <b>cuánto patrimonio necesito para vivir sin depender del trabajo.</b></p>
+<div class="stp"><span class="n">1</span><div><div class="tt">Fijo el objetivo</div><div class="fm">patrimonio objetivo = gastos anuales ÷ 0,04</div><div class="ex"><span>3.000<small>USD por mes</small></span><i>→</i><span>36.000<small>USD por año</small></span><i>→</i><span>900.000<small>USD objetivo de hoy</small></span></div><p>Lo ajusto por la inflación hasta mi retiro y con eso calculo cuánto invertir cada mes.</p></div></div>
+<div class="stp"><span class="n">2</span><div><div class="tt">Empiezo a retirar</div><p><b>Primer año:</b> retiro el 4% del patrimonio. <b>Años siguientes:</b> el mismo importe, ajustado por inflación. Se financia con los rendimientos y con una parte del capital.</p></div></div>
+<div class="lema">El objetivo no es conservar el patrimonio intacto, sino usarlo para financiar unos 30 años de jubilación.</div>
+<p class="nota">No garantiza que el dinero alcance: por eso reviso mi situación periódicamente y adapto los retiros según el mercado. El patrimonio objetivo es una referencia, no un límite.</p>
+<h2>Empezar antes de los 25</h2>
+<p>Con gastos bajos al comienzo, un capital inicial sigue creciendo los 35 años siguientes y permite <b>reducir los aportes, mantenerlos para llegar a más, o adelantar el retiro.</b></p>
+<div class="mini"><div><b>USD 25.000</b>una ventaja considerable frente a partir de cero.</div><div><b>USD 50.000</b>una ventaja todavía mayor: el interés compuesto pesa más.</div></div>
+<p class="nota">Son referencias orientativas; los rendimientos no están garantizados.</p>
+</div><div class="tool tin" data-tool="retiro" style="--pc:var(--c-vida)"><div class="k">✎ Herramienta</div><div class="th">Calculadora de retiro</div><div class="tb"></div></div>`};
 
 
 P['entrada']={p:'d',t:'Trabajos de entrada directa',k:'I · Dinero · Camino 1',h:`
