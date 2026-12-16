@@ -95,6 +95,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 .cuerpo .chr{font-size:14.5px;font-style:italic;color:var(--tinta2);margin:10px 2px 4px}
 .cuerpo .chr .grande{display:inline;font-size:20px;margin:0}
 .cuerpo .chr a{color:var(--s);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cuerpo .tin[data-tool="macros"]{padding:15px 14px 6px}
+.cuerpo .tin[data-tool="macros"] .th{font-size:21px;margin:1px 0 8px}
+.cuerpo .tin[data-tool="macros"] .campo{margin:0 0 10px;gap:2px}
+.cuerpo .tin[data-tool="macros"] .campo label{font-size:11.5px}
+.cuerpo .tin[data-tool="macros"] .campo input{font-size:19px;min-height:40px;padding:4px 2px}
+.cuerpo .tin[data-tool="macros"] .chips{gap:7px}
+.cuerpo .tin[data-tool="macros"] .chip{min-height:34px;padding:0 13px;font-size:14px}
+.cuerpo .tin[data-tool="macros"] .grande{font-size:28px}
+.cuerpo .tin[data-tool="macros"] .rbar{height:10px;margin:8px 0}
+.cuerpo .tin[data-tool="macros"] .res{min-height:0;padding:7px 0;font-size:15px}
+.cuerpo .tin[data-tool="macros"] .res span{font-size:15px}
+.cuerpo .tin[data-tool="macros"] .res output{font-size:17px}
 .cuerpo .tin[data-tool="vsalud"],.cuerpo .tin[data-tool="vsalud"] .th,.cuerpo .tin[data-tool="vsalud"] .grande{font-size:26px}
 .cuerpo .tin[data-tool="vsalud"] .chip{min-height:34px;padding:0 13px;font-size:14px}
 .cuerpo .tin[data-tool="vehiculos"]{padding:15px 14px 6px}
@@ -1172,7 +1184,7 @@ P['ciclismo']={p:'s',t:'Ciclismo',k:'II · Salud · Ejercicio',lead:'Continuo o 
 
 
 
-P['calorias']={p:'s',t:'Calcular necesidades calóricas',k:'II · Salud · Alimentación · 1',tool:'macros',toolT:'Calorías y macros',h:`
+P['calorias']={p:'s',t:'Calcular necesidades calóricas',k:'II · Salud · Alimentación · 1',h:`
 <p>Antes de elegir qué alimentos vas a consumir, primero necesitás saber <b>cuántas calorías y macronutrientes requiere tu cuerpo</b>. Este cálculo es el punto de partida para construir una dieta adaptada a tu objetivo.</p>
 <h3>Paso 1 · Definir tu objetivo</h3>
 <ul><li><b>Ganar masa muscular:</b> superávit calórico, consumir más calorías de las que gastás.</li><li><b>Perder grasa:</b> déficit calórico, consumir menos de las que gastás.</li><li><b>Recomposición corporal:</b> perder grasa de forma controlada mientras se mantiene o aumenta el músculo. Déficit pequeño o calorías cercanas al mantenimiento.</li></ul>
@@ -1192,6 +1204,8 @@ P['calorias']={p:'s',t:'Calcular necesidades calóricas',k:'II · Salud · Alime
 <div class="caja">1 g de proteína = 4 kcal · 1 g de carbohidratos = 4 kcal · 1 g de grasa = 9 kcal</div>
 <h3>Registrar la alimentación</h3>
 <p>Aplicaciones como <b>Fitia</b> permiten seguir calorías y macros con una amplia base de datos de alimentos. Registrar las primeras semanas es una de las mejores formas de aprender cuánto aporta lo que comés habitualmente.</p>
+<p class="nota">Uso el punto medio de cada rango de la guía: es una estimación de partida, que ajusto según cómo responda mi cuerpo.</p>
+<div class="tool tin" id="herr" data-tool="macros" style="--pc:var(--s)"><div class="k">✎ Herramienta</div><div class="th">Calorías y macros</div><div class="tb"></div></div>
 `};
 
 P['dieta']={p:'s',t:'Construir la dieta',k:'II · Salud · Alimentación · 2',h:`
@@ -1618,11 +1632,10 @@ macros(el){
   <div class="campo"><label>Nivel de actividad</label><div class="chips" id="mf"></div></div>
   <div class="campo"><label>Objetivo</label><div class="chips" id="mo"></div></div>
   <div class="err" id="me"></div></div>
-  <div id="mr"></div>
-  <p class="nota">Uso el punto medio de cada rango de la guía. Es una estimación de partida: ajustala según cómo responda tu cuerpo, y registrá en Fitia.</p>`;
+  <div id="mr"></div>`;
   let f=st.f,obj=st.obj;const q=s=>el.querySelector(s);
   function calc(){const w=num(q('#mp').value);S.set('macros',{peso:q('#mp').value,f,obj});const o=q('#mr'),er=q('#me');
-    if(!q('#mp').value.trim()){er.textContent='';o.innerHTML='<p class="lead">Escribí tu peso para calcular.</p>';return}
+    if(!q('#mp').value.trim()){er.textContent='';o.innerHTML='';return}
     if(isNaN(w)||w<30||w>250){er.textContent='Escribí un peso entre 30 y 250 kg.';o.innerHTML='';return}
     er.textContent='';
     const bas=w*22,gas=bas*num(f),kc=gas+num(obj),pg=w*1.8,gg=kc*.3/9,cg=(kc-pg*4-gg*9)/4;
