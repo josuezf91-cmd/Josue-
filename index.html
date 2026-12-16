@@ -247,12 +247,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 .cuerpo .tres b{background:none!important;box-shadow:none!important;padding:0!important;display:block;font-size:19px;font-style:italic;font-weight:300;color:var(--c);font-variation-settings:"opsz" 144;margin-bottom:4px}
 .cuerpo .tres p{margin:0;font-size:13.5px;line-height:1.3;color:var(--tinta2)}
 #app[data-pil="s"] .cuerpo .cats3{gap:8px}
-#app[data-pil="s"] .cuerpo .cats3 .cat2{padding:10px 11px 8px;border-radius:14px}
-#app[data-pil="s"] .cuerpo .cats3 .cat2 .ct{margin-bottom:5px}
-#app[data-pil="s"] .cuerpo .cats3 .cat2 svg{width:25px;height:25px;padding:5px}
-#app[data-pil="s"] .cuerpo .cats3 .cat2 .nm{font-size:16.5px;margin-bottom:3px}
-#app[data-pil="s"] .cuerpo .cats3 .cat2 .ds{font-size:12.5px;line-height:1.35}
-#app[data-pil="s"] .cuerpo .cats3 .cat2 .ar{padding-top:5px;font-size:12px}
+#app[data-pil="s"] .cuerpo .cats3 .cat2{padding:12px 13px 9px;border-radius:15px}
+#app[data-pil="s"] .cuerpo .cats3 .cat2 .ct{margin-bottom:7px}
+#app[data-pil="s"] .cuerpo .cats3 .cat2 svg{width:28px;height:28px;padding:6px}
+#app[data-pil="s"] .cuerpo .cats3 .cat2 .nm{font-size:18px;margin-bottom:4px}
+#app[data-pil="s"] .cuerpo .cats3 .cat2 .ds{font-size:13px;line-height:1.4}
+#app[data-pil="s"] .cuerpo .cats3 .cat2 .ar{padding-top:6px;font-size:12.5px}
 .cuerpo .snav{justify-content:safe center;overflow-x:auto;scrollbar-width:none;margin:4px calc(-1*(var(--tab) + 16px)) 0 -20px;padding:7px calc(var(--tab) + 16px) 7px 20px;box-shadow:0 -14px 0 var(--papel)}
 .cuerpo .snav::-webkit-scrollbar{display:none}
 @media(max-width:400px){.cuerpo .snav a{padding:0 10px;font-size:13.5px}.cuerpo .snav{gap:5px}}
@@ -592,8 +592,8 @@ html.lec .tab::after{content:"";position:absolute;inset:-3px 0 -3px -18px}
 /* menú */
 #bMenu svg{fill:none}
 .mx{position:fixed;inset:0;background:rgba(20,22,30,.42);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
-#menu{position:fixed;left:0;top:0;bottom:0;width:min(300px,82vw);background:var(--papel);z-index:61;padding:calc(env(safe-area-inset-top) + 26px) 18px 20px;transform:translateX(-102%);transition:transform .28s ease;box-shadow:6px 0 24px rgba(0,0,0,.18)}
-html.menu .mx{opacity:1;pointer-events:auto}html.menu #menu{transform:none}
+#menu{position:fixed;left:0;top:0;bottom:0;width:min(300px,82vw);background:var(--papel);z-index:61;padding:calc(env(safe-area-inset-top) + 26px) 18px 20px;transform:translateX(-102%);transition:transform .28s ease}
+html.menu .mx{opacity:1;pointer-events:auto}html.menu #menu{transform:none;box-shadow:6px 0 24px rgba(0,0,0,.18)}
 .mlg{display:flex;align-items:center;gap:12px;margin:0 4px 26px;font-size:21px;font-style:italic}
 #menu .it{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 12px;border-radius:12px;margin-bottom:6px;color:var(--tinta)}
 #menu .it svg{flex:none;width:26px;height:26px}
@@ -1567,7 +1567,7 @@ function render(){
   if(x&&x.tool)TOOLS[x.tool]($('#tool'));
   app.querySelectorAll('[data-tool]').forEach(d=>TOOLS[d.dataset.tool](d.querySelector('.tb')));
   document.documentElement.style.setProperty('--hh',($('#top').offsetHeight-1)+'px');
-  const sn=$('#snav');if(sn){const secs=['s1','s2','s3','s4'].map(i=>$('#'+i));const mark=()=>{let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*0.45)k=i+1});sn.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('on',k===i+1))};let ly=scrollY;window.onscroll=()=>{mark();const y=scrollY;if(y>ly+6&&y>240)sn.classList.add('off');else if(y<ly-6)sn.classList.remove('off');ly=y};mark()}else window.onscroll=null;
+  const sn=$('#snav');if(sn){const secs=['s1','s2','s3','s4'].map(i=>$('#'+i));const mark=()=>{let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*0.45)k=i+1});sn.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('on',k===i+1))};let ly=scrollY;window.onscroll=()=>{mark();const y=scrollY;const hh=$('#top').offsetHeight;const stuck=sn.getBoundingClientRect().top<=hh+2;if(!stuck)sn.classList.remove('off');else if(y>ly+6)sn.classList.add('off');else if(y<ly-6)sn.classList.remove('off');ly=y};mark()}else window.onscroll=null;
   document.title=x?x.t+' · Josué':id==='proyectos'?'Proyectos · Josué':'Josué';
   document.documentElement.classList.toggle('proy',id==='proyectos');if(id==='proyectos')$('#miga').textContent='Proyectos';
   document.querySelectorAll('#menu .it').forEach(b=>b.classList.toggle('on',(b.dataset.m==='proyectos')===(id==='proyectos')));menu(false);
