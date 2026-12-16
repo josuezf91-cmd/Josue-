@@ -20,7 +20,7 @@ html.noche{--papel:#15130F;--papel2:#1E1B16;--tinta:#EDE6D6;--tinta2:#A8A08F;--s
 html,body{margin:0;background:var(--papel);color:var(--tinta)}
 body{font-family:'Fraunces',Georgia,serif;font-size:17px;line-height:1.6;font-variation-settings:"opsz" 14;min-height:100vh;transition:background .3s,color .3s}
 a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .cuerpo p b{font-weight:inherit;background:linear-gradient(transparent 55%,color-mix(in srgb,var(--pc) 26%,transparent) 55%);padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -75,12 +75,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cuerpo .ruta3 .tb{position:relative}
 .cuerpo .ruta3 .tb:before{content:"";position:absolute;left:15px;top:30px;bottom:34px;border-left:1.5px dashed color-mix(in srgb,var(--pc) 55%,transparent)}
 .cuerpo .ruta3 .rs{display:flex;gap:12px;margin:0 0 12px}
-.cuerpo .ruta3 .n{flex:none;width:31px;height:31px;border-radius:50%;background:var(--papel);border:1.5px solid var(--pc);color:var(--pc);display:flex;align-items:center;justify-content:center;font:italic 16px 'Fraunces',serif;position:relative;padding:0;cursor:pointer}
-.cuerpo .ruta3 .n.ok{background:var(--pc);color:var(--papel)}
+.cuerpo .ruta3 .n{flex:none;width:31px;height:31px;border-radius:50%;background:var(--papel);border:1.5px solid var(--pc);color:var(--pc);display:flex;align-items:center;justify-content:center;font:italic 16px 'Fraunces',serif;position:relative;padding:0}
 .cuerpo .ruta3 .bx{flex:1;border:1px solid color-mix(in srgb,var(--pc) 30%,var(--linea));border-radius:14px;padding:11px 13px 9px;background:color-mix(in srgb,var(--pc) 6%,var(--papel2));text-decoration:none!important;color:var(--tinta)!important;cursor:pointer}
 .cuerpo .ruta3 .bx i{display:block;font-size:19px;line-height:1.15;margin-bottom:4px}
 .cuerpo .ruta3 .bx span{display:block;font-size:13.5px;line-height:1.42;color:var(--tinta2)}
 .cuerpo .ruta3 .bx em{display:block;text-align:right;font-size:13px;color:var(--sepia);margin-top:5px}
+.cuerpo .tin[data-tool="salud"]{padding:14px 14px 8px}
+.cuerpo .tin[data-tool="salud"] .th{font-size:21px;margin:1px 0 8px}
+.cuerpo .chq{display:grid;gap:8px;margin:4px 0 2px}
+.cuerpo .cq{display:flex;align-items:center;gap:10px;border:1px solid var(--linea);border-radius:14px;padding:8px 10px;background:var(--papel2)}
+.cuerpo .cq.si{border-color:color-mix(in srgb,var(--c) 45%,var(--linea))}
+.cuerpo .cq .ic{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.cuerpo .cq .ic svg{width:16px;height:16px}
+.cuerpo .cq .q{flex:1;font-size:15px;line-height:1.2;font-style:italic}
+.cuerpo .cq .sg{flex:none;display:flex;border:1.5px solid var(--linea);border-radius:999px;overflow:hidden}
+.cuerpo .cq .sg button{border:0;background:none;font:inherit;font-size:13px;padding:6px 9px;color:var(--tinta2);cursor:pointer;min-height:32px}
+.cuerpo .cq .sg button.on{background:var(--c);color:var(--papel)}
+.cuerpo .cq .sg button.on.no{background:color-mix(in srgb,var(--tinta) 9%,transparent);color:var(--tinta2)}
+.cuerpo .chr{font-size:14.5px;font-style:italic;color:var(--tinta2);margin:10px 2px 4px}
+.cuerpo .chr .grande{display:inline;font-size:20px;margin:0}
+.cuerpo .chr a{color:var(--s);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cuerpo .tin[data-tool="vsalud"],.cuerpo .tin[data-tool="vsalud"] .th,.cuerpo .tin[data-tool="vsalud"] .grande{font-size:26px}
 .cuerpo .tin[data-tool="vsalud"] .chip{min-height:34px;padding:0 13px;font-size:14px}
 .cuerpo .tin[data-tool="vehiculos"]{padding:15px 14px 6px}
@@ -983,7 +997,6 @@ P['salud']={p:'s',t:'Salud',k:'Capítulo II',lead:'Ejercicio, alimentación y su
 <div class="sub">Cómo la entreno</div>
 <div class="cats3"><a class="cat2 " data-go="running" style="--c:var(--s)"><span class="ct"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg></span><b class="nm">Running</b><span class="ds">Accesible, sin equipamiento ni horarios fijos.</span><span class="ar">Ver →</span></a><a class="cat2 " data-go="natacion" style="--c:var(--s)"><span class="ct"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17q3-2 6 0t6 0 6 0M3 21q3-2 6 0t6 0 6 0M8 12l4-4 4 2M15 6a1.6 1.6 0 1 0 0 .1"/></svg></span><b class="nm">Natación</b><span class="ds">Ritmo, distancia y respiración coordinada.</span><span class="ar">Ver →</span></a><a class="cat2 w" data-go="ciclismo" style="--c:var(--s)"><span class="ct"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M9 8H7"/></svg></span><b class="nm">Ciclismo</b><span class="ds">Continuo o por intervalos, con poco impacto.</span><span class="ar">Ver →</span></a></div>
 </div>
-<div class="tool tin" data-tool="vsalud" style="--pc:var(--s)"><div class="k">✎ Herramienta</div><div class="th">Lo que hago hoy</div><div class="tb"></div></div>
 
 <section class="rt rh" id="s2" style="--pc:var(--h)"><div class="rt-i sc"><svg viewBox="0 0 240 150" role="img" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--h) 20%,var(--papel2))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--c-fondo) 40%,var(--papel2))"/></linearGradient><clipPath id="a1c"><rect width="240" height="150" rx="24"/></clipPath></defs><g clip-path="url(#a1c)"><rect width="240" height="150" fill="url(#a1)"/>
 <rect x="150" y="14" width="64" height="52" rx="6" fill="var(--a)" fill-opacity=".28" stroke="var(--tinta)" stroke-width="1.8"/><path d="M182 14V66M150 40H214" stroke="var(--tinta)" stroke-width="1.6"/><circle cx="196" cy="28" r="7" fill="var(--c-fondo)"/>
@@ -1033,6 +1046,7 @@ P['salud']={p:'s',t:'Salud',k:'Capítulo II',lead:'Ejercicio, alimentación y su
 <div class="nh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9 8l6 8"/></svg></span><div class="cu"><div class="hr">Antes de acostarme</div><div class="tt">Magnesio</div><p>Ayuda a conciliar el sueño. Por la alimentación actual es difícil llegar a los niveles necesarios, y una buena suplementación puede ayudar. <a data-go="suplementos">Ver Suplementación</a>.</p></div></div>
 <div class="nh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2M4 4l16 16"/></svg></span><div class="cu"><div class="hr">Ya de noche</div><div class="tt">Sin luces ni pantallas</div><p>El reloj interno indica si es de día o de noche, y de noche dejamos de segregar cortisol. La <b>luz azul</b> le hace creer al cerebro que es de día. Conviene evitarla y usar filtros.</p></div></div></div>
 </div>
+<div class="tool tin" data-tool="salud" style="--pc:var(--s)"><div class="k">✎ Herramienta</div><div class="th">Cómo voy con mi salud</div><div class="tb"></div></div>
 `};
 
 
@@ -1472,12 +1486,17 @@ retiro(el){
 },
 ruta(el){
   const pasos=[['Calcular','calorias','Cuántas calorías y cuántos gramos de proteínas, carbohidratos y grasas necesita el cuerpo según el objetivo.'],['Construir la dieta','dieta','Elegir los alimentos que cubren esas necesidades, conociendo las fuentes de cada macronutriente.'],['Suplementación','suplementos','Qué suplementos tienen evidencia, cuándo son útiles y por qué son un complemento y no un reemplazo.']];
-  const st=S.get('ruta',{v:[false,false,false]});
-  const auto=()=>{const m=S.get('macros',null);return !!(m&&m.peso)};
+  el.innerHTML=pasos.map((p,i)=>`<div class="rs"><span class="n">${i+1}</span><a class="bx" data-go="${p[1]}"><i>${p[0]}</i><span>${p[2]}</span><em>Ver →</em></a></div>`).join('');
+},
+salud(el){
+  const IC={e:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>`,d:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2 3-6 3-6 9a6 6 0 0 0 12 0c0-6-4-6-6-9Z"/><path d="M12 21v-8"/></svg>`,s:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>`};
+  const Q=[['e','¿Hago ejercicio físico?','var(--s)','hacer ejercicio','s1'],['d','¿Llevo mi dieta?','var(--h)','llevar mi dieta','s2'],['s','¿Cuido mi sueño?','var(--c-vida)','cuidar mi sueño','s3']];
+  const st=S.get('salud',{e:false,d:false,s:false});
   function draw(){
-    const v=pasos.map((p,i)=>i===0?(auto()||st.v[0]):st.v[i]);
-    el.innerHTML=pasos.map((p,i)=>`<div class="rs"><button class="n${v[i]?' ok':''}" data-i="${i}" aria-label="Marcar como hecho">${v[i]?'✓':i+1}</button><a class="bx" data-go="${p[1]}"><i>${p[0]}</i><span>${p[2]}</span><em>Ver →</em></a></div>`).join('');
-    el.querySelectorAll('.n').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;st.v[i]=!(i===0?(auto()||st.v[0]):st.v[i]);S.set('ruta',st);draw()})}
+    const n=Q.filter(q=>st[q[0]]).length,f=Q.filter(q=>!st[q[0]]);
+    el.innerHTML=`<div class="chq">${Q.map(q=>`<div class="cq${st[q[0]]?' si':''}" style="--c:${q[2]}"><span class="ic">${IC[q[0]]}</span><span class="q">${q[1]}</span><span class="sg"><button data-k="${q[0]}" data-v="1" class="${st[q[0]]?'on':''}">Sí</button><button data-k="${q[0]}" data-v="0" class="${st[q[0]]?'':'on no'}">Todavía no</button></span></div>`).join('')}</div>
+    <div class="chr"><span class="grande">${n} de 3</span>${f.length&&n?` · Me falta: ${f.map(q=>`<a data-sc="${q[4]}">${q[3]}</a>`).join(', ')}.`:''}</div>`;
+    el.querySelectorAll('.sg button').forEach(b=>b.onclick=()=>{st[b.dataset.k]=b.dataset.v==='1';S.set('salud',st);draw()})}
   draw();
 },
 vsalud(el){
