@@ -71,15 +71,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cuerpo .nh p{font-size:15px;line-height:1.55;margin:0}
 .cuerpo .nh a{color:var(--c-vida);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cuerpo .tiles div:last-child:nth-child(odd){grid-column:1/-1}
-.cuerpo .tin[data-tool="vsalud"],.cuerpo .tin[data-tool="ruta"]{padding:15px 14px 8px}
-.cuerpo .tin[data-tool="vsalud"] .th,.cuerpo .tin[data-tool="ruta"] .th{font-size:21px;margin:1px 0 8px}
-.cuerpo .tin[data-tool="vsalud"] .grande{font-size:26px}
+.cuerpo .ruta3{position:relative;margin:12px 0 4px}
+.cuerpo .ruta3 .tb{position:relative}
+.cuerpo .ruta3 .tb:before{content:"";position:absolute;left:15px;top:30px;bottom:34px;border-left:1.5px dashed color-mix(in srgb,var(--pc) 55%,transparent)}
+.cuerpo .ruta3 .rs{display:flex;gap:12px;margin:0 0 12px}
+.cuerpo .ruta3 .n{flex:none;width:31px;height:31px;border-radius:50%;background:var(--papel);border:1.5px solid var(--pc);color:var(--pc);display:flex;align-items:center;justify-content:center;font:italic 16px 'Fraunces',serif;position:relative;padding:0;cursor:pointer}
+.cuerpo .ruta3 .n.ok{background:var(--pc);color:var(--papel)}
+.cuerpo .ruta3 .bx{flex:1;border:1px solid color-mix(in srgb,var(--pc) 30%,var(--linea));border-radius:14px;padding:11px 13px 9px;background:color-mix(in srgb,var(--pc) 6%,var(--papel2));text-decoration:none!important;color:var(--tinta)!important;cursor:pointer}
+.cuerpo .ruta3 .bx i{display:block;font-size:19px;line-height:1.15;margin-bottom:4px}
+.cuerpo .ruta3 .bx span{display:block;font-size:13.5px;line-height:1.42;color:var(--tinta2)}
+.cuerpo .ruta3 .bx em{display:block;text-align:right;font-size:13px;color:var(--sepia);margin-top:5px}
+.cuerpo .tin[data-tool="vsalud"],.cuerpo .tin[data-tool="vsalud"] .th,.cuerpo .tin[data-tool="vsalud"] .grande{font-size:26px}
 .cuerpo .tin[data-tool="vsalud"] .chip{min-height:34px;padding:0 13px;font-size:14px}
-.cuerpo .tin[data-tool="ruta"] .rprog{font-size:15px;font-style:italic;color:var(--pc);margin:0 0 4px}
-.cuerpo .tin[data-tool="ruta"] .rst{border-bottom:1px solid var(--linea);padding:2px 0 8px}
-.cuerpo .tin[data-tool="ruta"] .rst:last-of-type{border:0}
-.cuerpo .tin[data-tool="ruta"] .rd{margin:-4px 0 4px 42px;font-size:13.5px;line-height:1.42;color:var(--tinta2)}
-.cuerpo .tin[data-tool="ruta"] .rst a{display:block;margin:0 0 2px 42px;font-size:13.5px;font-style:italic;color:var(--pc)}
 .cuerpo .tin[data-tool="vehiculos"]{padding:15px 14px 6px}
 .cuerpo .tin[data-tool="vehiculos"] .th{font-size:21px;margin:1px 0 8px}
 .cuerpo .tin[data-tool="vehiculos"] .campo{flex-direction:row;align-items:center;gap:10px;margin:0 0 10px}
@@ -1009,7 +1012,7 @@ P['salud']={p:'s',t:'Salud',k:'Capítulo II',lead:'Ejercicio, alimentación y su
 <h2>Cómo organizar la alimentación</h2>
 <p>Sigue un proceso en tres etapas:</p>
 </div>
-<div class="tool tin" data-tool="ruta" style="--pc:var(--h)"><div class="k">✎ Herramienta</div><div class="th">Mi ruta de alimentación</div><div class="tb"></div></div>
+<div class="ruta3" data-tool="ruta" style="--pc:var(--h)"><div class="tb"></div></div>
 
 <section class="rt rh" id="s3" style="--pc:var(--c-vida)"><div class="rt-i sc"><svg viewBox="0 0 240 150" role="img" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="u1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c-vida)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--c-vida) 62%,var(--papel2))"/></linearGradient><clipPath id="u1c"><rect width="240" height="150" rx="24"/></clipPath></defs><g clip-path="url(#u1c)"><rect width="240" height="150" fill="url(#u1)"/>
 <circle cx="188" cy="40" r="24" fill="var(--c-fondo)" fill-opacity=".25"/><path d="M196 24a18 18 0 1 0 8 30a15 15 0 0 1-8-30Z" fill="var(--c-fondo)"/>
@@ -1468,15 +1471,13 @@ retiro(el){
   calc();ver(pg);
 },
 ruta(el){
-  const pasos=[['Calculé mis calorías y macros','calorias','Cuántas calorías y cuántos gramos de proteínas, carbohidratos y grasas necesita el cuerpo según el objetivo.'],['Armé mi dieta','dieta','Elegir los alimentos que cubren esas necesidades, conociendo las fuentes de cada macronutriente.'],['Definí mi suplementación','suplementos','Qué suplementos tienen evidencia, cuándo son útiles y por qué son un complemento y no un reemplazo.']];
+  const pasos=[['Calcular','calorias','Cuántas calorías y cuántos gramos de proteínas, carbohidratos y grasas necesita el cuerpo según el objetivo.'],['Construir la dieta','dieta','Elegir los alimentos que cubren esas necesidades, conociendo las fuentes de cada macronutriente.'],['Suplementación','suplementos','Qué suplementos tienen evidencia, cuándo son útiles y por qué son un complemento y no un reemplazo.']];
   const st=S.get('ruta',{v:[false,false,false]});
   const auto=()=>{const m=S.get('macros',null);return !!(m&&m.peso)};
   function draw(){
-    const v=pasos.map((p,i)=>i===0?(auto()||st.v[0]):st.v[i]),n=v.filter(Boolean).length;
-    el.innerHTML=`<div class="rprog">${n} de ${pasos.length}</div>
-    ${pasos.map((p,i)=>`<div class="rst"><button class="check${v[i]?' on':''}" data-i="${i}" style="border:0"><span class="box">${v[i]?'✓':''}</span><span class="tx">${p[0]}</span></button><div class="rd">${p[2]}</div><a data-go="${p[1]}">${v[i]?'Volver a verlo →':'Ver →'}</a></div>`).join('')}
-    ${n===pasos.length?'<div class="sellito">Alimentación lista</div>':''}`;
-    el.querySelectorAll('.check').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;st.v[i]=!(i===0?(auto()||st.v[0]):st.v[i]);S.set('ruta',st);draw()})}
+    const v=pasos.map((p,i)=>i===0?(auto()||st.v[0]):st.v[i]);
+    el.innerHTML=pasos.map((p,i)=>`<div class="rs"><button class="n${v[i]?' ok':''}" data-i="${i}" aria-label="Marcar como hecho">${v[i]?'✓':i+1}</button><a class="bx" data-go="${p[1]}"><i>${p[0]}</i><span>${p[2]}</span><em>Ver →</em></a></div>`).join('');
+    el.querySelectorAll('.n').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;st.v[i]=!(i===0?(auto()||st.v[0]):st.v[i]);S.set('ruta',st);draw()})}
   draw();
 },
 vsalud(el){
