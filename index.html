@@ -46,6 +46,40 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cuerpo .tin{padding:20px 18px 12px;border:1.5px solid color-mix(in srgb,var(--pc) 38%,transparent);border-radius:20px;background:color-mix(in srgb,var(--pc) 5%,transparent);scroll-margin-top:110px;margin:34px 0 8px}
 .cuerpo .rh{margin:64px 0 18px}
 .cuerpo .rh .rt-t{margin-bottom:6px}
+
+#app[data-pil="s"] .cuerpo h2{font-size:26px;font-weight:300;font-style:italic;line-height:1.15;margin:30px 0 10px;font-variation-settings:"opsz" 144;color:var(--tinta)}
+.cuerpo .bl{margin:6px 0 4px}
+.cuerpo .bl div{padding:7px 0 7px 16px;border-bottom:1px solid var(--linea);position:relative;font-size:14.5px;line-height:1.45;color:var(--tinta2)}
+.cuerpo .bl div:before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--pc)}
+.cuerpo .bl b{display:block;font-weight:400;font-style:italic;font-size:16.5px;color:var(--tinta);background:none;box-shadow:none;padding:0;margin-bottom:0}
+.cuerpo .sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pc);margin:20px 0 8px}
+.cuerpo .cats3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.cuerpo .cats3 .cat2.w{grid-column:1/-1}
+.cuerpo .cat2 .ct{margin-bottom:8px}
+.cuerpo .tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}
+.cuerpo .tiles div{border:1px solid var(--linea);border-radius:14px;padding:11px 12px;background:var(--papel2);font-size:13px;line-height:1.4;color:var(--tinta2)}
+.cuerpo .tiles b{display:block;font-weight:400;font-style:italic;font-size:16px;line-height:1.2;color:var(--tinta);background:none;box-shadow:none;padding:0;margin-bottom:4px}
+.cuerpo .tiles svg{width:26px;height:26px;padding:5px;box-sizing:border-box;border-radius:50%;background:color-mix(in srgb,var(--pc) 14%,transparent);color:var(--pc);margin-bottom:7px;display:block}
+.cuerpo .noche{position:relative;margin:12px 0 4px;padding-left:4px}
+.cuerpo .noche:before{content:"";position:absolute;left:19px;top:18px;bottom:18px;width:2px;background:linear-gradient(var(--c-fondo),var(--c-vida));border-radius:2px;opacity:.6}
+.cuerpo .nh{display:flex;gap:14px;margin:0 0 20px;position:relative}
+.cuerpo .nh .ic{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c-vida);color:var(--papel);display:flex;align-items:center;justify-content:center;position:relative}
+.cuerpo .nh .ic svg{width:17px;height:17px}
+.cuerpo .nh .cu{flex:1}
+.cuerpo .nh .hr{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-vida);margin:3px 0 2px}
+.cuerpo .nh .tt{font-size:20px;font-style:italic;line-height:1.15;margin-bottom:5px;font-variation-settings:"opsz" 72}
+.cuerpo .nh p{font-size:15px;line-height:1.55;margin:0}
+.cuerpo .nh a{color:var(--c-vida);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cuerpo .tiles div:last-child:nth-child(odd){grid-column:1/-1}
+.cuerpo .tin[data-tool="vsalud"],.cuerpo .tin[data-tool="ruta"]{padding:15px 14px 8px}
+.cuerpo .tin[data-tool="vsalud"] .th,.cuerpo .tin[data-tool="ruta"] .th{font-size:21px;margin:1px 0 8px}
+.cuerpo .tin[data-tool="vsalud"] .grande{font-size:26px}
+.cuerpo .tin[data-tool="vsalud"] .chip{min-height:34px;padding:0 13px;font-size:14px}
+.cuerpo .tin[data-tool="ruta"] .rprog{font-size:15px;font-style:italic;color:var(--pc);margin:0 0 4px}
+.cuerpo .tin[data-tool="ruta"] .rst{border-bottom:1px solid var(--linea);padding:2px 0 8px}
+.cuerpo .tin[data-tool="ruta"] .rst:last-of-type{border:0}
+.cuerpo .tin[data-tool="ruta"] .rd{margin:-4px 0 4px 42px;font-size:13.5px;line-height:1.42;color:var(--tinta2)}
+.cuerpo .tin[data-tool="ruta"] .rst a{display:block;margin:0 0 2px 42px;font-size:13.5px;font-style:italic;color:var(--pc)}
 .cuerpo .tin[data-tool="vehiculos"]{padding:15px 14px 6px}
 .cuerpo .tin[data-tool="vehiculos"] .th{font-size:21px;margin:1px 0 8px}
 .cuerpo .tin[data-tool="vehiculos"] .campo{flex-direction:row;align-items:center;gap:10px;margin:0 0 10px}
@@ -903,38 +937,102 @@ P['cdatos']={p:'d',t:'Ciencia de datos',k:'I · Dinero · Carrera profesional',h
 `};
 
 // ===== II · SALUD =====
-P['salud']={p:'s',t:'Salud',k:'Capítulo II',lead:'Ejercicio, alimentación y sueño.',kids:['ejercicio','alimentacion','sueno']};
+P['salud']={p:'s',t:'Salud',k:'Capítulo II',lead:'Ejercicio, alimentación y sueño.',kids:['gimnasio','calistenia','running','natacion','ciclismo','calorias','dieta','suplementos'],h:`
 
-P['ejercicio']={p:'s',t:'Ejercicio físico',k:'II · Salud',lead:'Fuerza y capacidad cardiorrespiratoria.',kids:['gimnasio','calistenia','running','natacion','ciclismo'],tool:'vsalud',toolT:'Lo que hago hoy',h:`
-<p>El ejercicio es uno de los pilares de la salud. El cuerpo se adapta a los estímulos que recibe y, con entrenamiento, se vuelve más fuerte, resistente y capaz, tanto en el día a día como en el deporte.</p>
-<p>Me enfoco en dos capacidades: la <b>fuerza e hipertrofia</b>, para construir un cuerpo más fuerte y con más músculo, y la <b>capacidad cardiorrespiratoria</b>, para sostener esfuerzos largos. Juntas dan un físico equilibrado y funcional, preparado para el gimnasio y para deportes como el fútbol, el boxeo o las artes marciales.</p>
+<p>La salud se sostiene en tres hábitos que se refuerzan entre sí: moverme, comer bien y dormir bien. Cada uno es una parte de esta página.</p>
+<nav class="snav" id="snav"><a data-sc="s1" style="--pc:var(--s)">Ejercicio</a><a data-sc="s2" style="--pc:var(--h)">Alimentación</a><a data-sc="s3" style="--pc:var(--c-vida)">Sueño</a></nav>
 
+<section class="rt rh" id="s1" style="--pc:var(--s)"><div class="rt-i sc"><svg viewBox="0 0 240 150" role="img" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="e1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--s) 22%,var(--papel2))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--c-fondo) 35%,var(--papel2))"/></linearGradient><clipPath id="e1c"><rect width="240" height="150" rx="24"/></clipPath></defs><g clip-path="url(#e1c)"><rect width="240" height="150" fill="url(#e1)"/>
+<circle cx="170" cy="62" r="40" fill="var(--c-fondo)" fill-opacity=".2"/><circle cx="170" cy="62" r="26" fill="var(--c-fondo)"/>
+<g fill="var(--papel2)" opacity=".9"><ellipse cx="46" cy="28" rx="20" ry="6.5"/><ellipse cx="62" cy="23" rx="13" ry="6.5"/><ellipse cx="204" cy="26" rx="14" ry="5"/></g>
+<path d="M0 96V78q30-22 66-8t60-4t60 10t54-6V96Z" fill="var(--s)" fill-opacity=".3"/>
+<path d="M0 100V90q40-18 84-6t82 2t74-4V100Z" fill="var(--s)" fill-opacity=".55"/>
+<rect y="98" width="240" height="52" fill="var(--s)"/><rect y="98" width="240" height="4" fill="var(--tinta)" fill-opacity=".22"/>
+<path d="M0 118H240M0 134H240" stroke="var(--papel)" stroke-width="1.6" stroke-opacity=".6" stroke-dasharray="10 8"/>
+<ellipse cx="120" cy="128" rx="78" ry="6" fill="#000" fill-opacity=".25"/>
+<g stroke="var(--tinta)" stroke-width="2"><rect x="46" y="104" width="148" height="7" rx="3.5" fill="var(--papel2)"/>
+<rect x="56" y="82" width="12" height="52" rx="4" fill="var(--tinta)"/><rect x="70" y="88" width="10" height="40" rx="3" fill="var(--c-vida)"/><rect x="82" y="94" width="8" height="28" rx="3" fill="var(--c-fondo)"/>
+<rect x="172" y="82" width="12" height="52" rx="4" fill="var(--tinta)"/><rect x="160" y="88" width="10" height="40" rx="3" fill="var(--c-vida)"/><rect x="150" y="94" width="8" height="28" rx="3" fill="var(--c-fondo)"/></g>
+<g stroke="var(--tinta)" stroke-width="2"><path d="M208 134q-10-2-10-12q0-10 10-12q10 2 10 12q0 10-10 12Z" fill="var(--c-fondo)"/><path d="M200 110q8-8 16 0" fill="none"/></g>
+</g><rect x=".75" y=".75" width="238.5" height="148.5" rx="23.5" fill="none" stroke="var(--tinta)" stroke-opacity=".18" stroke-width="1.5"/></svg></div><div class="k">Parte I</div><div class="rt-t" role="heading">Ejercicio físico</div></section>
+<div class="sec" style="--pc:var(--s)">
+<p>El ejercicio es uno de los pilares de la salud. El cuerpo se adapta a los estímulos que recibe y, con entrenamiento, se vuelve <b>más fuerte, resistente y capaz</b>, tanto en el día a día como en el deporte.</p>
+<p>Me enfoco en dos capacidades: la <b>fuerza e hipertrofia</b> y la <b>capacidad cardiorrespiratoria</b>. Juntas dan un físico equilibrado y funcional, preparado para el gimnasio y para deportes como el fútbol, el boxeo o las artes marciales.</p>
 <h2>Fuerza</h2>
 <p>Entrenar fuerza es aplicar una resistencia para que el cuerpo se adapte y se vuelva más fuerte. No es solo para ganar músculo: es de las formas de ejercicio con más impacto en la salud, y debería estar en cualquier plan.</p>
-<div class="k" style="margin:4px 0 4px">Beneficios</div>
-<details><summary>Más músculo y más fuerza</summary><p>Mover más carga con menos esfuerzo, en el deporte y en la vida diaria.</p></details>
-<details><summary>Huesos y articulaciones</summary><p>Más densidad ósea y tendones y ligamentos más fuertes.</p></details>
-<details><summary>Composición corporal</summary><p>El músculo eleva un poco el gasto diario y facilita perder grasa.</p></details>
-<details><summary>Menos lesiones</summary><p>Un cuerpo fuerte soporta mejor las cargas.</p></details>
-<details><summary>Salud y longevidad</summary><p>Mejor control de la glucosa y salud cardiovascular, y más autonomía al envejecer.</p></details>
-<details><summary>Cabeza</summary><p>Menos estrés, más autoestima, disciplina y constancia.</p></details>
-<div class="k entreno">Cómo la entreno</div>
-<a class="ir" data-go="gimnasio"><span>Gimnasio<small>Cargas progresivas y controladas, con máquinas y pesos libres.</small></span><span class="ar">→</span></a>
-<a class="ir" data-go="calistenia"><span>Calistenia<small>El peso corporal como resistencia: flexiones, dominadas, fondos.</small></span><span class="ar">→</span></a>
+<div class="bl">
+<div><b>Más músculo y más fuerza</b>Mover más carga con menos esfuerzo, en el deporte y en la vida diaria.</div>
+<div><b>Huesos y articulaciones</b>Más densidad ósea y tendones y ligamentos más fuertes.</div>
 
+
+<div><b>Salud y longevidad</b>Mejor control de la glucosa y salud cardiovascular, y más autonomía al envejecer.</div>
+</div>
+<div class="sub">Cómo la entreno</div>
+<div class="cats3"><a class="cat2 " data-go="gimnasio" style="--c:var(--s)"><span class="ct"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span><b class="nm">Gimnasio</b><span class="ds">Cargas progresivas y controladas, con máquinas y pesos libres.</span><span class="ar">Ver →</span></a><a class="cat2 " data-go="calistenia" style="--c:var(--s)"><span class="ct"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 8l-3 6 3 2v5M12 8l3 4h3M9 14l-3 1"/></svg></span><b class="nm">Calistenia</b><span class="ds">El peso corporal como resistencia: flexiones, dominadas, fondos.</span><span class="ar">Ver →</span></a></div>
 <h2>Capacidad cardiorrespiratoria</h2>
 <p>Es la capacidad del cuerpo para captar oxígeno, transportarlo y usarlo durante el esfuerzo. Cuanto mayor es, menos cuesta una misma tarea y más tiempo se sostiene sin fatiga.</p>
-<div class="k" style="margin:4px 0 4px">Beneficios</div>
-<details><summary>Corazón</summary><p>Bombea más sangre por latido y baja el riesgo cardiovascular.</p></details>
-<details><summary>Resistencia</summary><p>Aguantar más antes de cansarse, en el deporte y en el día.</p></details>
-<details><summary>Metabolismo</summary><p>Mejor sensibilidad a la insulina y perfil lipídico.</p></details>
-<details><summary>Peso</summary><p>Sube el gasto energético y complementa al entrenamiento de fuerza.</p></details>
-<details><summary>Cabeza y descanso</summary><p>Menos estrés y ansiedad, mejor sueño.</p></details>
-<div class="k entreno">Cómo la entreno</div>
-<a class="ir" data-go="running"><span>Running<small>Accesible, sin equipamiento ni horarios fijos.</small></span><span class="ar">→</span></a>
-<a class="ir" data-go="natacion"><span>Natación<small>Ritmo, distancia y respiración coordinada.</small></span><span class="ar">→</span></a>
-<a class="ir" data-go="ciclismo"><span>Ciclismo<small>Continuo o por intervalos, con poco impacto.</small></span><span class="ar">→</span></a>
+<div class="bl">
+<div><b>Corazón</b>Bombea más sangre por latido y baja el riesgo cardiovascular.</div>
+<div><b>Resistencia</b>Aguantar más antes de cansarse, en el deporte y en el día.</div>
+<div><b>Metabolismo</b>Mejor sensibilidad a la insulina y perfil lipídico.</div>
+
+</div>
+<div class="sub">Cómo la entreno</div>
+<div class="cats3"><a class="cat2 " data-go="running" style="--c:var(--s)"><span class="ct"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg></span><b class="nm">Running</b><span class="ds">Accesible, sin equipamiento ni horarios fijos.</span><span class="ar">Ver →</span></a><a class="cat2 " data-go="natacion" style="--c:var(--s)"><span class="ct"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17q3-2 6 0t6 0 6 0M3 21q3-2 6 0t6 0 6 0M8 12l4-4 4 2M15 6a1.6 1.6 0 1 0 0 .1"/></svg></span><b class="nm">Natación</b><span class="ds">Ritmo, distancia y respiración coordinada.</span><span class="ar">Ver →</span></a><a class="cat2 w" data-go="ciclismo" style="--c:var(--s)"><span class="ct"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M9 8H7"/></svg></span><b class="nm">Ciclismo</b><span class="ds">Continuo o por intervalos, con poco impacto.</span><span class="ar">Ver →</span></a></div>
+</div>
+<div class="tool tin" data-tool="vsalud" style="--pc:var(--s)"><div class="k">✎ Herramienta</div><div class="th">Lo que hago hoy</div><div class="tb"></div></div>
+
+<section class="rt rh" id="s2" style="--pc:var(--h)"><div class="rt-i sc"><svg viewBox="0 0 240 150" role="img" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--h) 20%,var(--papel2))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--c-fondo) 40%,var(--papel2))"/></linearGradient><clipPath id="a1c"><rect width="240" height="150" rx="24"/></clipPath></defs><g clip-path="url(#a1c)"><rect width="240" height="150" fill="url(#a1)"/>
+<rect x="150" y="14" width="64" height="52" rx="6" fill="var(--a)" fill-opacity=".28" stroke="var(--tinta)" stroke-width="1.8"/><path d="M182 14V66M150 40H214" stroke="var(--tinta)" stroke-width="1.6"/><circle cx="196" cy="28" r="7" fill="var(--c-fondo)"/>
+<g fill="var(--papel2)" opacity=".9"><ellipse cx="50" cy="30" rx="18" ry="6"/><ellipse cx="64" cy="25" rx="12" ry="6"/></g>
+<rect y="92" width="240" height="58" fill="var(--h)"/><rect y="92" width="240" height="5" fill="var(--tinta)" fill-opacity=".22"/>
+<path d="M0 112q60 6 120 0t120 2M0 130q70 6 130 0t110 2" stroke="var(--tinta)" stroke-opacity=".18" stroke-width="2" fill="none"/>
+<ellipse cx="108" cy="116" rx="66" ry="7" fill="#000" fill-opacity=".25"/>
+<g stroke="var(--tinta)" stroke-width="2"><path d="M50 82q2 30 28 34h60q26-4 28-34Z" fill="var(--papel2)"/><ellipse cx="108" cy="82" rx="58" ry="10" fill="var(--papel2)"/>
+<ellipse cx="108" cy="82" rx="52" ry="7" fill="var(--c-fondo)" fill-opacity=".55" stroke="none"/>
+<circle cx="84" cy="80" r="9" fill="var(--d)"/><circle cx="104" cy="76" r="9" fill="var(--s)"/><circle cx="126" cy="80" r="9" fill="var(--d)" fill-opacity=".9"/><ellipse cx="144" cy="82" rx="8" ry="5" fill="var(--papel)"/><circle cx="144" cy="82" r="2.8" fill="var(--c-fondo)" stroke="none"/><path d="M72 88q12 5 24 0" fill="none" stroke="var(--s)" stroke-width="3"/></g>
+<g stroke="var(--tinta)" stroke-width="2"><path d="M186 120q-14-2-14-16q0-12 14-14q4 4 10 0q14 2 14 14q0 14-14 16Q192 122 186 120Z" fill="var(--s)"/><path d="M192 90q0-8 6-12" fill="none" stroke-width="2.2"/><path d="M194 80q8-6 14 0q-6 6-14 0Z" fill="var(--d)"/></g>
+<g stroke="var(--tinta)" stroke-width="1.8"><path d="M18 138l50-14" fill="none" stroke-width="4" stroke="var(--papel2)"/><path d="M18 138l50-14" fill="none" stroke="var(--tinta)" stroke-width="1.8" stroke-opacity=".5"/><path d="M14 132V122M20 134V122M26 135V122" stroke="var(--papel2)" stroke-width="2" fill="none"/></g>
+</g><rect x=".75" y=".75" width="238.5" height="148.5" rx="23.5" fill="none" stroke="var(--tinta)" stroke-opacity=".18" stroke-width="1.5"/></svg></div><div class="k">Parte II</div><div class="rt-t" role="heading">Alimentación</div></section>
+<div class="sec" style="--pc:var(--h)">
+<p>La alimentación es uno de los pilares de la salud, el rendimiento físico y la calidad de vida. Todo lo que el organismo necesita para producir energía, recuperarse, crecer y mantenerse sano proviene de los nutrientes de los alimentos.</p>
+<p>Sea cual sea el objetivo, <b>el entrenamiento actúa como el estímulo para generar cambios, pero es la nutrición la que aporta la energía y los materiales para que esos cambios ocurran.</b></p>
+<h2>Qué me da comer bien</h2>
+<div class="tiles">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 3.8 4 .4-3 2.8.9 4-3.5-2-3.5 2 .9-4-3-2.8 4-.4Z"/></svg><b>Energía</b>Para entrenar, estudiar y trabajar, con menos fatiga durante el día.</div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg><b>Recuperación</b>Proteínas, carbohidratos y grasas para reparar tejidos y progresar.</div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2 3-6 3-6 9a6 6 0 0 0 12 0c0-6-4-6-6-9Z"/><path d="M12 21v-8"/></svg><b>Prevención</b>Peso saludable, glucosa, colesterol y presión bajo control; menos riesgo de diabetes tipo 2 y enfermedades cardiovasculares.</div></div>
+<div class="tiles">
+
+
+</div>
+<h2>Cómo organizar la alimentación</h2>
+<p>Sigue un proceso en tres etapas:</p>
+</div>
+<div class="tool tin" data-tool="ruta" style="--pc:var(--h)"><div class="k">✎ Herramienta</div><div class="th">Mi ruta de alimentación</div><div class="tb"></div></div>
+
+<section class="rt rh" id="s3" style="--pc:var(--c-vida)"><div class="rt-i sc"><svg viewBox="0 0 240 150" role="img" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="u1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c-vida)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--c-vida) 62%,var(--papel2))"/></linearGradient><clipPath id="u1c"><rect width="240" height="150" rx="24"/></clipPath></defs><g clip-path="url(#u1c)"><rect width="240" height="150" fill="url(#u1)"/>
+<circle cx="188" cy="40" r="24" fill="var(--c-fondo)" fill-opacity=".25"/><path d="M196 24a18 18 0 1 0 8 30a15 15 0 0 1-8-30Z" fill="var(--c-fondo)"/>
+<g fill="var(--papel)"><circle cx="34" cy="26" r="1.8"/><circle cx="70" cy="14" r="1.4"/><circle cx="104" cy="32" r="2"/><circle cx="142" cy="18" r="1.4"/><circle cx="52" cy="52" r="1.4"/><circle cx="224" cy="70" r="1.6"/><circle cx="120" cy="56" r="1.2"/></g>
+<g fill="var(--papel2)" opacity=".85"><ellipse cx="86" cy="46" rx="20" ry="6"/><ellipse cx="100" cy="41" rx="13" ry="6"/></g>
+<path d="M0 98V84q40-20 90-6t80 0t70-8V98Z" fill="#141b2e" fill-opacity=".55"/>
+<rect y="96" width="240" height="54" fill="#141b2e"/>
+<g stroke="var(--tinta)" stroke-width="2"><rect x="30" y="86" width="150" height="48" rx="8" fill="var(--papel2)"/><rect x="30" y="72" width="16" height="62" rx="6" fill="var(--s)"/>
+<rect x="46" y="96" width="134" height="30" rx="8" fill="var(--s)" fill-opacity=".9"/><path d="M60 96v30M82 96v30M104 96v30M126 96v30M148 96v30" stroke="var(--papel2)" stroke-opacity=".35" stroke-width="2"/>
+<rect x="48" y="84" width="40" height="16" rx="8" fill="var(--papel)"/></g>
+<path d="M30 134v10M180 134v10" stroke="var(--tinta)" stroke-width="3.5"/>
+<g stroke="var(--tinta)" stroke-width="1.8"><path d="M206 128V108" /><path d="M198 108h16l5 -14h-26z" fill="var(--c-fondo)"/><path d="M198 128h16" stroke-width="2.4"/></g><ellipse cx="206" cy="108" rx="30" ry="26" fill="var(--c-fondo)" fill-opacity=".18"/>
+</g><rect x=".75" y=".75" width="238.5" height="148.5" rx="23.5" fill="none" stroke="var(--tinta)" stroke-opacity=".18" stroke-width="1.5"/></svg></div><div class="k">Parte III</div><div class="rt-t" role="heading">El sueño</div></section>
+<div class="sec" style="--pc:var(--c-vida)">
+<p>Tres hábitos para descansar mejor, en el orden en que ocurren a lo largo de la noche.</p>
+<div class="noche">
+<div class="nh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div class="cu"><div class="hr">Horas antes</div><div class="tt">Comer con tiempo</div><p>El cuerpo no puede dormir mientras corre una maratón. Después de comer se hace una <b>maratón interna</b>: la energía va a la digestión y no a conciliar el sueño.</p></div></div>
+<div class="nh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9 8l6 8"/></svg></span><div class="cu"><div class="hr">Antes de acostarme</div><div class="tt">Magnesio</div><p>Ayuda a conciliar el sueño. Por la alimentación actual es difícil llegar a los niveles necesarios, y una buena suplementación puede ayudar. <a data-go="suplementos">Ver Suplementación</a>.</p></div></div>
+<div class="nh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2M4 4l16 16"/></svg></span><div class="cu"><div class="hr">Ya de noche</div><div class="tt">Sin luces ni pantallas</div><p>El reloj interno indica si es de día o de noche, y de noche dejamos de segregar cortisol. La <b>luz azul</b> le hace creer al cerebro que es de día. Conviene evitarla y usar filtros.</p></div></div></div>
+</div>
 `};
+
+
 
 
 P['gimnasio']={p:'s',t:'Gimnasio',k:'II · Salud · Ejercicio',h:`
@@ -1055,32 +1153,7 @@ P['ciclismo']={p:'s',t:'Ciclismo',k:'II · Salud · Ejercicio',lead:'Continuo o 
 <p class="pendiente">✎ Por escribir: fundamentos y formas de organizar los entrenamientos.</p>`};
 
 
-P['alimentacion']={p:'s',t:'Alimentación',k:'II · Salud',lead:'Calcular, construir y complementar.',kids:['calorias','dieta','suplementos'],tool:'ruta',toolT:'Mi ruta de alimentación',h:`
-<p>La alimentación es uno de los pilares fundamentales de la salud, el rendimiento físico y la calidad de vida. Todo lo que el organismo necesita para funcionar —producir energía, recuperarse, crecer y mantenerse sano— proviene de los nutrientes que obtenemos a través de los alimentos.</p>
-<p>Independientemente del objetivo, ya sea ganar masa muscular, perder grasa, mejorar el rendimiento deportivo o simplemente cuidar la salud, una buena alimentación proporciona al cuerpo los recursos necesarios para alcanzar esas adaptaciones. <b>El entrenamiento actúa como el estímulo para generar cambios, pero es la nutrición la que aporta la energía y los materiales necesarios para que esos cambios puedan producirse.</b></p>
-<h2>Beneficios de una buena alimentación</h2>
-<details><summary>Proporciona la energía necesaria</summary>
-<p>Los alimentos suministran la energía para entrenar, estudiar, trabajar y todas las funciones del cuerpo. Una alimentación adecuada mantiene el rendimiento durante el día y reduce la fatiga.</p>
-</details>
-<details><summary>Favorece la recuperación y el desarrollo muscular</summary>
-<p>Después del entrenamiento, el cuerpo necesita nutrientes para reparar los tejidos y adaptarse. Proteínas, carbohidratos y grasas saludables suficientes permiten progresar de forma constante.</p>
-</details>
-<details><summary>Mejora la salud y previene enfermedades</summary>
-<p>Ayuda a mantener un peso saludable, controlar glucosa y colesterol, regular la presión arterial y disminuir el riesgo de enfermedades crónicas como la diabetes tipo 2 o las cardiovasculares.</p>
-</details>
-<details><summary>Optimiza el rendimiento físico y mental</summary>
-<p>Mejora la capacidad para entrenar, aumenta la resistencia, favorece la concentración y contribuye a un buen estado de ánimo.</p>
-</details>
-<details><summary>Contribuye a una mejor composición corporal</summary>
-<p>Es uno de los factores que más influye en ganar músculo y perder grasa. Combinada con el entrenamiento adecuado, permite alcanzar objetivos de forma eficiente y sostenible.</p>
-</details>
-<details><summary>Favorece la salud a largo plazo</summary>
-<p>Los buenos hábitos permiten conservar la capacidad funcional con los años y promover un envejecimiento más saludable.</p>
-</details>
-<h2>¿Cómo organizar la alimentación?</h2>
-<p>Una buena alimentación sigue un proceso organizado en tres etapas:</p>
-<ol><li><a data-go="calorias"><b>Calcular las necesidades energéticas y los macronutrientes</b></a>: cuántas calorías y cuántos gramos de proteínas, carbohidratos y grasas necesita el cuerpo según el objetivo.</li><li><a data-go="dieta"><b>Construir la dieta</b></a>: elegir los alimentos que cubren esas necesidades, conociendo las fuentes de cada macronutriente.</li><li><a data-go="suplementos"><b>Suplementación</b></a>: qué suplementos tienen evidencia, cuándo son útiles y por qué son un complemento y no un reemplazo.</li></ol>
-`};
+
 
 P['calorias']={p:'s',t:'Calcular necesidades calóricas',k:'II · Salud · Alimentación · 1',tool:'macros',toolT:'Calorías y macros',h:`
 <p>Antes de elegir qué alimentos vas a consumir, primero necesitás saber <b>cuántas calorías y macronutrientes requiere tu cuerpo</b>. Este cálculo es el punto de partida para construir una dieta adaptada a tu objetivo.</p>
@@ -1150,16 +1223,7 @@ P['suplementos']={p:'s',t:'Suplementación',k:'II · Salud · Alimentación · 3
 <p>La suplementación es una herramienta útil, pero nunca el punto de partida. Una buena alimentación, un entrenamiento adecuado y un descanso de calidad siempre tendrán mucho más impacto que cualquier suplemento.</p>
 `};
 
-P['sueno']={p:'s',t:'El sueño',k:'II · Salud',lead:'Tres hábitos para descansar mejor.',tool:'noche',toolT:'Antes de dormir',h:`
-<h2>¿Cómo tener un buen sueño?</h2>
-<h3>1. Comer horas antes de dormir</h3>
-<p>Para entenderlo, podemos verlo así: nuestro cuerpo no puede dormir mientras corre una maratón, sería ilógico. De la misma forma, no puede conciliar el sueño si está trabajando por dentro. Puede que no lo veamos, pero después de comer se está haciendo una maratón interna: la energía del cuerpo se va directamente a hacer la digestión y no a conciliar el sueño, y por eso no dormimos bien.</p>
-<h3>2. Suplementación: magnesio</h3>
-<p>El magnesio nos ayuda a conciliar el sueño. Hoy en día, por la mala alimentación que hay en la sociedad, es difícil llegar a los niveles necesarios, por eso una buena suplementación puede ayudar. Ver más en <a data-go="suplementos">Suplementación</a>.</p>
-<h3>3. Evitar luces y pantallas a la noche</h3>
-<p>Usar filtros en las pantallas para evitar la luz azul a la noche y regular nuestros ritmos circadianos.</p>
-<p>Como humanos tenemos un reloj interno que va indicando si es de día o de noche. Al hacerse de noche, nuestras hormonas cambian y pasan a un modo de descanso: dejamos de segregar cortisol. Los focos y las pantallas emiten luz azul y le mandan al cerebro una información equivocada, haciéndole creer que es de día; seguimos segregando cortisol y no podemos descansar bien. Por eso a la noche conviene evitar la luz azul y poner filtros en las pantallas.</p>
-`};
+
 
 // ===== III · MIS RATOS =====
 P['ratos']={p:'a',t:'Mis ratos',k:'Capítulo III',lead:'Cuidar mi mente y mis relaciones.',h:`
@@ -1404,14 +1468,13 @@ retiro(el){
   calc();ver(pg);
 },
 ruta(el){
-  const pasos=[['Calculé mis calorías y macros','calorias'],['Armé mi dieta','dieta'],['Definí mi suplementación','suplementos']];
+  const pasos=[['Calculé mis calorías y macros','calorias','Cuántas calorías y cuántos gramos de proteínas, carbohidratos y grasas necesita el cuerpo según el objetivo.'],['Armé mi dieta','dieta','Elegir los alimentos que cubren esas necesidades, conociendo las fuentes de cada macronutriente.'],['Definí mi suplementación','suplementos','Qué suplementos tienen evidencia, cuándo son útiles y por qué son un complemento y no un reemplazo.']];
   const st=S.get('ruta',{v:[false,false,false]});
   const auto=()=>{const m=S.get('macros',null);return !!(m&&m.peso)};
   function draw(){
     const v=pasos.map((p,i)=>i===0?(auto()||st.v[0]):st.v[i]),n=v.filter(Boolean).length;
-    el.innerHTML=`<div class="k" style="color:var(--pc)">Mi ruta</div><div class="grande">${n} de ${pasos.length}</div>
-    <div style="margin:10px 0 18px">${pasos.map((p,i)=>`<div style="border-bottom:1px solid var(--linea)"><button class="check${v[i]?' on':''}" data-i="${i}" style="border:0"><span class="box">${v[i]?'✓':''}</span><span class="tx">${p[0]}</span></button>
-      <a data-go="${p[1]}" style="display:block;margin:-8px 0 14px 42px;font-style:italic;color:var(--pc)">${v[i]?'Volver a verlo →':'Ir a esta parte →'}</a></div>`).join('')}</div>
+    el.innerHTML=`<div class="rprog">${n} de ${pasos.length}</div>
+    ${pasos.map((p,i)=>`<div class="rst"><button class="check${v[i]?' on':''}" data-i="${i}" style="border:0"><span class="box">${v[i]?'✓':''}</span><span class="tx">${p[0]}</span></button><div class="rd">${p[2]}</div><a data-go="${p[1]}">${v[i]?'Volver a verlo →':'Ver →'}</a></div>`).join('')}
     ${n===pasos.length?'<div class="sellito">Alimentación lista</div>':''}`;
     el.querySelectorAll('.check').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;st.v[i]=!(i===0?(auto()||st.v[0]):st.v[i]);S.set('ruta',st);draw()})}
   draw();
@@ -1454,7 +1517,6 @@ vsalud(el){
   function out(){
     const o=q('#so'),it=st.items;
     if(!it.length){o.innerHTML=`<div class="k" style="color:var(--pc)">Mi semana</div><div class="grande">0 de 7 días</div>
-    <p class="nota" style="margin:2px 0 14px">Todavía no cargaste nada. Escribí abajo lo que hacés y marcá los días.</p>
     <div style="display:grid;grid-template-columns:minmax(0,1fr) repeat(7,34px)"><span></span>${cab}
     <div style="border-top:1px solid var(--linea);min-height:60px;display:flex;align-items:center;font-style:italic;color:var(--tinta2);font-size:15px">Tu actividad</div>
     ${D.map(()=>`<span style="border-top:1px solid var(--linea);display:flex;align-items:center;justify-content:center"><i style="display:block;width:24px;height:24px;border-radius:6px;border:1.5px dashed var(--linea)"></i></span>`).join('')}</div><div style="height:24px"></div>`;return}
