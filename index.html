@@ -271,6 +271,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 .cuerpo .vi p{margin:4px 0 0!important;font-size:16px!important;line-height:1.45!important}
 .cuerpo .vi .td{font-size:12.5px;line-height:1.38;font-style:italic;color:var(--tinta2)}
 .cuerpo .vi .td b{background:none!important;box-shadow:none!important;padding:0!important;font-style:normal;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);display:block}
+
+.cuerpo .nx{position:relative;margin:16px 0 6px}
+.cuerpo .ns:not(:last-child):after{content:"";position:absolute;left:35px;top:76px;bottom:-22px;border-left:2px dashed color-mix(in srgb,var(--tinta2) 45%,transparent)}
+.cuerpo .ns{position:relative;display:flex;gap:14px;margin:0 0 26px}
+.cuerpo .ns .im{flex:none;width:72px;height:72px;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,var(--papel));display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.cuerpo .ns .im svg{width:60px;height:60px;display:block}
+.cuerpo .ns .cu{flex:1;min-width:0;padding-top:2px}
+.cuerpo .ns .hr{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.cuerpo .ns .tt{font-size:23px;font-weight:300;font-style:italic;line-height:1.12;margin:1px 0 5px;font-variation-settings:"opsz" 144}
+.cuerpo .ns .tt+p,.cuerpo .ns p{margin:0 0 8px!important;font-size:15.5px!important;line-height:1.5!important}
+.cuerpo .ns .sb{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.cuerpo .ns .sb .tt{font-size:19px}
+.cuerpo .ns .nt{font-size:13.5px!important;font-style:italic;color:var(--tinta2)}
+.cuerpo .ns a{color:var(--c)}
+.cuerpo .ns .sb:first-of-type{}
 .cuerpo .tin[data-tool="vsalud"],.cuerpo .tin[data-tool="vsalud"] .th,.cuerpo .tin[data-tool="vsalud"] .grande{font-size:26px}
 .cuerpo .tin[data-tool="vsalud"] .chip{min-height:34px;padding:0 13px;font-size:14px}
 .cuerpo .tin[data-tool="vehiculos"]{padding:15px 14px 6px}
@@ -1202,11 +1217,16 @@ P['salud']={p:'s',t:'Salud',k:'Capítulo II',lead:'Ejercicio, alimentación y su
 <g stroke="var(--tinta)" stroke-width="1.8"><path d="M206 128V108" /><path d="M198 108h16l5 -14h-26z" fill="var(--c-fondo)"/><path d="M198 128h16" stroke-width="2.4"/></g><ellipse cx="206" cy="108" rx="30" ry="26" fill="var(--c-fondo)" fill-opacity=".18"/>
 </g><rect x=".75" y=".75" width="238.5" height="148.5" rx="23.5" fill="none" stroke="var(--tinta)" stroke-opacity=".18" stroke-width="1.5"/></svg></div><div class="k">Parte III</div><div class="rt-t" role="heading">El sueño</div></section>
 <div class="sec" style="--pc:var(--c-vida)">
-<p>Tres hábitos para descansar mejor, en el orden en que ocurren a lo largo de la noche.</p>
-<div class="noche">
-<div class="nh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div class="cu"><div class="hr">Horas antes</div><div class="tt">Comer con tiempo</div><p>El cuerpo no puede dormir mientras corre una maratón. Después de comer se hace una <b>maratón interna</b>: la energía va a la digestión y no a conciliar el sueño.</p></div></div>
-<div class="nh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9 8l6 8"/></svg></span><div class="cu"><div class="hr">Antes de acostarme</div><div class="tt">Magnesio</div><p>Ayuda a conciliar el sueño. Por la alimentación actual es difícil llegar a los niveles necesarios, y una buena suplementación puede ayudar. <a data-go="suplementos">Ver Suplementación</a>.</p></div></div>
-<div class="nh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2M4 4l16 16"/></svg></span><div class="cu"><div class="hr">Ya de noche</div><div class="tt">Sin luces ni pantallas</div><p>El reloj interno indica si es de día o de noche, y de noche dejamos de segregar cortisol. La <b>luz azul</b> le hace creer al cerebro que es de día. Conviene evitarla y usar filtros.</p></div></div></div>
+<p>Tres momentos para descansar mejor, en el orden en que ocurren a lo largo de la noche.</p>
+<div class="nx">
+<div class="ns" style="--c:#B8892A"><span class="im"><svg viewBox="0 0 64 64" stroke="#1E2A44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="17" fill="#FBF4E3"/><circle cx="32" cy="36" r="11" fill="#F2DDB0"/><circle cx="27" cy="33" r="3" fill="#D9473B"/><circle cx="36" cy="38" r="3.4" fill="#6AAE4C"/><path d="M9 20v14M6 20v8c0 3 6 3 6 0v-8M9 34v16" fill="none"/><path d="M56 20c-4 2-5 8-5 13h5v17" fill="none"/><circle cx="50" cy="12" r="7" fill="#F6CB5A"/><path d="M50 8v4l3 2" fill="none"/></svg></span><div class="cu"><div class="hr">Horas antes</div><div class="tt">Comer con tiempo</div><p>El cuerpo no puede dormir mientras corre una maratón. Después de comer se hace una <b>maratón interna</b>: la energía va a la digestión y no a conciliar el sueño.</p>
+<div class="sb"><div class="tt">Sin pantallas ni estímulos</div><p>El reloj interno indica si es de día o de noche. La <b>luz azul</b> le hace creer al cerebro que es de día, y de noche dejamos de segregar cortisol. Conviene evitarla, usar filtros y bajar todo lo que activa.</p></div></div></div>
+<div class="ns" style="--c:#4E8A3A"><span class="im"><svg viewBox="0 0 64 64" stroke="#1E2A44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-35 32 32)"><rect x="10" y="22" width="44" height="20" rx="10" fill="#FBF4E3"/><path d="M32 22h12a10 10 0 010 20H32z" fill="#4E8A3A"/><path d="M16 27h10" stroke="#fff" stroke-width="2.4" opacity=".8"/></g><circle cx="48" cy="50" r="8" fill="#F2B632"/><path d="M44 50h8M48 46v8" stroke="#1E2A44" stroke-width="1.2" opacity=".5"/><path d="M12 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F6CB5A"/></svg></span><div class="cu"><div class="hr">Antes de acostarme</div><div class="tt">Magnesio</div><p>Ayuda a conciliar el sueño. Por la alimentación actual es difícil llegar a los niveles necesarios, y una buena suplementación puede ayudar. <a data-go="suplementos">Ver Suplementación</a>.</p></div></div>
+<div class="ns" style="--c:#C9683F"><span class="im"><svg viewBox="0 0 64 64" stroke="#1E2A44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v20" fill="none" stroke-width="3"/><path d="M30 26C20 24 10 32 9 46c0 6 4 9 10 8 6-1 11-6 11-14z" fill="#E98A62"/><path d="M34 26c10-2 20 6 21 20 0 6-4 9-10 8-6-1-11-6-11-14z" fill="#D9743C"/><path d="M32 28l-6 8M32 28l6 8" fill="none"/><rect x="24" y="4" width="16" height="6" rx="3" fill="#9CC9E3" transform="rotate(-8 32 7)"/></svg></span><div class="cu"><div class="hr">Ya en la cama</div><div class="tt">Respirar bien</div><p>La respiración es una de las formas más importantes de cuidar el sueño.</p>
+<div class="sb"><div class="tt">Tiras nasales</div><p>Ayudan a abrir mejor las fosas nasales, para que el aire pase con más facilidad.</p></div>
+<div class="sb"><div class="tt">Tiras bucales</div><p>Ayudan a mantener la boca cerrada y a respirar por la nariz durante toda la noche.</p></div>
+<p class="nt">Probalas de a poco, y evitalas si tenés la nariz tapada o dificultad para respirar.</p></div></div>
+</div>
 </div>
 <div class="tool tin" data-tool="salud" style="--pc:var(--s)"><div class="k">✎ Herramienta</div><div class="th">Cómo voy con mi salud</div><div class="tb"></div></div>
 `};
