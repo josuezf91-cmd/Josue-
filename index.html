@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="a-180.png">
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <meta name="apple-mobile-web-app-title" content="Josué">
-<meta name="claude:search" content="Libro personal de lectura pensado para el celular, con estética de cuaderno: papel crema, tinta azul y separadores de color en el borde. Reúne tres capítulos sobre dinero, salud y mis ratos libres, con calculadoras de reparto de ingresos, plan de retiro con la regla del 4%, calorías y macros, y una checklist nocturna. Funciona como guía de vida, bitácora o manual personal.">
+<meta name="claude:search" content="Libro personal de lectura pensado para el celular, con estética de cuaderno: papel crema, tinta azul y separadores de color en el borde. Reúne capítulos sobre dinero, salud y mis ratos libres, con calculadoras de reparto de ingresos, plan de retiro con la regla del 4%, calorías y macros, y una checklist nocturna. Funciona como guía de vida, bitácora o manual personal.">
 <meta name="theme-color" content="#F3EDE2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
@@ -683,13 +683,12 @@ html.noche .tab{color:#15130F}
 <div id="menuX" class="mx"></div>
 <nav id="menu" aria-label="Menú">
 <div class="mlg"><span class="sello">J</span><span>Josué</span></div>
-<button class="it" data-m="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13M12 6v13M21 6v13"/></svg><span><b>La guía</b><small>Mis pilares: dinero, salud y mis ratos</small></span></button>
+<button class="it" data-m="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13M12 6v13M21 6v13"/></svg><span><b>La guía</b><small>Mis pilares: dinero y salud</small></span></button>
 <button class="it pr" data-m="proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4"/><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5"/></svg><span><b>Proyectos</b><small>A dónde quiero llegar</small></span></button>
 </nav>
 <nav class="tabs" aria-label="Capítulos">
 <a class="tab" data-p="d" href="#dinero">Dinero</a>
 <a class="tab" data-p="s" href="#salud">Salud</a>
-<a class="tab" data-p="a" href="#ratos">Ratos</a>
 
 </nav>
 
@@ -813,6 +812,19 @@ input[type=range]{width:100%;accent-color:var(--pc);min-height:36px;border:0!imp
 .check.on .box{background:var(--pc);border-color:var(--pc)}
 .check.on .tx{text-decoration:line-through;text-decoration-color:var(--pc);color:var(--tinta2)}
 .err{color:var(--s);font-size:14px;font-style:italic;min-height:0}
+
+/* portada: el hilo */
+html.home:not(.noche){--papel:#F0EEE6;--tinta:#141413}
+html.home{--tab:0px}html.home .tabs,html.home #bHome,html.home #miga,html.home #bBack{display:none}
+html.home .top{justify-content:space-between;padding-right:12px}
+html.home main{padding:0 0 env(safe-area-inset-bottom);max-width:none}
+.portada{padding:0;overflow:hidden}
+.pt{display:block;margin:0 auto;width:min(100%,460px,max(330px,calc((100svh - 62px - env(safe-area-inset-top))*.5186)));height:auto;color:var(--tinta);fill:var(--tinta);font-family:'Fraunces',Georgia,serif;overflow:visible}
+.pt [fill=none]{fill:none}
+.pt .pt-t{font-size:46px;font-weight:350;letter-spacing:-.025em;font-variation-settings:"opsz" 144}
+.pt .pt-h{letter-spacing:-.02em;font-variation-settings:"opsz" 100}
+.pt .b1{fill:#D97757}.pt .b2{fill:#9DBFAF}
+html.noche .pt .b1{fill:#6E3A28}html.noche .pt .b2{fill:#2F4C40}
 </style>
 
 <main id="app">
@@ -1551,17 +1563,51 @@ function lomos(ids){return `<ul class="lomos">${ids.map((k,i)=>{const x=P[k];ret
 function lista(ids,numerar,profundo){return `<ul class="lista">${ids.map((k,i)=>{const sub=profundo?(P[k].kids||[]):[];return `<li>${fila(k,numerar?(i+1):'')}${sub.length?`<ul class="sub">${sub.map(z=>`<li><a data-go="${z}">${esc(P[z].t)}</a></li>`).join('')}</ul>`:''}</li>`}).join('')}</ul>`}
 
 function portada(){
-  return `<section class="vista portada">
-  <div class="sup"><span>JOSUÉ</span><span>v2 · dic 2026</span></div>
-  <h1>El libro<br>de Josué</h1>
-  <div class="sel">J</div>
-  <p class="lead">Lo que aprendí sobre el dinero, la salud y mis ratos, escrito para mí. Tocá un separador para abrir un capítulo.</p>
-  <ul class="lista">
-  ${['dinero','salud','ratos'].map(c=>`<li style="--pc:${COL[P[c].p]}">${fila(c,ROM[c])}</li>`).join('')}
-  </ul>
-  <div class="firma">Escrito y corregido por mí. Versión 2 — diciembre de 2026.</div>
-  <div class="firma pf">¿Para qué todo esto? <a data-go="proyectos">Mis proyectos</a>.</div>
-  </section>`}
+  const t=(s,x,y,extra,txt)=>`<text class="t" data-t="${s}" x="${x}" y="${y}" ${extra||''}>${txt}</text>`;
+  const mid='text-anchor="middle"',it='font-style="italic"';
+  const cap=(s,y,n,nom,desc,x2)=>t(s,24,y,`font-size="14" ${it}`,'Capítulo '+n)+t(s,23,y+38,'class="t pt-h" font-size="38"',nom).replace('class="t" ','')+`<g class="t" data-t="${s}"><path d="M${x2} ${y+36}Q${(x2+320)/2} ${y+41} 320 ${y+36}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 6"/><text x="332" y="${y+38}" font-size="20">→</text></g>`+t(s,24,y+66,`font-size="15" ${it}`,desc);
+  return `<section class="vista portada"><svg class="pt" viewBox="0 10 390 752" role="img" aria-label="El libro de Josué">
+  <g font-size="11" letter-spacing="2.2"><text x="24" y="24">JOSUÉ</text><text x="366" y="24" text-anchor="end">V2 · DIC 2026</text></g>
+  <path d="M24 36C90 31 160 40 230 35S330 33 366 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  <g transform="translate(-23.4 0) scale(1.12 1)">
+  <path class="f b1" data-t="0.1" d="M0 322C56 282 128 318 210 304C286 290 340 280 390 306L390 488C326 522 262 488 180 502C104 514 44 516 0 490Z"/>
+  <path class="f b2" data-t="0.3" d="M0 538C52 504 118 526 206 520C288 514 338 490 390 514L390 698C336 732 262 704 176 716C94 728 40 726 0 704Z"/>
+  </g>
+  <path id="pl" pathLength="1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M233 92C300 88 362 110 366 190C370 290 352 322 300 320C240 318 180 330 140 352C100 376 58 378 56 350C56 320 102 316 112 344C124 380 150 400 212 398C224 398 232 398 232 384L232 364C232 356 234 354 240 349L260 331C266 326 270 326 276 331L296 349C302 354 304 356 304 364L304 386C304 398 296 398 290 398L282 398C282 366 254 366 254 398L330 398C368 398 376 420 376 450C376 520 340 530 250 524C140 518 36 512 34 580L68 580C84 580 84 548 96 548C110 548 110 618 124 618C138 618 138 580 154 580L188 598C190 532 280 532 282 598L312 598C338 596 348 580 350 562"/>
+  <circle id="pdot" r="5" fill="currentColor" opacity="0"/>
+  <g class="fin" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M235 538V526M196 552l-9-10M274 552l9-10"/></g>
+  <path class="fin" fill="currentColor" d="M348 526C330 532 327 556 345 565C353 569 362 569 369 564C351 562 340 543 348 526Z"/>
+  <circle cx="195" cy="92" r="35" fill="var(--papel)" stroke="currentColor" stroke-width="2"/><circle cx="195" cy="92" r="39.5" fill="none" stroke="currentColor"/>
+  <text x="195" y="106" ${mid} font-size="40" ${it}>J</text>
+  ${t(0,195,177,`class="t pt-t" ${mid}`,'El libro').replace('class="t" ','')}${t(0,195,224,`class="t pt-t" ${mid}`,'de Josué').replace('class="t" ','')}
+  ${t(.5,195,260,`${mid} ${it} font-size="16" opacity=".7"`,'Escrito para mí.')}
+  <path d="M96 283c12-6 20 6 32 0s20 6 32 0M230 283c12-6 20 6 32 0s20 6 32 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="195" y="288" ${mid} font-size="11" letter-spacing="2.2">ÍNDICE</text>
+  ${cap(1,434,'I','Dinero','Ganarlo, administrarlo y llegar al retiro.',132)}
+  ${cap(2.3,644,'II','Salud','Ejercicio, alimentación y sueño.',114)}
+  <text class="t" data-t="3.3" x="195" y="754" ${mid} ${it} font-size="14">¿Para qué todo esto? <tspan text-decoration="underline">Mis proyectos</tspan></text>
+  <a href="#dinero" aria-label="Capítulo I, Dinero"><rect x="0" y="304" width="390" height="200" fill="transparent"/></a>
+  <a href="#salud" aria-label="Capítulo II, Salud"><rect x="0" y="516" width="390" height="206" fill="transparent"/></a>
+  <a href="#proyectos" aria-label="Mis proyectos"><rect x="60" y="732" width="270" height="32" fill="transparent"/></a>
+  </svg></section>`}
+
+// el hilo de la portada se dibuja solo la primera vez
+let anim=0;
+function intro(){
+  cancelAnimationFrame(anim);
+  if(S.get('intro',false)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const sv=$('.pt');if(!sv)return;
+  const l=sv.querySelector('#pl'),dot=sv.querySelector('#pdot'),L=l.getTotalLength();
+  const c=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-x,3),io=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  const draw=s=>{const k=io(c((s-.3)/3.2));l.style.strokeDasharray='1 2';l.style.strokeDashoffset=1-k;l.style.opacity=k?1:0;
+    const q=l.getPointAtLength(L*k);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);dot.style.opacity=k>0&&k<1?1:0;
+    sv.querySelectorAll('.f').forEach(e=>{const v=o(c((s-e.dataset.t)/.8));e.style.opacity=v;e.style.transform=`translateY(${(1-v)*26}px)`});
+    sv.querySelectorAll('.t').forEach(e=>{const v=o(c((s-e.dataset.t)/.7));e.style.opacity=v*(+e.getAttribute('opacity')||1);e.style.transform=`translateY(${(1-v)*14}px)`});
+    sv.querySelectorAll('.fin').forEach(e=>e.style.opacity=c((s-3.4)/.5))};
+  let t0;draw(0);
+  const paso=now=>{t0??=now;const s=(now-t0)/1000;draw(s);if(s<4.2)anim=requestAnimationFrame(paso);else S.set('intro',true)};
+  anim=requestAnimationFrame(paso);
+}
 
 function pagina(id){
   const x=P[id];const kids=(x.kids||[]);
@@ -1584,6 +1630,7 @@ function render(){
   $('#miga').textContent=x?x.t:'';
   $('#bBack').style.visibility=id==='inicio'?'hidden':'visible';
   app.innerHTML=id==='inicio'?portada():id==='proyectos'?proyectos():pagina(id);sellos();
+  document.documentElement.classList.toggle('home',id==='inicio');intro();
   if(x&&x.tool)TOOLS[x.tool]($('#tool'));
   app.querySelectorAll('[data-tool]').forEach(d=>TOOLS[d.dataset.tool](d.querySelector('.tb')));
   document.documentElement.style.setProperty('--hh',($('#top').offsetHeight-1)+'px');
