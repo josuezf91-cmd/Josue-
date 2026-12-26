@@ -826,6 +826,20 @@ html.home main{padding:0 0 env(safe-area-inset-bottom);max-width:none}
 .pt .pt-c{font-weight:350;font-variation-settings:"opsz" 60}
 .pt .b1{fill:#D97757}.pt .b2{fill:#9DBFAF}
 html.noche .pt .b1{fill:#6E3A28}html.noche .pt .b2{fill:#2F4C40}
+/* negocios: tres formas */
+.ng{font-family:Fraunces}.cuerpo .ng .in{margin:0 0 6px!important;font-size:16px;font-style:italic;opacity:.75}
+.cuerpo .ng section{margin:26px 0 0}.cuerpo .ng header{display:flex;align-items:baseline;justify-content:space-between;padding:0 0 8px;position:relative}
+.cuerpo .ng header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--c);border-radius:60% 40% 55% 45%/100% 70% 90% 60%}
+.cuerpo .ng h2{margin:0!important;padding:0!important;border:0!important;background:none!important;font:300 italic 46px/1 Fraunces!important;font-variation-settings:"opsz" 120!important;color:var(--c)!important;letter-spacing:-.02em!important;text-transform:none!important}
+.cuerpo .ng h2:before,.cuerpo .ng h2:after,.cuerpo .ng h3:before,.cuerpo .ng h3:after{display:none!important}
+.cuerpo .ng header span{font-size:15px;font-style:italic;opacity:.65}
+.cuerpo .ng .co{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;margin-top:14px}.cuerpo .ng .co.uno{grid-template-columns:1fr}
+.cuerpo .ng .m svg{width:30px;height:30px;display:block;margin-bottom:6px}
+.cuerpo .ng h3{margin:0 0 3px!important;padding:0!important;border:0!important;background:none!important;font:400 22px/1.15 Fraunces!important;font-variation-settings:"opsz" 72!important;color:inherit!important;text-transform:none!important;letter-spacing:-.01em!important}
+.cuerpo .ng .m p{margin:0 0 8px!important;font-size:14px;line-height:1.4;opacity:.75}
+.cuerpo .ng .m em{display:block;font-size:15px;line-height:1.3;color:var(--c);font-weight:500}
+.cuerpo .ng .m em:before{content:"Clave";display:block;font-style:normal;font-weight:400;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-bottom:2px}
+html.noche .cuerpo .ng section:nth-of-type(1){--c:#E08A6A!important}html.noche .cuerpo .ng section:nth-of-type(2){--c:#7FBBA0!important}html.noche .cuerpo .ng section:nth-of-type(3){--c:#8DB4DE!important}
 </style>
 
 <main id="app">
@@ -992,39 +1006,7 @@ P['carrera']={p:'d',t:'Carrera profesional',k:'I · Dinero · Camino 2',kids:['c
 `};
 
 P['negocios']={p:'d',t:'Negocios',k:'I · Dinero · Camino 3',h:`
-<p>Generar ingresos por cuenta propia, fuera del empleo tradicional. Se elige según conocimientos, experiencia, capital e intereses.</p>
-<div class="bal"><div class="pl"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
-  <path d="M9 12h6" />
-  <path d="M12 9v6" /></svg></span><b>A favor</b><p>Fuentes de ingreso propias, decisiones propias y potencial de crecimiento.</p></div><div class="mn"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-  <path d="M9 12l6 0" /></svg></span><b>Exige</b><p>Más responsabilidad, gestión del riesgo y habilidades comerciales, financieras y de administración.</p></div></div>
-<div class="fichas"><div class="fh" style="--tc:var(--pc)"><div class="fb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5" /></svg></span></div><div class="fc"><div class="ft">Negocios de servicios</div><p>Vender una habilidad o experiencia que resuelve un problema concreto: servicio, implementación, consultoría, mentoría o formación.</p><div class="fk"><span class="fl2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
-  <path d="M15 9h.01" /></svg>Clave</span><span>Una marca personal que genere confianza y atraiga clientes.</span></div></div></div><div class="fh inv" style="--tc:var(--s)"><div class="fb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-  <path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-  <path d="M17 17h-11v-14h-2" />
-  <path d="M6 5l14 1l-1 7h-13" /></svg></span></div><div class="fc"><div class="ft">E-commerce</div><p>Vender productos por internet, en un marketplace o en una tienda propia.</p><div class="fk"><span class="fl2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
-  <path d="M15 9h.01" /></svg>Clave</span><span>Producto con demanda, proveedores, buena presentación y tráfico.</span></div></div></div><div class="fh" style="--tc:#35476b"><div class="fb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M4 7a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -3" />
-  <path d="M6 4l0 2" />
-  <path d="M6 11l0 9" />
-  <path d="M10 15a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -3" />
-  <path d="M12 4l0 10" />
-  <path d="M12 19l0 1" />
-  <path d="M16 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -4" />
-  <path d="M18 4l0 1" />
-  <path d="M18 11l0 9" /></svg></span></div><div class="fc"><div class="ft">Trading</div><p>Operar activos financieros aprovechando movimientos de precio.</p><div class="fk"><span class="fl2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
-  <path d="M15 9h.01" /></svg>Clave</span><span>Método, estrategia probada, registros y control del riesgo. Puede haber pérdidas.</span></div></div></div><div class="fh inv" style="--tc:color-mix(in srgb,var(--pc) 62%,#35476b)"><div class="fb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M3 21l18 0" />
-  <path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" />
-  <path d="M5 21l0 -10.15" />
-  <path d="M19 21l0 -10.15" />
-  <path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></svg></span></div><div class="fc"><div class="ft">Negocios físicos</div><p>Vender o atender desde un local: heladería, restaurante, ferretería, gimnasio…</p><div class="fk"><span class="fl2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
-  <path d="M15 9h.01" /></svg>Clave</span><span>Evaluar zona, costos, competencia y experiencia del cliente.</span></div></div></div><div class="fh" style="--tc:color-mix(in srgb,#35476b 55%,var(--s))"><div class="fb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" />
-  <path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" />
-  <path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg></span></div><div class="fc"><div class="ft">Startups y SaaS</div><p>Un producto, muchas veces software por suscripción, que se vende de forma repetible y escalable.</p><div class="fk"><span class="fl2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
-  <path d="M15 9h.01" /></svg>Clave</span><span>Entender al usuario, validar la necesidad y mejorar desde una primera versión.</span></div></div></div></div>
+<div class="ng"><p class="in">Tres formas de generar ingresos propios.</p><section style="--c:#C4603F"><header><h2>Vender</h2><span>un producto</span></header><div class="co"><div class="m"><svg viewBox="0 0 32 32" fill="none" stroke="#C4603F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4"/></svg><h3>E-commerce</h3><p>En tienda propia o marketplace.</p><em>Demanda y tráfico</em></div><div class="m"><svg viewBox="0 0 32 32" fill="none" stroke="#C4603F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l3-7h16l3 7M7 14v13h18V14M5 12q2.7 4 5.5 0q2.7 4 5.500 0q2.7 4 5.500 0q2.800 4 5.500 0M13 27v-8h6v8"/></svg><h3>Negocio físico</h3><p>Desde un local.</p><em>Zona y costos</em></div></div></section><section style="--c:#3F7A62"><header><h2>Resolver</h2><span>un problema</span></header><div class="co"><div class="m"><svg viewBox="0 0 32 32" fill="none" stroke="#3F7A62" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="10" r="6"/><path d="M5 29c1-14 21-14 22 0"/></svg><h3>Servicios</h3><p>Tu habilidad o experiencia.</p><em>Marca personal</em></div><div class="m"><svg viewBox="0 0 32 32" fill="none" stroke="#3F7A62" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="M3 12h26M9 19h9"/></svg><h3>Startup</h3><p>Software por suscripción.</p><em>Validar antes de crecer</em></div></div></section><section style="--c:#3F6A96"><header><h2>Operar</h2><span>con fondeo</span></header><div class="co uno"><div class="m"><svg viewBox="0 0 32 32" fill="none" stroke="#3F6A96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16v12M7 19v6M16 9v16M25 3v15"/><path d="M5 19h4v6H5zM14 13h4v8h-4zM23 6h4v8h-4z"/></svg><h3>Trading</h3><p>Operás la cuenta de una firma y cobrás parte de las ganancias. La evaluación se paga y se puede perder.</p><em>Estrategia y control del riesgo</em></div></div></section></div>
 `};
 
 
@@ -1622,7 +1604,7 @@ function pagina(id){
   return h+`</section>`}
 
 
-function sellos(){document.querySelectorAll('#app .cuerpo h2, #app .cuerpo h3').forEach(h=>{const t=[...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();const n=SELLO[t];if(!n||!ICO[n]||h.closest('.dh')||h.classList.contains('ch2'))return;h.classList.add('cs');const e=document.createElement('span');e.className='sll';e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+ICO[n]+'</svg>';h.prepend(e)})}
+function sellos(){document.querySelectorAll('#app .cuerpo h2, #app .cuerpo h3').forEach(h=>{const t=[...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();const n=SELLO[t];if(!n||!ICO[n]||h.closest('.dh,.ng')||h.classList.contains('ch2'))return;h.classList.add('cs');const e=document.createElement('span');e.className='sll';e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+ICO[n]+'</svg>';h.prepend(e)})}
 function render(){
   const id=cur();const x=P[id];
   const p=x?x.p:null;
